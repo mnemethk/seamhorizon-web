@@ -589,7 +589,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .ttag{font:italic 500 clamp(19px,1.8vw,23px)/1.4 Nunito,sans-serif;color:#7a3410;border-left:4px solid #e2560b;padding-left:14px;margin:0 0 18px}
 .ttag span{display:block;font:700 12px Nunito,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#e2560b;margin-top:6px}
 .cbook img{transform:none;box-shadow:none;border-radius:0}
-.tline{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
+.tline{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;position:relative}
 .tline::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#ffd9bd;border-radius:3px}
 .tline li{position:relative;padding-top:28px}
 .tline li::before{content:"";position:absolute;top:2px;left:0;width:17px;height:17px;border-radius:50%;background:#e2560b;box-shadow:0 0 0 4px #fff}
@@ -600,3 +600,5 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .kit figcaption{font-size:14px;color:#6b5a4c;margin-top:8px}
 @media(max-width:1000px){.tline{grid-template-columns:repeat(3,minmax(0,1fr))}.tline::before{display:none}}
 @media(max-width:720px){.tline{grid-template-columns:minmax(0,1fr)}.kit{grid-template-columns:minmax(0,1fr)}}
+.excl.prem{background:#fff;color:#2b5d7e;box-shadow:inset 0 0 0 2px #2b5d7e}
+.excl.prem::before{content:"★ ";color:#e2560b}
