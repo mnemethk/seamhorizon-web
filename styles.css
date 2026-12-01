@@ -702,3 +702,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .clcity:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.16)}
 .clnote{font-size:15px;opacity:.75}
 @media(max-width:860px){.clgrid{grid-template-columns:1fr;gap:28px}}
+/* equilibrista: iconos, ficha 4 y la lista */
+.cast.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fico{width:68px;height:68px;color:#c9a35a;margin:6px 0 12px}
+.fico .ico{width:100%;height:100%;display:block}
+.lista{background:#120e0b}
+.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.tgt{position:relative;background:#1a140f;border:1px solid #3a2e21;border-radius:6px;padding:26px 26px 24px;overflow:hidden}
+.tgt::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border:2px solid rgba(178,40,30,.35);border-radius:50%;box-shadow:inset 0 0 0 22px transparent,0 0 0 18px rgba(178,40,30,.08)}
+.tgt .fico{color:#d9553f}
+.tgt .tcountry{font-family:Elite,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a8987c}
+.tgt h3{margin:6px 0 10px}
+.tgt p{margin:0;font-size:17px;line-height:1.55;color:#d8ccb6}
+.tgt.more{border-style:dashed}
+.tgt.more .fico{color:#c9a35a}
+@media(max-width:1100px){.cast.four{grid-template-columns:repeat(2,minmax(0,1fr))}.targets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cast.four,.targets{grid-template-columns:minmax(0,1fr)}}
+
+[hidden]{display:none!important}
