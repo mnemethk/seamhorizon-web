@@ -682,3 +682,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .pnum{background:#e2560b}
 .pcard.p2:hover{transform:translateY(-2px)}
 @media(max-width:900px){.premio{grid-template-columns:minmax(0,1fr)}.pcard{padding:26px}}
+/* volver */
+.backbar{padding:14px 0 0}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:inherit;text-decoration:none;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.7);transition:background .2s,transform .2s}
+.back:hover{background:#fff;transform:translateX(-2px)}
+.back small{font-weight:400;opacity:.65;font-size:13px}
+.w-eq .back,.w-en .back{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f3ece2}
+.w-eq .back:hover{background:rgba(255,255,255,.14)}
+@media(max-width:720px){.back small{display:none}.backbar{padding-top:10px}}
