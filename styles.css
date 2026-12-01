@@ -666,3 +666,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .buyin .chips a:hover{border-color:#e2560b;transform:translateY(-1px)}
 .buyin .chips small{font-weight:500;color:#9a6a47;font-size:13px}
 .buyin .vol{display:inline-block;margin-top:12px;font-size:15px;color:#7a3410}
+/* amigos: grilla amplia, sin barra de desplazamiento */
+.friends.row{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px;overflow:visible;scroll-snap-type:none;padding:0;margin-top:44px}
+.friends.row .friend.more{min-width:0}
+.friends.row .friend img{aspect-ratio:1/1;object-fit:cover}
+.friends.row .friend > div{padding:18px 18px 22px}
+@media(max-width:720px){.friends.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.prontos{padding:40px}
+.prontos ul{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:24px 20px;overflow:visible;scroll-snap-type:none;padding:0}
+@media(max-width:720px){.prontos{padding:24px}.prontos ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}}
