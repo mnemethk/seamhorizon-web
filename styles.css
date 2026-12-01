@@ -675,3 +675,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .prontos{padding:40px}
 .prontos ul{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:24px 20px;overflow:visible;scroll-snap-type:none;padding:0}
 @media(max-width:720px){.prontos{padding:24px}.prontos ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}}
+.premio{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+.pcard{display:flex;gap:24px;align-items:flex-start;background:#fff;border-radius:22px;padding:34px 36px;box-shadow:0 26px 50px -36px rgba(122,52,16,.55);text-decoration:none;color:inherit}
+.pcard h2{margin:6px 0 10px;font-size:clamp(26px,2.6vw,34px)}.pcard p{margin:0;font-size:17px}
+.pstar,.pnum{flex:0 0 auto;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font:600 34px Fredoka,sans-serif;background:#2b5d7e;color:#fff}
+.pnum{background:#e2560b}
+.pcard.p2:hover{transform:translateY(-2px)}
+@media(max-width:900px){.premio{grid-template-columns:minmax(0,1fr)}.pcard{padding:26px}}
