@@ -41,6 +41,12 @@
 <h2>Elige tu librería</h2><p class="lede">Editorial Trayecto lo distribuye en estas librerías. Precios revisados en cada tienda el 1 de diciembre de 2026.</p>
 <div class="stores"><a class="store" href="https://www.trayectobookstore.cl/el-hipopotamo-carlos"><b>Trayecto Bookstore</b><span>la librería de la editorial</span><i>CLP 17.990</i><em>Comprar →</em></a><a class="store" href="https://editorial-trayecto.cl/producto/el-hipopotamo-carlos/"><b>Editorial Trayecto</b><span>sitio de la editorial</span><i>CLP 18.990</i><em>Comprar →</em></a><a class="store" href="https://www.buscalibre.cl/libro-el-hipopotamo-carlos/9789564066844/p/68527873"><b>Buscalibre Chile</b><span>despacho a todo Chile</span><i>CLP 17.990</i><em>Comprar →</em></a><a class="store" href="https://www.antartica.cl/el-hipopotamo-carlos-9789564066844.html"><b>Antártica</b><span>librerías y tienda online</span><i>CLP 17.990</i><em>Comprar →</em></a><a class="store" href="https://leolibros.cl/products/el-hipopotamo-carlos-9789564066844"><b>LeoLibros · Qué Leo Copiapó</b><span>tienda online</span><i>CLP 18.000</i><em>Comprar →</em></a><a class="store" href="https://www.librerialolita.com/el-hipopotamo-carlos-nemeth-matias"><b>Librería Lolita</b><span>librería independiente</span><i>CLP 18.000</i><em>Comprar →</em></a><a class="store" href="https://librabooks.cl/hipopotamo-carlos-el"><b>Libra Independent Bookstore</b><span>librería independiente</span><i>CLP 18.200</i><em>Comprar →</em></a></div></div></section>
 
+<section class="band hojea"><div class="wrap">
+<span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Hojea el libro</span>
+<h2>Así parte la historia de Carlos</h2><p class="lede">Las primeras páginas de la edición de Editorial Trayecto, con las ilustraciones de Carolina Lucero.</p>
+<div class="flip" aria-label="Hojeador de las primeras páginas de El hipopótamo Carlos"><div class="ftrack" tabindex="0"><div class="fv one"><img src="img/prev/carlos-1.jpg" alt="El hipopótamo Carlos, edición de Editorial Trayecto, página 1" width="823" height="697" loading="lazy"></div><div class="fv one"><img src="img/prev/carlos-6.jpg" alt="El hipopótamo Carlos, edición de Editorial Trayecto, página 6" width="823" height="697" loading="lazy"></div><div class="fv one"><img src="img/prev/carlos-7.jpg" alt="El hipopótamo Carlos, edición de Editorial Trayecto, página 7" width="823" height="697" loading="lazy"></div><div class="fv one"><img src="img/prev/carlos-8.jpg" alt="El hipopótamo Carlos, edición de Editorial Trayecto, página 8" width="823" height="697" loading="lazy"></div><div class="fv one"><img src="img/prev/carlos-9.jpg" alt="El hipopótamo Carlos, edición de Editorial Trayecto, página 9" width="823" height="697" loading="lazy"></div><div class="fv one"><img src="img/prev/carlos-10.jpg" alt="El hipopótamo Carlos, edición de Editorial Trayecto, página 10" width="823" height="697" loading="lazy"></div><div class="fv one"><div class="fend"><span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">¿Y ahora qué pasa?</span><h3>Llega la sequía y Carlos tiene toda la comida.</h3><p>El final está en el libro impreso, en 7 librerías de Chile.</p><div class="btns"><a class="btn solid" href="https://www.trayectobookstore.cl/el-hipopotamo-carlos">Trayecto Bookstore <small>CLP 17.990</small></a><a class="btn" href="#librerias">Ver todas las librerías</a></div></div></div></div><div class="fnav"><button class="fb prev" type="button" aria-label="Página anterior">‹</button><span class="fcount"></span><button class="fb next" type="button" aria-label="Página siguiente">›</button></div></div>
+</div></section>
+
 <section class="band cwarm" id="volumen"><div class="wrap vgrid">
 <div><span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Por volumen</span>
 <h2>Para colegios, librerías y empresas</h2>
@@ -104,7 +110,14 @@ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isInt
 els.forEach(function(e){io.observe(e)});
 document.querySelectorAll('video[data-auto]').forEach(function(v){var o=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.35});o.observe(v)});
 })();</script>
-
+<script>document.querySelectorAll('.flip').forEach(function(f){var t=f.querySelector('.ftrack'),c=f.querySelector('.fcount'),
+items=function(){return [].slice.call(t.querySelectorAll(matchMedia('(max-width:720px)').matches?'.fv > *':'.fv'))};
+function cur(){var it=items(),x=t.scrollLeft+t.clientWidth/2,b=0;it.forEach(function(e,i){if(e.offsetLeft<=x)b=i});return b}
+function upd(){var it=items();c.textContent=(cur()+1)+' / '+it.length}
+function go(d){var it=items(),i=Math.max(0,Math.min(it.length-1,cur()+d)),e=it[i];t.scrollTo({left:e.offsetLeft-(t.clientWidth-e.offsetWidth)/2,behavior:'smooth'})}
+f.querySelector('.prev').onclick=function(){go(-1)};f.querySelector('.next').onclick=function(){go(1)};
+t.addEventListener('keydown',function(e){if(e.key=='ArrowRight'){go(1);e.preventDefault()}if(e.key=='ArrowLeft'){go(-1);e.preventDefault()}});
+t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(upd,60)});addEventListener('resize',upd);upd()})</script>
 
 </body>
 </html>

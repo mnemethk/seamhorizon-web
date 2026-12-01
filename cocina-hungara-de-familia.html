@@ -45,6 +45,11 @@
 <div class="btns" style="justify-content:center"><button class="btn" id="rx-more" type="button" hidden style="background:#fff;cursor:pointer;font-family:Nunito,sans-serif">Ver todas las recetas</button></div>
 </div></section>
 
+<section class="band hojea"><div class="wrap">
+<span class="hand kick" style="font-size:28px">hojea el libro</span><h2>Las primeras páginas</h2><p style="font-size:19px;max-width:60ch">La portada, la entrada de Aperitivos y dos recetas con su foto, tal como salen en el libro.</p>
+<div class="flip" aria-label="Hojeador de las primeras páginas de Cocina Húngara de Familia"><div class="ftrack" tabindex="0"><div class="fv one"><img src="img/prev/ck-1.jpg" alt="Cocina Húngara de Familia, página 1" width="720" height="932" loading="lazy"></div><div class="fv one"><img src="img/prev/ck-9.jpg" alt="Cocina Húngara de Familia, página 9" width="720" height="932" loading="lazy"></div><div class="fv"><img src="img/prev/ck-12.jpg" alt="Cocina Húngara de Familia, página 12" width="720" height="932" loading="lazy"><img src="img/prev/ck-13.jpg" alt="Cocina Húngara de Familia, página 13" width="720" height="932" loading="lazy"></div><div class="fv"><img src="img/prev/ck-14.jpg" alt="Cocina Húngara de Familia, página 14" width="720" height="932" loading="lazy"><img src="img/prev/ck-15.jpg" alt="Cocina Húngara de Familia, página 15" width="720" height="932" loading="lazy"></div><div class="fv one"><div class="fend"><span class="hand" style="font-size:26px">y más de cien recetas</span><h3>Gulyás, pörkölt, paprikás csirke, lángos, pogácsa…</h3><p>El libro completo en tapa blanda, tapa dura o Kindle.</p><div class="btns"><a class="btn solid" href="https://www.amazon.com/dp/B0HRBG9587">Tapa blanda <small>USD 39,90</small></a><a class="btn" href="https://www.amazon.com/dp/B0HRBC19RK">Kindle <small>USD 6,99</small></a></div></div></div></div><div class="fnav"><button class="fb prev" type="button" aria-label="Página anterior">‹</button><span class="fcount"></span><button class="fb next" type="button" aria-label="Página siguiente">›</button></div></div>
+</div></section>
+
 <section class="band" style="background:#f4e6cf"><div class="wrap">
 <span class="hand kick" style="font-size:28px">02 · adentro del libro</span>
 <h2 style="margin-bottom:30px">Ensalada húngara de pepino</h2>
@@ -93,7 +98,14 @@ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isInt
 els.forEach(function(e){io.observe(e)});
 document.querySelectorAll('video[data-auto]').forEach(function(v){var o=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.35});o.observe(v)});
 })();</script>
-
+<script>document.querySelectorAll('.flip').forEach(function(f){var t=f.querySelector('.ftrack'),c=f.querySelector('.fcount'),
+items=function(){return [].slice.call(t.querySelectorAll(matchMedia('(max-width:720px)').matches?'.fv > *':'.fv'))};
+function cur(){var it=items(),x=t.scrollLeft+t.clientWidth/2,b=0;it.forEach(function(e,i){if(e.offsetLeft<=x)b=i});return b}
+function upd(){var it=items();c.textContent=(cur()+1)+' / '+it.length}
+function go(d){var it=items(),i=Math.max(0,Math.min(it.length-1,cur()+d)),e=it[i];t.scrollTo({left:e.offsetLeft-(t.clientWidth-e.offsetWidth)/2,behavior:'smooth'})}
+f.querySelector('.prev').onclick=function(){go(-1)};f.querySelector('.next').onclick=function(){go(1)};
+t.addEventListener('keydown',function(e){if(e.key=='ArrowRight'){go(1);e.preventDefault()}if(e.key=='ArrowLeft'){go(-1);e.preventDefault()}});
+t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(upd,60)});addEventListener('resize',upd);upd()})</script>
 <script>
 (function(){var list=document.getElementById('rx');if(!list)return;var items=[].slice.call(list.children),chips=[].slice.call(document.querySelectorAll('.chip')),q=document.querySelector('.rx-search'),count=document.querySelector('.rx-count'),f='all';
 function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}

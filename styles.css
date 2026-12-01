@@ -630,3 +630,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .hojea.dark .fend .btn:not(.solid){color:#1b1713;border-color:#1b1713}
 .fv img{width:min(38%,430px)}
 @media(max-width:720px){.fv img{width:84vw}}
+.w-ck .hojea{background:#fbf6ee}
+.w-ck .hojea .fend{background:#fff}
+.fv.one img[src*="carlos-"]{width:min(56%,640px)}
+@media(max-width:720px){.fv.one img[src*="carlos-"]{width:84vw}}
