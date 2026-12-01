@@ -659,3 +659,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .gacts{font-size:19px;max-width:70ch;padding-left:22px}.gacts li{margin-bottom:14px}
 .gband{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}.gband h2{margin:6px 0}
 @media(max-width:900px){.gu,.gcols{grid-template-columns:minmax(0,1fr)}}
+.buyin{margin:22px 0 18px}.buyin>b{display:block;font:600 14px Fredoka,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e2560b;margin-bottom:10px}
+.buyin .chips{display:flex;flex-wrap:wrap;gap:8px}
+.buyin .chips a{display:inline-flex;gap:6px;align-items:baseline;padding:9px 14px;border-radius:999px;background:#fff;border:1.5px solid #f1c7a6;color:#2b5d7e;font:600 15px Nunito,sans-serif;text-decoration:none;transition:.2s}
+.buyin .chips a:first-child{background:#e2560b;border-color:#e2560b;color:#fff}.buyin .chips a:first-child small{color:#ffe3cf}
+.buyin .chips a:hover{border-color:#e2560b;transform:translateY(-1px)}
+.buyin .chips small{font-weight:500;color:#9a6a47;font-size:13px}
+.buyin .vol{display:inline-block;margin-top:12px;font-size:15px;color:#7a3410}
