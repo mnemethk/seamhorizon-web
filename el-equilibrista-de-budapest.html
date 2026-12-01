@@ -69,6 +69,11 @@
 <figure class="vreel"><video data-auto muted loop playsinline preload="none" poster="vid/eq-dos-ramas.jpg" width="540" height="960"><source src="vid/eq-dos-ramas.mp4" type="video/mp4"></video><figcaption>Antes de la novela: las dos ramas de la familia</figcaption></figure>
 </div></div></section>
 
+<section class="band hojea dark"><div class="wrap">
+<span class="elite kick">Hojea el libro</span><h2 style="margin-top:12px">Las primeras páginas</h2><p style="font-size:19px;max-width:60ch">La portadilla, el índice de los nueve tomos y el comienzo del Prólogo, tal como salen en la edición impresa.</p>
+<div class="flip" aria-label="Hojeador de las primeras páginas de El Equilibrista de Budapest"><div class="ftrack" tabindex="0"><div class="fv one"><img src="img/prev/eq-3.jpg" alt="El Equilibrista de Budapest, edición impresa, página 3" width="720" height="1080" loading="lazy"></div><div class="fv"><img src="img/prev/eq-9.jpg" alt="El Equilibrista de Budapest, edición impresa, página 9" width="720" height="1080" loading="lazy"><img src="img/prev/eq-10.jpg" alt="El Equilibrista de Budapest, edición impresa, página 10" width="720" height="1080" loading="lazy"></div><div class="fv"><img src="img/prev/eq-13.jpg" alt="El Equilibrista de Budapest, edición impresa, página 13" width="720" height="1080" loading="lazy"><img src="img/prev/eq-14.jpg" alt="El Equilibrista de Budapest, edición impresa, página 14" width="720" height="1080" loading="lazy"></div><div class="fv"><img src="img/prev/eq-15.jpg" alt="El Equilibrista de Budapest, edición impresa, página 15" width="720" height="1080" loading="lazy"><img src="img/prev/eq-16.jpg" alt="El Equilibrista de Budapest, edición impresa, página 16" width="720" height="1080" loading="lazy"></div><div class="fv"><img src="img/prev/eq-17.jpg" alt="El Equilibrista de Budapest, edición impresa, página 17" width="720" height="1080" loading="lazy"><img src="img/prev/eq-18.jpg" alt="El Equilibrista de Budapest, edición impresa, página 18" width="720" height="1080" loading="lazy"></div><div class="fv one"><div class="fend"><span class="elite">Sigue en el libro</span><h3>Matt István acaba de empezar su día.</h3><p>Lee el resto en Kindle o en tapa blanda.</p><div class="btns"><a class="btn solid" href="https://www.amazon.com/dp/B0H565MKHJ">eBook Kindle <small>USD 2,99</small></a><a class="btn" href="https://www.amazon.com/dp/9560304038">Tapa blanda <small>USD 9,99</small></a></div></div></div></div><div class="fnav"><button class="fb prev" type="button" aria-label="Página anterior">‹</button><span class="fcount"></span><button class="fb next" type="button" aria-label="Página siguiente">›</button></div></div>
+</div></section>
+
 <section class="band grain" style="background:#15110d"><div class="wrap excerpt">
 <div><svg class="pitch" viewBox="0 0 600 420" role="img" aria-label="Esquema de un arco de fútbol con las trayectorias que Matt calcula antes del disparo">
 <g fill="none" stroke="#a79a7a" stroke-width="2.4" opacity=".75"><rect x="40" y="30" width="520" height="360"/><rect x="150" y="190" width="300" height="200"/><rect x="225" y="300" width="150" height="90"/><path d="M215 190 A90 90 0 0 1 385 190"/></g>
@@ -118,6 +123,14 @@ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isInt
 els.forEach(function(e){io.observe(e)});
 document.querySelectorAll('video[data-auto]').forEach(function(v){var o=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.35});o.observe(v)});
 })();</script>
+<script>document.querySelectorAll('.flip').forEach(function(f){var t=f.querySelector('.ftrack'),c=f.querySelector('.fcount'),
+items=function(){return [].slice.call(t.querySelectorAll(matchMedia('(max-width:720px)').matches?'.fv > *':'.fv'))};
+function cur(){var it=items(),x=t.scrollLeft+t.clientWidth/2,b=0;it.forEach(function(e,i){if(e.offsetLeft<=x)b=i});return b}
+function upd(){var it=items();c.textContent=(cur()+1)+' / '+it.length}
+function go(d){var it=items(),i=Math.max(0,Math.min(it.length-1,cur()+d)),e=it[i];t.scrollTo({left:e.offsetLeft-(t.clientWidth-e.offsetWidth)/2,behavior:'smooth'})}
+f.querySelector('.prev').onclick=function(){go(-1)};f.querySelector('.next').onclick=function(){go(1)};
+t.addEventListener('keydown',function(e){if(e.key=='ArrowRight'){go(1);e.preventDefault()}if(e.key=='ArrowLeft'){go(-1);e.preventDefault()}});
+t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(upd,60)});addEventListener('resize',upd);upd()})</script>
 
 </body>
 </html>

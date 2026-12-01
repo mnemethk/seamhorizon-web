@@ -93,6 +93,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isInt
 els.forEach(function(e){io.observe(e)});
 document.querySelectorAll('video[data-auto]').forEach(function(v){var o=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.35});o.observe(v)});
 })();</script>
+
 <script>
 (function(){var list=document.getElementById('rx');if(!list)return;var items=[].slice.call(list.children),chips=[].slice.call(document.querySelectorAll('.chip')),q=document.querySelector('.rx-search'),count=document.querySelector('.rx-count'),f='all';
 function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
