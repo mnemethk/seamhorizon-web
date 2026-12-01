@@ -720,3 +720,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 @media(max-width:640px){.cast.four,.targets{grid-template-columns:minmax(0,1fr)}}
 
 [hidden]{display:none!important}
+/* cocina: selector de recetas */
+.cksel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 30px}
+.ckt{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;border-radius:14px;padding:8px;background:rgba(255,255,255,.55);border:2px solid transparent;transition:border-color .2s,background .2s,transform .2s}
+.ckt img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.ckt span{font:600 16px Nunito,sans-serif;padding:0 4px 4px;color:#2b2018}
+.ckt:hover{transform:translateY(-2px);background:#fff}
+.ckt[aria-selected="true"]{border-color:var(--pap,#b8341f);background:#fff}
+.ckt:focus-visible{outline:3px solid var(--pap,#b8341f);outline-offset:2px}
+.ckpanel .rpg{font-size:14px;opacity:.7;margin:6px 0 0}
+.ckpanel .btns{margin-top:16px}
+@media(max-width:720px){.cksel{grid-template-columns:repeat(2,minmax(0,1fr))}}
