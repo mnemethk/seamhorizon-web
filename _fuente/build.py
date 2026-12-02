@@ -127,6 +127,9 @@ def backbtn(fname, ld, lang):
             f'onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){{history.back();return false}}">'
             f'<span aria-hidden="true">←</span> {lab}</a></div></div>\n')
 
+import hashlib
+CSSV = hashlib.md5(open(os.path.join(OUT, "styles.css"), "rb").read()).hexdigest()[:8]
+
 def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="img/og-seam-horizon.jpg", ogtype="website", dark=False, script=""):
     url = BASE + "/" + ("" if fname == "index.html" else fname)
     alts = "".join(f'<link rel="alternate" hreflang="{k}" href="{BASE}/{"" if v=="index.html" else v}">\n' for k, v in (alternates or {}).items())
@@ -149,7 +152,7 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
 <meta name="theme-color" content="{"#0d0a08" if dark else "#ffffff"}">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preload" href="fonts/raleway-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={CSSV}">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>
 </head>
 <body class="w-{bodycls}">
