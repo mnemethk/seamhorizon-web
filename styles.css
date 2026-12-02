@@ -904,3 +904,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .gal3 img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s ease}.gal3 figure:hover img{transform:scale(1.06)}
 @media(max-width:900px){.c2tiles{grid-template-columns:1fr 1fr}.c2row{grid-template-columns:1fr}}
 @media(max-width:560px){.gal3{grid-template-columns:1fr 1fr}.gal3 figure:first-child{grid-column:span 2}.bill{grid-template-columns:64px 1fr 84px;font-size:13px}}
+.div.rp .pic.rpart{background:#15151F;display:grid;grid-template-columns:1fr 1fr}
+.div.rp .pic.rpart img{width:100%;height:100%;object-fit:cover}
+.div.rp .pic.rpart img+img{border-left:3px solid #fff}
+.div.rp .pic::after{background:linear-gradient(rgba(21,21,31,.05) 10%,rgba(21,21,31,.55) 45%,rgba(21,21,31,.92))}
+.foot.simple{padding:34px 0}
+.sfoot{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.sfoot .flogo{height:44px;width:auto}
+.sfoot nav{display:flex;gap:26px;flex-wrap:wrap;margin-left:auto}
+.sfoot nav a{color:#fff;text-decoration:none;opacity:.85;font-size:15px}.sfoot nav a:hover{opacity:1;text-decoration:underline}
+.sfoot .cp{width:100%;font-size:13px;opacity:.55;color:#fff}
+@media(max-width:640px){.sfoot nav{margin-left:0;flex-direction:column;gap:12px}}

@@ -72,8 +72,12 @@ def header(cur, dark=False, lang="es"):
 <header class="bar"><div class="wrap"><a class="logo" href="index.html" aria-label="SEAM Horizon, inicio"><img src="{logo}" alt="SEAM Horizon" width="440" height="173"></a>
 <nav class="tabs" aria-label="{"Secciones" if lang=="es" else "Sections"}">{tabs}</nav>{'<a class="langsw" href="the-budapest-tightrope-walker.html" lang="en" hreflang="en" title="The Budapest Tightrope Walker, English edition">EN</a>' if lang=="es" else '<a class="langsw" href="el-equilibrista-de-budapest.html" lang="es" hreflang="es" title="Edición en español">ES</a>'}</div><hr class="thread"></header>'''
 
-def footer(lang="es"):
+def footer(lang="es", simple=False):
     es = lang == "es"
+    if simple:
+        return '''<footer class="foot simple"><div class="wrap sfoot"><img class="flogo" src="img/seam-horizon-logo-claro.png" alt="SEAM Horizon" width="440" height="173" loading="lazy">
+<nav aria-label="Pie de página"><a href="contacto.html">Contáctanos</a><a href="trabaja-con-nosotros.html">Trabaja con nosotros</a><a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></nav>
+<span class="cp">© 2026 SEAM Horizon SpA</span></div></footer>'''
     return f'''<footer class="foot"><div class="wrap cols">
 <div><img class="flogo" src="img/seam-horizon-logo-claro.png" alt="SEAM Horizon" width="440" height="173" loading="lazy">
 <p>{"SEAM son Stefanie, Emilia, Agustín y Matías. Editorial y representaciones comerciales." if es else "SEAM stands for Stefanie, Emilia, Agustín and Matías. A family office with two divisions: publishing and brand representation."}</p></div>
@@ -153,7 +157,7 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
 <main id="contenido">
 {backbtn(fname, ld, lang)}{body}
 </main>
-{footer(lang)}
+{footer(lang, simple=(world == "fo"))}
 {REVEAL}
 {FLIPJS if 'class="flip"' in body else ""}
 {script}
@@ -1042,7 +1046,7 @@ fo_body = f'''<section class="hero fohero"><div class="wrap band">
 <div class="divs">
 <a class="div ed" href="editorial.html"><div class="pic"><img src="img/seam-familia.jpg" alt="Acuarela de la familia SEAM caminando de la mano" width="1100" height="1650"></div>
 <div class="txt"><h3>Editorial</h3><p>Nuestros libros: Emi y Atín, El Equilibrista de Budapest y Cocina Húngara de Familia.</p><span class="go">Entrar →</span></div></a>
-<a class="div rp" href="cl/representaciones-comerciales.html"><div class="pic rpart" aria-hidden="true"></div>
+<a class="div rp" href="cl/representaciones-comerciales.html"><div class="pic rpart"><img src="img/rep/cables-detalle.jpg" alt="Carretes de cable eléctrico de Todo Cables" width="1200" height="900"><img src="img/rep/edify-paneles.jpg" alt="Paneles solares de Edify en el techo de una casa" width="900" height="900"></div>
 <div class="txt"><h3>Representaciones Comerciales</h3><p>Marcas que representamos: Todo Cables y Edify.</p><span class="go">Entrar →</span></div></a>
 </div></div></section>'''
 FO_ORG = {"@type": "Organization", "@id": BASE + "/#seamhorizon", "name": "SEAM Horizon SpA", "url": BASE + "/", "logo": BASE + "/img/seam-horizon-logo.png",
