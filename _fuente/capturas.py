@@ -9,6 +9,6 @@ with sync_playwright() as p:
             pg = b.new_page(viewport={"width": w, "height": 900})
             pg.goto(f"file://{ROOT}/{name}.html"); pg.wait_for_timeout(1500)
             pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))"); pg.wait_for_timeout(800)
-            pg.screenshot(path=f"/tmp/v_{name}_{w}.png", full_page=True)
+            pg.screenshot(path=f"/tmp/v_{name.replace('/','_')}_{w}.png", full_page=True)
             print(name, w, pg.evaluate("document.documentElement.scrollWidth"), pg.evaluate("document.documentElement.scrollHeight"))
     b.close()
