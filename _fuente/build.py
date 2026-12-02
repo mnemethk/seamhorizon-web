@@ -83,7 +83,7 @@ def footer(lang="es", simple=False):
 <p>{"SEAM son Stefanie, Emilia, Agustín y Matías. Editorial y representaciones comerciales." if es else "SEAM stands for Stefanie, Emilia, Agustín and Matías. A family office with two divisions: publishing and brand representation."}</p></div>
 <div><h2>SEAM Horizon</h2><ul><li><a href="index.html">Inicio</a></li><li><a href="editorial.html">{"Editorial" if es else "Publishing"}</a></li><li><a href="cl/representaciones-comerciales.html">{"Representaciones comerciales" if es else "Brand representation"}</a></li><li><a href="cl/todo-cables-materiales-electricos.html">Todo Cables</a></li><li><a href="cl/edify-energia-solar.html">{"Edify, energía solar" if es else "Edify, solar energy"}</a></li></ul></div>
 <div><h2>{"Libros" if es else "Books"}</h2><ul><li><a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a></li><li><a href="cl/el-hipopotamo-carlos.html">El hipopótamo Carlos</a></li><li><a href="el-equilibrista-de-budapest.html">El Equilibrista de Budapest</a></li><li><a href="the-budapest-tightrope-walker.html" lang="en">The Budapest Tightrope Walker</a></li><li><a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a></li></ul></div>
-<div><h2>{"Contacto" if es else "Contact"}</h2><ul><li><a href="contacto.html">{"Editoriales y derechos" if es else "Publishers and rights"}</a></li><li><a href="contacto.html#prensa">{"Prensa y publicistas" if es else "Press"}</a></li><li><a href="contacto.html#colegios">{"Librerías y colegios" if es else "Bookstores and schools"}</a></li><li><a href="trabaja-con-nosotros.html">{"Trabaja con nosotros" if es else "Work with us"}</a></li><li><a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></li></ul></div>
+<div><h2>{"Contacto" if es else "Contact"}</h2><ul><li><a href="contacto.html#marcas">{"Representación de marcas" if es else "Brand representation"}</a></li><li><a href="contacto.html#derechos">{"Editoriales y derechos" if es else "Publishers and rights"}</a></li><li><a href="contacto.html#prensa">{"Prensa y publicistas" if es else "Press"}</a></li><li><a href="contacto.html#colegios">{"Librerías y colegios" if es else "Bookstores and schools"}</a></li><li><a href="trabaja-con-nosotros.html">{"Trabaja con nosotros" if es else "Work with us"}</a></li><li><a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></li></ul></div>
 <div><h2>Instagram</h2><ul><li><a href="{IG['emi']}" rel="me">@lasamistadesdeemiyatin</a></li><li><a href="{IG['eq']}" rel="me">@elequilibristadebudapest</a></li><li><a href="{IG['cocina']}" rel="me">@cocinahungara</a></li></ul></div>
 </div><div class="wrap legal">© 2026 SEAM Horizon SpA · {"Precios en Amazon.com al 30 de noviembre de 2026." if es else "Prices on Amazon.com as of November 30, 2026."}</div></footer>'''
 
@@ -279,36 +279,40 @@ eq_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="Una e
 <p class="ku">Incluido en Kindle Unlimited · <a href="the-budapest-tightrope-walker.html" hreflang="en" lang="en">Also in English</a></p>
 </div></div></section>
 
-<section class="band grain"><div class="wrap">
-<span class="elite kick">01 · De qué se trata</span>
-<div class="dossier" style="margin-top:22px"><div class="head"><span>Expediente N.º 1940-BUD</span><span>Banco Nacional de Crédito de Hungría</span><span>3 de septiembre de 1940 · 07:00</span></div>
+<section class="eqbuy" id="comprar"><div class="wrap">
+<img class="eqcover" src="img/eq-portada.jpg" alt="Portada de El Equilibrista de Budapest: un lobo sobre una roca frente a Budapest en llamas" width="390" height="624">
+<div><h2>Cómpralo en Amazon</h2>
+<p class="eqsub">Los nueve tomos en un solo libro. Elige cómo leerlo.</p>
+<div class="buy">
+<a href="{AMZ}B0H565MKHJ"><span>eBook Kindle · español</span><b>USD 2,99</b><span>Gratis con Kindle Unlimited</span></a>
+<a href="{AMZ}9560304038"><span>Tapa blanda · español</span><b>USD 9,99</b><span>ISBN 9560304038</span></a>
+<a href="the-budapest-tightrope-walker.html" lang="en"><span>Kindle eBook · English</span><b>USD 2.99</b><span>The Budapest Tightrope Walker</span></a>
+</div></div></div></section>
+
+<section class="band grain eqstory"><div class="wrap">
+<div class="dossier"><div class="head"><span>Expediente N.º 1940-BUD</span><span>Banco Nacional de Crédito de Hungría</span><span>3 de septiembre de 1940 · 07:00</span></div>
 <div class="stamp">Confidencial</div>
 <p>Budapest, 1940. Mientras Europa se convierte en un incendio de balas y bombas, cinco de los hombres más ricos del planeta entran sin avisar en la oficina de Matt István, el banquero más discreto de Europa y custodio de la Cuenta Cero, el oro secreto de los gobiernos en guerra.</p>
 <p>No vienen a negociar. Han decidido frenar la carrera hacia la bomba atómica con la única arma capaz de doblegar a un imperio: el dinero. Y necesitan a Matt para el mayor magnicidio jamás planeado: eliminar a los líderes de las potencias que empujan al mundo al abismo.</p>
 <p>La cuenta es simple y monstruosa: sacar del tablero a los hombres exactos para que nadie gane la guerra ni llegue a la bomba. Si sobra uno, el mundo se cae. Si falta uno, también. Por ese alambre camina Matt István.</p>
 </div></div></section>
 
-<section class="claims grain"><div class="wrap">
-<p class="claim c1">Catorce líderes en la mira.</p>
-<p class="claim c2">¿Y si la plata hubiera frenado la bomba?</p>
-<p class="claim c3">Cinco millonarios. Un banquero. Cero margen.</p>
-<p class="claim c4">Budapest, 1940. Hitler, Stalin, Roosevelt, Churchill, Mussolini.</p>
-</div></section>
+<div class="eqmarq" aria-label="Catorce líderes en la mira. · ¿Y si la plata hubiera frenado la bomba? · Cinco millonarios. Un banquero. Cero margen. · Si sobra uno, el mundo se cae. Si falta uno, también."><div class="mt"><span>Catorce líderes en la mira.</span><i aria-hidden="true">✦</i><span>¿Y si la plata hubiera frenado la bomba?</span><i aria-hidden="true">✦</i><span>Cinco millonarios. Un banquero. Cero margen.</span><i aria-hidden="true">✦</i><span>Si sobra uno, el mundo se cae. Si falta uno, también.</span><i aria-hidden="true">✦</i><span>Catorce líderes en la mira.</span><i aria-hidden="true">✦</i><span>¿Y si la plata hubiera frenado la bomba?</span><i aria-hidden="true">✦</i><span>Cinco millonarios. Un banquero. Cero margen.</span><i aria-hidden="true">✦</i><span>Si sobra uno, el mundo se cae. Si falta uno, también.</span><i aria-hidden="true">✦</i></div></div>
 
-<section class="band" style="padding-top:20px"><div class="wrap">
-<span class="elite">Los nuestros</span><h2 style="margin-top:12px">Matt, Stef, Lenke y la COM</h2>
+<section class="band eqcast"><div class="wrap">
+<h2>Quiénes mueven los hilos</h2>
+<p class="eqintro">La guerra no se gana en el frente. Se gana en una bóveda de Budapest.</p>
 <div class="cast four">
 <article class="file"><span class="tabl">Ficha 01</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40 Q32 46 60 40"/><path d="M10 26 L54 26"/><circle cx="32" cy="14" r="4"/><path d="M32 18 V32 M32 32 L26 42 M32 32 L38 42 M32 22 L22 26 M32 22 L42 26"/></svg></div><h3>Matt István</h3><dl><dt>Cargo</dt><dd>Director del Banco Nacional de Crédito de Hungría</dd><dt>Antes</dt><dd>Arquero del Újpest y de la selección. La prensa lo llamaba «El Halcón de Hungría»</dd><dt>Custodia</dt><dd>La Cuenta Cero</dd></dl></article>
 <article class="file"><span class="tabl">Ficha 02</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 54 L46 14"/><circle cx="49" cy="10" r="5"/><path d="M45 22 C52 18 56 24 52 30 M38 30 C44 28 46 34 42 38"/><path d="M14 54 l-4 4"/></svg></div><h3>Stef Nikolett</h3><dl><dt>Oficio</dt><dd>Espía</dd><dt>Ubicación</dt><dd>Infiltrada en las SS</dd><dt>Arma</dt><dd>Un pinche de acero en el moño</dd></dl></article>
 <article class="file"><span class="tabl">Ficha 03</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 L22 26 L32 22 L42 26 L50 10 L48 34 L40 48 L32 54 L24 48 L16 34 Z"/><path d="M24 34 l4 2 M40 34 l-4 2"/><path d="M29 46 L32 49 L35 46"/></svg></div><h3>Lenke Kovács</h3><dl><dt>Apariencia</dt><dd>Una anciana a la que nadie mira</dd><dt>Nota</dt><dd>Más peligrosa que una loba</dd><dt>Base</dt><dd>Budapest</dd></dl></article>
 <article class="file"><span class="tabl">Ficha 04</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="15"/><path d="M32 10 v5 M32 49 v5 M10 32 h5 M49 32 h5"/><ellipse cx="32" cy="32" rx="5" ry="7"/></svg></div><h3>La COM</h3><dl><dt>Qué es</dt><dd>La Congregación de Millonarios</dd><dt>Quiénes</dt><dd>Cinco de los hombres más ricos del planeta. Thorne, Davies y Liu entre ellos</dd><dt>Arma</dt><dd>El dinero</dd></dl></article>
 </div>
-<p style="margin-top:30px;font-size:20px;max-width:60ch">La guerra no se gana en el frente. Se gana en una bóveda de Budapest.</p>
 </div></section>
 
 <section class="band grain lista"><div class="wrap">
-<span class="elite kick">La lista</span><h2 style="margin-top:12px">Los peores del siglo, en su peor versión</h2>
-<p style="font-size:20px;max-width:62ch;margin-top:14px">Hitler, Stalin, Roosevelt, Churchill y Mussolini como nunca los viste: más bizarros, más maléficos y más tiranos que en los libros de historia. Catorce nombres en la mira de la COM.</p>
+<h2>Los peores del siglo, en su peor versión</h2>
+<p class="eqintro">Hitler, Stalin, Roosevelt, Churchill y Mussolini como nunca los viste: más bizarros, más maléficos y más tiranos que en los libros de historia. Catorce nombres en la mira de la COM.</p>
 <div class="targets">
 <article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 C14 24 20 28 24 30 M52 12 C50 24 44 28 40 30"/><path d="M20 30 C20 44 26 54 32 54 C38 54 44 44 44 30 Z"/><path d="M26 38 l4 2 M38 38 l-4 2"/><path d="M28 48 h8"/></svg></div><span class="tcountry">Alemania</span><h3>Adolf Hitler</h3><p>La Bestia. Quiere territorio, sangre y adoración, y Europa no le alcanza.</p></article>
 <article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="48" height="34" rx="3"/><path d="M8 18 L32 36 L56 18"/><path d="M34 6 L28 20 H36 L30 32"/></svg></div><span class="tcountry">Unión Soviética</span><h3>Iósif Stalin</h3><p>Mueve cables falsos para aterrar a sus propios aliados. Su plan maestro tiene doble fondo.</p></article>
@@ -316,47 +320,43 @@ eq_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="Una e
 <article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 H34 L40 26 H48 C54 26 56 32 56 36 C56 46 48 50 42 50 C36 50 34 44 34 38 V34 H8 Z"/><path d="M44 20 c0 -4 4 -4 4 -8 M50 20 c0 -4 4 -4 4 -8"/></svg></div><span class="tcountry">Reino Unido</span><h3>Winston Churchill</h3><p>Dirige la guerra desde un búnker bajo Londres, pipa en mano, a semanas de tener un proyectil atómico.</p></article>
 <article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="40" height="30" rx="4"/><path d="M24 22 V16 H40 V22"/><path d="M32 30 V44 M25 37 H39"/></svg></div><span class="tcountry">Italia</span><h3>Benito Mussolini</h3><p>El Duce. El primer nombre de la lista.</p></article>
 <article class="tgt more"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M32 4 V16 M32 48 V60 M4 32 H16 M48 32 H60"/><circle cx="32" cy="32" r="3"/></svg></div><span class="tcountry">Y más</span><h3>Nueve nombres más</h3><p>Primeros ministros, generales y jefes de Estado. Catorce en total.</p></article>
-</div></div></section>
+</div></section>
 
-<section class="band" style="padding-top:40px"><div class="wrap">
-<span class="elite kick">02 · Adentro del libro</span><h2 style="margin-top:12px">Tres escenas</h2>
+<section class="band grain eqread"><div class="wrap excerpt">
+<div>{pitch}<p class="elite" style="margin-top:14px">«István no ataja, audita la portería.»</p></div>
+<div><h2>Así empieza</h2>
+<blockquote style="margin-top:18px">Budapest, 1940. Matt István, a sus treinta y cinco años, no era un hombre; era una máquina de medir y optimizar riesgos. Medía 185 centímetros, una torre de disciplina y acero húngaro, con una complexión atlética que la sastrería inglesa apenas lograba disimular.<br><br>La hora exacta eran las 7:00 de la mañana del 3 de septiembre de 1940. La precisión era su religión, el sustituto exacto de la adrenalina y la gloria que había perdido. Su vida entera, ahora, era un algoritmo.<cite>El Equilibrista de Budapest · Prólogo</cite></blockquote>
+<div class="btns"><a class="btn" href="#hojea">Sigue leyendo aquí ↓</a></div></div>
+</div></section>
+
+<section class="band hojea dark" id="hojea"><div class="wrap">
+<h2>Hojea el libro</h2><p class="eqintro">La portadilla, el índice de los nueve tomos y el comienzo del Prólogo, tal como salen en la edición impresa.</p>
+{eq_flip}
+</div></section>
+
+<section class="band eqscenes"><div class="wrap">
+<h2>Tres escenas</h2>
 <div class="reels">
 <figure class="vreel"><video data-auto muted loop playsinline preload="none" poster="vid/eq-lenke.jpg" width="540" height="960"><source src="vid/eq-lenke.mp4" type="video/mp4"></video><figcaption>Lenke en la antesala</figcaption></figure>
 <figure class="vreel"><video data-auto muted loop playsinline preload="none" poster="vid/eq-carta-davies.jpg" width="540" height="960"><source src="vid/eq-carta-davies.mp4" type="video/mp4"></video><figcaption>La carta a Davies</figcaption></figure>
 <figure class="vreel"><video data-auto muted loop playsinline preload="none" poster="vid/eq-dos-ramas.jpg" width="540" height="960"><source src="vid/eq-dos-ramas.mp4" type="video/mp4"></video><figcaption>Antes de la novela: las dos ramas de la familia</figcaption></figure>
-</div></div></section>
-
-<section class="band hojea dark"><div class="wrap">
-<span class="elite kick">Hojea el libro</span><h2 style="margin-top:12px">Ábrelo</h2><p style="font-size:19px;max-width:60ch">La portadilla, el índice de los nueve tomos y el comienzo del Prólogo, tal como salen en la edición impresa.</p>
-{eq_flip}
-</div></section>
-
-<section class="band grain" style="background:#15110d"><div class="wrap excerpt">
-<div>{pitch}<p class="elite" style="margin-top:14px">«István no ataja, audita la portería.»</p></div>
-<div><span class="elite">Primeras líneas · Tomo I</span>
-<blockquote style="margin-top:18px">Budapest, 1940. Matt István, a sus treinta y cinco años, no era un hombre; era una máquina de medir y optimizar riesgos. Medía 185 centímetros, una torre de disciplina y acero húngaro, con una complexión atlética que la sastrería inglesa apenas lograba disimular.<br><br>La hora exacta eran las 7:00 de la mañana del 3 de septiembre de 1940. La precisión era su religión, el sustituto exacto de la adrenalina y la gloria que había perdido. Su vida entera, ahora, era un algoritmo.<cite>El Equilibrista de Budapest · Prólogo</cite></blockquote>
-<div class="btns"><a class="btn" href="{AMZ}B0H565MKHJ">Leer la muestra gratis en Amazon</a></div></div>
 </div></section>
 
 <section class="band grain" style="background:#15110d"><div class="wrap author">
 <img src="img/eq-puente.jpg" alt="Un hombre con abrigo y sombrero cruza un puente de Budapest en la niebla" width="720" height="700" loading="lazy">
-<div><span class="elite kick">03 · Detrás del libro</span><h2 style="margin-top:12px">Para Stefanie</h2>
+<div><h2>Para Stefanie</h2>
 <p>Matías Esteban Nemeth nació en Argentina en 1986 y creció en Chile. Es ingeniero civil industrial. Por una línea, sus abuelos escaparon de la caída del Imperio Austro-Húngaro; por la otra, huyeron del régimen comunista después de la Segunda Guerra Mundial.</p>
 <p>De esa herencia nació la pregunta que mueve la saga: qué vivieron, qué callaron, y qué habría pasado si alguien hubiera tenido el poder de detener la barbarie. Es su primera novela.</p>
 <p class="sig">Para Stefanie, mi compañera de vida.</p>
 <p style="font-size:16px;font-family:Raleway,sans-serif;color:#b8ab95">Stefanie es la S de <a href="index.html">SEAM</a>.</p></div></div></section>
 
-<section class="band"><div class="wrap">
-<span class="elite kick">04 · Cómo leerlo</span><h2 style="margin-top:12px">Los nueve tomos, en un solo libro</h2>
+<section class="band eqend"><div class="wrap">
+<h2>Nueve tomos, una sola historia</h2>
 <ol class="volumes">{vols}</ol>
-<div class="buywrap" style="margin-top:60px"><img src="img/eq-portada.jpg" alt="Portada de El Equilibrista de Budapest: un lobo sobre una roca frente a Budapest en llamas" width="390" height="624" loading="lazy"><div>
-<h2>Cómpralo en Amazon</h2>
-<div class="buy" style="margin-top:28px">
-<a href="{AMZ}B0H565MKHJ"><span>eBook Kindle · español</span><b>USD 2,99</b><span>En Kindle Unlimited</span></a>
-<a href="{AMZ}9560304038"><span>Tapa blanda · español</span><b>USD 9,99</b><span>ISBN 9560304038</span></a>
-<a href="the-budapest-tightrope-walker.html" lang="en"><span>Kindle eBook · English</span><b>USD 2.99</b><span>The Budapest Tightrope Walker</span></a>
-</div>
-<p style="margin-top:26px;font-family:Raleway,sans-serif;font-size:16px;color:#b8ab95">¿Editorial, productora o agente? Los derechos de traducción y adaptación audiovisual están disponibles. <a href="contacto.html">Escríbenos</a>.</p></div></div></div></section>
+<div class="eqfinal"><p>Matt István acaba de empezar su día.</p>
+<div class="btns"><a class="btn solid" href="{AMZ}B0H565MKHJ">eBook Kindle <small>USD 2,99</small></a><a class="btn" href="{AMZ}9560304038">Tapa blanda <small>USD 9,99</small></a></div>
+<p class="eqrights">¿Editorial, productora o agente? Los derechos de traducción y adaptación audiovisual están disponibles. <a href="contacto.html">Escríbenos</a>.</p></div>
+</div></section>
 
 {faq_html(eq_faqs)}'''
 page("el-equilibrista-de-budapest.html", "eq", "Novela de ucronía y espionaje en la Segunda Guerra Mundial | El Equilibrista de Budapest",
@@ -865,6 +865,8 @@ page("cl/el-hipopotamo-carlos.html", "carlos", "Cuento sobre el egoísmo y compa
 # ======================================================================
 def mt(subj): return "mailto:matias@seamhorizon.com?subject=" + subj.replace(" ", "%20")
 ACARDS = [
+    ("marcas", "Marcas que quieren ser representadas", "Representamos tu marca en Chile y te conseguimos clientes. Cero costo fijo, 100% variable contra éxito.", "Representación de marca - SEAM Horizon"),
+    ("cotizar", "Empresas y casas que quieren cotizar", "Cables y materiales eléctricos con Todo Cables, o energía solar con Edify.", "Cotización - SEAM Horizon Representaciones"),
     ("derechos", "Editoriales y agentes", "Derechos de traducción, ediciones impresas en otros países y coediciones de cualquiera de las tres colecciones.", "Derechos - SEAM Horizon"),
     ("productoras", "Productoras", "Adaptación a cine, series, animación, podcast o audiolibro. El Equilibrista y Emi y Atín tienen material visual listo para mostrar.", "Adaptación audiovisual - SEAM Horizon"),
     ("prensa", "Prensa y medios", "Entrevistas, reseñas y ejemplares para reseñar. Hablamos de la familia detrás de SEAM y de cada libro.", "Prensa - SEAM Horizon"),
@@ -885,7 +887,7 @@ ct_faqs = [
 ct_body = f'''<section class="band ctop"><div class="wrap">
 <span class="eyebrow" style="color:var(--rose)">Contacto</span>
 <h1>Escríbenos</h1>
-<p class="lede">Editoriales, agentes, productoras, prensa, publicistas, marcas, librerías, colegios y lectores. Elige lo tuyo y se abre tu correo con el asunto listo.</p>
+<p class="lede">Marcas, empresas, editoriales, productoras, prensa, librerías, colegios y lectores. Elige lo tuyo y se abre tu correo con el asunto listo.</p>
 <p class="mailbig"><a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></p>
 </div></section>
 <section class="band" style="padding-top:20px"><div class="wrap"><div class="acards">{acards}</div></div></section>
@@ -903,9 +905,9 @@ ct_body = f'''<section class="band ctop"><div class="wrap">
 {faq_html(ct_faqs)}'''
 ct_script = '''<script>document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,n=f.n.value.trim(),o=f.o.value.trim(),t=f.t.value,m=f.m.value.trim();if(!n||!m){(n?f.m:f.n).focus();return}
 var s=t+' - '+n+(o?' ('+o+')':''),b=m+'\\n\\n'+n+(o?'\\n'+o:'');location.href='mailto:matias@seamhorizon.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)});</script>'''
-page("contacto.html", "contacto", "Contacto | SEAM Horizon: derechos, prensa, colegios y colaboraciones",
+page("contacto.html", "contacto", "Contacto | SEAM Horizon: representación de marcas, derechos, prensa y colegios",
      "Escríbele a SEAM Horizon: derechos de traducción y adaptación, prensa, publicistas, marcas, librerías, colegios y lectores. matias@seamhorizon.com",
-     ct_body, [ORG, {"@type": "ContactPage", "url": BASE + "/contacto.html", "name": "Contacto SEAM Horizon", "about": {"@id": BASE + "/#seam"}}, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Contacto", "/contacto.html")]), faq_ld(ct_faqs)], script=ct_script)
+     ct_body, [ORG, {"@type": "ContactPage", "url": BASE + "/contacto.html", "name": "Contacto SEAM Horizon", "about": {"@id": BASE + "/#seam"}}, crumbs([("SEAM Horizon", "/"), ("Contacto", "/contacto.html")]), faq_ld(ct_faqs)], script=ct_script)
 
 # ======================================================================
 # TRABAJA CON NOSOTROS
