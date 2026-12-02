@@ -843,10 +843,6 @@ cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 <h2>En 7 librerías de Chile</h2>
 <p>Físicas y online, desde CLP 17.990. Ver dónde comprarlo →</p></div></a>
 </div>
-<div class="kit">
-<figure><img src="img/carlos-kit-trayecto.jpg" alt="Gráfica de Editorial Trayecto: Una aventura que enseña que compartir siempre es mejor que quererlo todo" width="800" height="1000" loading="lazy"><figcaption>Kit gráfico de Editorial Trayecto</figcaption></figure>
-<figure><img src="img/carlos-kit-librerias.jpg" alt="Gráfica de Editorial Trayecto: El hipopótamo Carlos, encuéntralo en Trayecto Bookstore, Antártica y Buscalibre" width="800" height="1000" loading="lazy"><figcaption>Encuéntralo en Trayecto Bookstore, Antártica y Buscalibre</figcaption></figure>
-</div>
 </div></section>
 
 <section class="band cwarm" id="prensa"><div class="wrap">
@@ -1256,7 +1252,7 @@ for _old in ["representaciones-comerciales.html", "todo-cables-materiales-electr
 <body><p><a href="cl/{_old}">Esta página se movió aquí.</a></p></body></html>
 ''')
 
-IMGS = {"": ["seam-familia.jpg", "og-seam-horizon.jpg"], "editorial.html": ["seam-familia.jpg", "emi-ballena.jpg", "eq-lobo.jpg", "ck-portada.jpg"], "las-amistades-de-emi-y-atin.html": ["las-amistades-de-emi-y-atin.jpg", "emi-ballena.jpg", "familia-leyendo.jpg"] + [k + ".jpg" for k, *_ in EMI], "cl/el-hipopotamo-carlos.html": ["carlos-portada.jpg", "carlos-mockup.jpg", "carlos-kit-trayecto.jpg", "carlos-kit-librerias.jpg", "carlos-nota-prensa.jpg"], "el-equilibrista-de-budapest.html": ["eq-portada.jpg", "eq-lobo.jpg", "eq-hero.jpg", "eq-puente.jpg"], "cocina-hungara-de-familia.html": ["ck-portada.jpg", "ck-catalina.jpg", "ck-uborkasalata.jpg"], "receta-gulyas-goulash-hungaro.html": ["rec-gulyas.jpg"], "receta-langos-pan-frito-hungaro.html": ["rec-langos.jpg"], "receta-paprikas-csirke-pollo-a-la-paprika.html": ["rec-paprikas.jpg"]}
+IMGS = {"": ["seam-familia.jpg", "og-seam-horizon.jpg"], "editorial.html": ["seam-familia.jpg", "emi-ballena.jpg", "eq-lobo.jpg", "ck-portada.jpg"], "las-amistades-de-emi-y-atin.html": ["las-amistades-de-emi-y-atin.jpg", "emi-ballena.jpg", "familia-leyendo.jpg"] + [k + ".jpg" for k, *_ in EMI], "cl/el-hipopotamo-carlos.html": ["carlos-portada.jpg", "carlos-mockup.jpg", "carlos-nota-prensa.jpg"], "el-equilibrista-de-budapest.html": ["eq-portada.jpg", "eq-lobo.jpg", "eq-hero.jpg", "eq-puente.jpg"], "cocina-hungara-de-familia.html": ["ck-portada.jpg", "ck-catalina.jpg", "ck-uborkasalata.jpg"], "receta-gulyas-goulash-hungaro.html": ["rec-gulyas.jpg"], "receta-langos-pan-frito-hungaro.html": ["rec-langos.jpg"], "receta-paprikas-csirke-pollo-a-la-paprika.html": ["rec-paprikas.jpg"]}
 pages = [("", "1.0"), ("editorial.html", "0.95"), ("cl/representaciones-comerciales.html", "0.85"), ("cl/todo-cables-materiales-electricos.html", "0.8"), ("cl/edify-energia-solar.html", "0.8"), ("las-amistades-de-emi-y-atin.html", "0.9"), ("cl/el-hipopotamo-carlos.html", "0.9"), ("cl/cuento-sobre-compartir-para-ninos.html", "0.8"), ("el-equilibrista-de-budapest.html", "0.9"), ("cocina-hungara-de-familia.html", "0.9"), ("receta-gulyas-goulash-hungaro.html", "0.8"), ("receta-langos-pan-frito-hungaro.html", "0.8"), ("receta-paprikas-csirke-pollo-a-la-paprika.html", "0.8"), ("the-budapest-tightrope-walker.html", "0.8"), ("trabaja-con-nosotros.html", "0.6"), ("contacto.html", "0.6")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for p, pr in pages:
