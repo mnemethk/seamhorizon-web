@@ -76,8 +76,8 @@ def footer(lang="es"):
     es = lang == "es"
     return f'''<footer class="foot"><div class="wrap cols">
 <div><img class="flogo" src="img/seam-horizon-logo-claro.png" alt="SEAM Horizon" width="440" height="173" loading="lazy">
-<p>{"SEAM son Stefanie, Emilia, Agustín y Matías. Family office con dos divisiones: editorial y representaciones comerciales." if es else "SEAM stands for Stefanie, Emilia, Agustín and Matías. A family office with two divisions: publishing and brand representation."}</p></div>
-<div><h2>SEAM Horizon</h2><ul><li><a href="index.html">Family office</a></li><li><a href="editorial.html">{"Editorial" if es else "Publishing"}</a></li><li><a href="representaciones-comerciales.html">{"Representaciones comerciales" if es else "Brand representation"}</a></li><li><a href="todo-cables-materiales-electricos.html">Todo Cables</a></li><li><a href="edify-energia-solar.html">{"Edify, energía solar" if es else "Edify, solar energy"}</a></li></ul></div>
+<p>{"SEAM son Stefanie, Emilia, Agustín y Matías. Editorial y representaciones comerciales." if es else "SEAM stands for Stefanie, Emilia, Agustín and Matías. A family office with two divisions: publishing and brand representation."}</p></div>
+<div><h2>SEAM Horizon</h2><ul><li><a href="index.html">Inicio</a></li><li><a href="editorial.html">{"Editorial" if es else "Publishing"}</a></li><li><a href="representaciones-comerciales.html">{"Representaciones comerciales" if es else "Brand representation"}</a></li><li><a href="todo-cables-materiales-electricos.html">Todo Cables</a></li><li><a href="edify-energia-solar.html">{"Edify, energía solar" if es else "Edify, solar energy"}</a></li></ul></div>
 <div><h2>{"Libros" if es else "Books"}</h2><ul><li><a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a></li><li><a href="el-hipopotamo-carlos.html">El hipopótamo Carlos</a></li><li><a href="el-equilibrista-de-budapest.html">El Equilibrista de Budapest</a></li><li><a href="the-budapest-tightrope-walker.html" lang="en">The Budapest Tightrope Walker</a></li><li><a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a></li></ul></div>
 <div><h2>{"Contacto" if es else "Contact"}</h2><ul><li><a href="contacto.html">{"Editoriales y derechos" if es else "Publishers and rights"}</a></li><li><a href="contacto.html#prensa">{"Prensa y publicistas" if es else "Press"}</a></li><li><a href="contacto.html#colegios">{"Librerías y colegios" if es else "Bookstores and schools"}</a></li><li><a href="trabaja-con-nosotros.html">{"Trabaja con nosotros" if es else "Work with us"}</a></li><li><a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></li></ul></div>
 <div><h2>Instagram</h2><ul><li><a href="{IG['emi']}" rel="me">@lasamistadesdeemiyatin</a></li><li><a href="{IG['eq']}" rel="me">@elequilibristadebudapest</a></li><li><a href="{IG['cocina']}" rel="me">@cocinahungara</a></li></ul></div>
@@ -1044,7 +1044,7 @@ REP_ORG = {"@type": "Organization", "@id": BASE + "/#representaciones", "name": 
            "parentOrganization": {"@id": BASE + "/#seamhorizon"}, "email": "matias@seamhorizon.com", "areaServed": "CL",
            "description": "Representación comercial de marcas en Chile, sin costo fijo y 100% a resultado. Representa a Todo Cables (cables y materiales eléctricos) y a Edify (energía solar).",
            "employee": {"@id": BASE + "/#matias"}}
-page("index.html", "fo", "SEAM Horizon | Family office: editorial y representaciones comerciales",
+page("index.html", "fo", "SEAM Horizon | Editorial y representaciones comerciales",
      "SEAM Horizon es el family office de la familia Nemeth: Editorial SEAM Horizon (libros en Amazon y librerías de Chile) y Representaciones Comerciales (Todo Cables y Edify). Representamos marcas sin costo fijo.",
      fo_body, [FO_ORG, ORG, REP_ORG, MATIAS, {"@type": "WebSite", "@id": BASE + "/#web", "url": BASE + "/", "name": "SEAM Horizon", "inLanguage": "es", "publisher": {"@id": BASE + "/#seamhorizon"}}],
      alternates={"es": "index.html", "x-default": "index.html"})
@@ -1057,14 +1057,13 @@ rp_faqs = [
     ("¿Qué representan hoy?", "Todo Cables, en cables y materiales eléctricos, y Edify, en energía solar y eficiencia energética."),
 ]
 rp_body = f'''<section class="hero rphero"><div class="wrap band">
-<span class="eyebrow" style="color:var(--teal)">SEAM Horizon · División 2</span>
 <h1>Representaciones <b>Comerciales</b></h1>
-<p class="lede">Representamos marcas y les abrimos clientes en Chile. Buscamos las cuentas, llegamos a quien decide y acompañamos hasta el cierre. Tú cotizas, despachas y facturas.</p>
-<div class="btns"><a class="btn solid" href="{MAILREP}">Representa tu marca</a><a class="btn" href="#lineas">Ver lo que representamos</a></div>
+<p class="lede">Representamos marcas y les conseguimos clientes en Chile.</p>
+<div class="btns"><a class="btn solid" href="{MAILREP}">Representa tu marca</a></div>
 </div></section>
 
 <section class="band" id="lineas" style="padding-top:20px"><div class="wrap">
-<span class="eyebrow" style="color:var(--violet)">Lo que representamos hoy</span><h2>Dos líneas</h2>
+<h2>Marcas que representamos</h2>
 <div class="lines">
 <a class="line cab" href="todo-cables-materiales-electricos.html"><div class="lico">{IC["cable"]}</div><div><span class="tag">Industria, minería, energía y construcción</span><h3>Todo Cables</h3>
 <p>Cables y materiales eléctricos para proyectos: conductores, materiales eléctricos, canalizaciones y mallas de tierra.</p><span class="go">Ver productos →</span></div></a>
@@ -1073,7 +1072,7 @@ rp_body = f'''<section class="hero rphero"><div class="wrap band">
 </div></div></section>
 
 <section class="band" style="background:#f4f1fa"><div class="wrap">
-<span class="eyebrow" style="color:var(--rose)">Cómo trabajamos</span><h2>Ganamos solo si vendes</h2>
+<h2>Cómo trabajamos</h2>
 <ol class="steps4">
 <li><b>Conversamos</b><span>Tu marca, tu cliente ideal y las cuentas que ya tienes.</span></li>
 <li><b>Abrimos cuentas</b><span>Buscamos empresas, llegamos a quien decide y presentamos tu producto.</span></li>
@@ -1084,7 +1083,7 @@ rp_body = f'''<section class="hero rphero"><div class="wrap band">
 </div></section>
 
 <section class="band repcta" id="marca"><div class="wrap rights">
-<div><span class="eyebrow" style="color:#d9a3b3">Para marcas</span><h2 style="color:#fff">¿Quieres que representemos tu marca?</h2>
+<div><h2 style="color:#fff">¿Quieres que representemos tu marca?</h2>
 <p class="lede" style="color:#d8d4e2"><b style="color:#fff">Cero costo fijo.</b> Todo 100% variable, contra éxito.</p></div>
 <div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="{MAILREP}">Escríbenos</a><a class="btn" style="color:#fff" href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></div></div>
 </div></section>
@@ -1107,21 +1106,20 @@ cab_faqs = [
     ("¿Despachan a obra?", "Sí, despacho a faena con seguimiento, y postventa durante todo el proyecto."),
 ]
 cab_body = f'''<section class="hero rphero cabhero"><div class="wrap band">
-<span class="eyebrow" style="color:#c27a1a">Representaciones · Todo Cables</span>
 <h1>Todo <b>Cables</b></h1>
-<p class="lede">Cables y materiales eléctricos para proyectos de industria, minería, energía y construcción. Todo el proyecto, un solo proveedor.</p>
+<p class="lede">Cables y materiales eléctricos para industria, minería, energía y construcción.</p>
 <div class="kpis"><div><b>35</b><span>años en el rubro eléctrico</span></div><div><b>4</b><span>líneas de producto</span></div><div><b>21</b><span>marcas distribuidas</span></div><div><b>&lt;24 h</b><span>para cotizar</span></div></div>
 <div class="btns"><a class="btn solid" href="{MAILCAB}">Pide una cotización</a></div>
 </div></section>
 
 <section class="band" style="padding-top:20px"><div class="wrap">
-<span class="eyebrow" style="color:var(--violet)">Productos</span><h2>Cuatro líneas</h2>
+<h2>Productos</h2>
 <div class="pcards">{"".join(f'<article class="prodcard"><div class="fico">{IC[i]}</div><h3>{h}</h3><p>{d}</p><p class="brands">{b}</p></article>' for i, h, d, b in CAB_LINES)}</div>
 </div></section>
 
 <section class="band" style="background:#f7f1e8"><div class="wrap">
-<span class="eyebrow" style="color:#c27a1a">Por qué los eligen</span><h2>Más que vender cable</h2>
-<div class="fcards">{fo_card("hand", "Asesoría técnica", "Recomiendan lo correcto para el proyecto, no lo más cómodo de vender.")}{fo_card("plug", "Cotización y despacho ágil", "Cotizan en el día y despachan a faena con seguimiento.")}{fo_card("ground", "Postventa", "Cambios, devoluciones y soporte durante toda la vida del proyecto.")}{fo_card("cable", "Alternativas a medida", "Opciones equivalentes y cambio de marca para cumplir plazo y presupuesto.")}</div>
+<h2>Por qué Todo Cables</h2>
+<div class="fcards">{fo_card("hand", "Asesoría técnica", "Te recomiendan el material que corresponde a cada proyecto.")}{fo_card("plug", "Cotización y despacho ágil", "Cotizan en el día y despachan a faena con seguimiento.")}{fo_card("ground", "Postventa", "Cambios, devoluciones y soporte durante toda la vida del proyecto.")}{fo_card("cable", "Alternativas a medida", "Opciones equivalentes y cambio de marca para cumplir plazo y presupuesto.")}</div>
 <blockquote class="offer">Envíanos la cubicación eléctrica de tu obra y en 24 horas tienes cotización con stock, plazo y alternativa de marca.</blockquote>
 <div class="btns"><a class="btn solid" href="{MAILCAB}">Enviar mi cubicación</a></div>
 </div></section>
@@ -1144,19 +1142,18 @@ edi_faqs = [
     ("¿Quién instala?", "Edify: hace la propuesta técnica, la instalación, el contrato y la postventa."),
 ]
 edi_body = f'''<section class="hero rphero edihero"><div class="wrap band">
-<span class="eyebrow" style="color:#3e7d4f">Representaciones · Edify</span>
 <h1>Energía solar con <b>Edify</b></h1>
-<p class="lede">Paneles solares y eficiencia energética para casas y empresas, sin inversión inicial. Te ayudan a bajar la cuenta de luz y gas.</p>
+<p class="lede">Paneles solares y eficiencia energética para casas y empresas, sin inversión inicial.</p>
 <div class="btns"><a class="btn solid" href="{MAILEDI}">Pide tu evaluación sin costo</a></div>
 </div></section>
 
 <section class="band" style="padding-top:20px"><div class="wrap">
-<span class="eyebrow" style="color:var(--violet)">Productos</span><h2>Lo que instala Edify</h2>
+<h2>Productos</h2>
 <div class="pcards">{"".join(f'<article class="prodcard"><div class="fico">{IC[i]}</div><h3>{h}</h3><p>{d}</p></article>' for i, h, d in EDI_LINES)}</div>
 </div></section>
 
 <section class="band" style="background:#eef5ef"><div class="wrap">
-<span class="eyebrow" style="color:#3e7d4f">Cómo funciona</span><h2>De tu boleta a tu techo</h2>
+<h2>Cómo funciona</h2>
 <ol class="steps4">
 <li><b>Nos escribes</b><span>Tu comuna, si es casa o empresa y tu cuenta de luz aproximada.</span></li>
 <li><b>Evaluación sin costo</b><span>Edify lee tus boletas de luz y gas y arma un proyecto a tu medida.</span></li>
