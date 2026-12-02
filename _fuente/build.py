@@ -40,13 +40,26 @@ def crumbs(items):
 def faq_html(f, title="Preguntas frecuentes"):
     return f'<section class="band"><div class="wrap faq"><h2>{title}</h2>' + "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in f) + "</div></section>"
 
-TABS = [("seam", "SEAM", "index.html", None), ("emi", "Emi y Atín", "las-amistades-de-emi-y-atin.html", "Infantil"),
+TABS = [("seam", "Editorial", "editorial.html", None), ("emi", "Emi y Atín", "las-amistades-de-emi-y-atin.html", "Infantil"),
         ("carlos", "Hipopótamo Carlos", "el-hipopotamo-carlos.html", "Infantil"), ("eq", "El Equilibrista", "el-equilibrista-de-budapest.html", "Adulto"),
         ("ck", "Cocina Húngara", "cocina-hungara-de-familia.html", "Adulto"), ("trabajo", "Trabaja con nosotros", "trabaja-con-nosotros.html", None),
         ("contacto", "Contacto", "contacto.html", None)]
 
+REPW = ("fo", "rep", "cables", "edify")
+REPTABS = [("fo", "SEAM Horizon", "index.html", None), ("seam", "Editorial", "editorial.html", None), ("rep", "Representaciones", "representaciones-comerciales.html", None),
+           ("cables", "Todo Cables", "todo-cables-materiales-electricos.html", "Cables"), ("edify", "Edify", "edify-energia-solar.html", "Energía solar")]
+
 def header(cur, dark=False, lang="es"):
     logo = "img/seam-horizon-logo-claro.png" if dark else "img/seam-horizon-logo.png"
+    if cur in REPW:
+        def rtab(k, n, u, sub):
+            c = " aria-current=page" if k == cur else ""
+            return f'<a class="tab {k}" href="{u}"{c}><span class="tn"><i></i>{n}</span>' + (f'<small class="ta">{sub}</small>' if sub else '<small class="ta" aria-hidden="true">&nbsp;</small>') + '</a>'
+        lines = "".join(rtab(*t) for t in REPTABS if t[3])
+        rtabs = "".join(rtab(*t) for t in REPTABS[:3]) + f'<div class="tgroup"><span class="glabel">Representamos</span><div class="gtabs">{lines}</div></div>'
+        return f'''<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="bar"><div class="wrap"><a class="logo" href="index.html" aria-label="SEAM Horizon, inicio"><img src="{logo}" alt="SEAM Horizon" width="440" height="173"></a>
+<nav class="tabs" aria-label="Secciones">{rtabs}</nav></div><hr class="thread"></header>'''
     def tab(k, n, u, sub):
         cur_ = " aria-current=page" if k == {"en": "eq"}.get(cur, cur) else ""
         return f'<a class="tab {k}" href="{u}"{cur_}><span class="tn"><i></i>{n}</span>' + (f'<small class="ta">{sub}</small>' if sub else '<small class="ta" aria-hidden="true">&nbsp;</small>') + '</a>'
@@ -60,7 +73,8 @@ def footer(lang="es"):
     es = lang == "es"
     return f'''<footer class="foot"><div class="wrap cols">
 <div><img class="flogo" src="img/seam-horizon-logo-claro.png" alt="SEAM Horizon" width="440" height="173" loading="lazy">
-<p>{"SEAM son Stefanie, Emilia, Agustín y Matías. Una editorial familiar." if es else "SEAM stands for Stefanie, Emilia, Agustín and Matías. A family publisher."}</p></div>
+<p>{"SEAM son Stefanie, Emilia, Agustín y Matías. Family office con dos divisiones: editorial y representaciones comerciales." if es else "SEAM stands for Stefanie, Emilia, Agustín and Matías. A family office with two divisions: publishing and brand representation."}</p></div>
+<div><h2>SEAM Horizon</h2><ul><li><a href="index.html">Family office</a></li><li><a href="editorial.html">{"Editorial" if es else "Publishing"}</a></li><li><a href="representaciones-comerciales.html">{"Representaciones comerciales" if es else "Brand representation"}</a></li><li><a href="todo-cables-materiales-electricos.html">Todo Cables</a></li><li><a href="edify-energia-solar.html">{"Edify, energía solar" if es else "Edify, solar energy"}</a></li></ul></div>
 <div><h2>{"Libros" if es else "Books"}</h2><ul><li><a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a></li><li><a href="el-hipopotamo-carlos.html">El hipopótamo Carlos</a></li><li><a href="el-equilibrista-de-budapest.html">El Equilibrista de Budapest</a></li><li><a href="the-budapest-tightrope-walker.html" lang="en">The Budapest Tightrope Walker</a></li><li><a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a></li></ul></div>
 <div><h2>{"Contacto" if es else "Contact"}</h2><ul><li><a href="contacto.html">{"Editoriales y derechos" if es else "Publishers and rights"}</a></li><li><a href="contacto.html#prensa">{"Prensa y publicistas" if es else "Press"}</a></li><li><a href="contacto.html#colegios">{"Librerías y colegios" if es else "Bookstores and schools"}</a></li><li><a href="trabaja-con-nosotros.html">{"Trabaja con nosotros" if es else "Work with us"}</a></li><li><a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></li></ul></div>
 <div><h2>Instagram</h2><ul><li><a href="{IG['emi']}" rel="me">@lasamistadesdeemiyatin</a></li><li><a href="{IG['eq']}" rel="me">@elequilibristadebudapest</a></li><li><a href="{IG['cocina']}" rel="me">@cocinahungara</a></li></ul></div>
@@ -109,7 +123,7 @@ def backbtn(fname, ld, lang):
 def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="img/og-seam-horizon.jpg", ogtype="website", dark=False, script=""):
     url = BASE + "/" + ("" if fname == "index.html" else fname)
     alts = "".join(f'<link rel="alternate" hreflang="{k}" href="{BASE}/{"" if v=="index.html" else v}">\n' for k, v in (alternates or {}).items())
-    bodycls = {"en": "eq", "contacto": "seam w-contacto", "trabajo": "seam w-contacto", "carlos": "emi w-carlos"}.get(world, world)
+    bodycls = {"en": "eq", "contacto": "seam w-contacto", "trabajo": "seam w-contacto", "carlos": "emi w-carlos", "fo": "seam w-fo", "rep": "seam w-rep", "cables": "seam w-rep w-cables", "edify": "seam w-rep w-edify"}.get(world, world)
     doc = f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -199,10 +213,10 @@ home_body = f'''<section class="hero"><div class="wrap band" style="padding-bott
 <div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="contacto.html">Ir a contacto</a><a class="btn" style="color:#fff" href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></div></div>
 </div></section>
 {faq_html(home_faqs)}'''
-home_ld = [ORG, MATIAS, CATALINA, {"@type": "WebSite", "@id": BASE + "/#web", "url": BASE + "/", "name": "SEAM Horizon", "inLanguage": "es", "publisher": {"@id": BASE + "/#seam"}}, faq_ld(home_faqs)]
-page("index.html", "seam", "SEAM Horizon | Editorial familiar: Emi y Atín, El Equilibrista de Budapest y Cocina Húngara",
+home_ld = [ORG, MATIAS, CATALINA, faq_ld(home_faqs)]
+page("editorial.html", "seam", "Editorial SEAM Horizon | Emi y Atín, El Equilibrista de Budapest y Cocina Húngara",
      "SEAM son Stefanie, Emilia, Agustín y Matías. Editorial familiar de Chile: los cuentos de Emi y Atín, la saga de espionaje El Equilibrista de Budapest y el recetario Cocina Húngara de Familia.",
-     home_body, home_ld, alternates={"es": "index.html", "x-default": "index.html"})
+     home_body, home_ld + [crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html")])])
 
 # ======================================================================
 # EL EQUILIBRISTA
@@ -331,7 +345,7 @@ eq_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="Una e
 {faq_html(eq_faqs)}'''
 page("el-equilibrista-de-budapest.html", "eq", "Novela de ucronía y espionaje en la Segunda Guerra Mundial | El Equilibrista de Budapest",
      "Ucronía de la Segunda Guerra Mundial: Budapest, 1940, cinco millonarios y un banquero intentan frenar la guerra con dinero. Novela histórica de espionaje en 9 tomos. eBook USD 2,99 en Amazon y gratis en Kindle Unlimited.",
-     eq_body, [ORG, MATIAS, eq_book, crumbs([("SEAM Horizon", "/"), ("El Equilibrista de Budapest", "/el-equilibrista-de-budapest.html")]), faq_ld(eq_faqs)],
+     eq_body, [ORG, MATIAS, eq_book, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("El Equilibrista de Budapest", "/el-equilibrista-de-budapest.html")]), faq_ld(eq_faqs)],
      alternates={"es": "el-equilibrista-de-budapest.html", "en": "the-budapest-tightrope-walker.html"}, og="img/eq-lobo.jpg", ogtype="book", dark=True)
 
 # ---------------- ENGLISH ----------------
@@ -553,7 +567,7 @@ for r in RECIPES:
            "recipeInstructions": [{"@type": "HowToStep", "name": f"Paso {k}", "text": s, "url": f"{BASE}/{url}#paso-{k}"} for k, s in enumerate([x for _, items in r["steps"] for x in items], 1)],
            "isPartOf": {"@id": BASE + "/cocina-hungara-de-familia.html#libro"}, "inLanguage": "es"}
     if r["yld"]: rld["recipeYield"] = r["yld"]
-    page(url, "ck", r["title"], r["desc"], body, [ORG, CATALINA, rld, crumbs([("SEAM Horizon", "/"), ("Cocina Húngara de Familia", "/cocina-hungara-de-familia.html"), (r["h1"], "/" + url)]), faq_ld(r["faq"])],
+    page(url, "ck", r["title"], r["desc"], body, [ORG, CATALINA, rld, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Cocina Húngara de Familia", "/cocina-hungara-de-familia.html"), (r["h1"], "/" + url)]), faq_ld(r["faq"])],
          og="img/" + r["img"], ogtype="article")
 
 
@@ -601,7 +615,7 @@ CKTJS = """<script>(function(){var bs=[].slice.call(document.querySelectorAll('.
 ck_body = ck_body.replace("@@CKTABS@@", ck_tabs)
 page("cocina-hungara-de-familia.html", "ck", "Libro de cocina húngara en español: recetas típicas de familia | Cocina Húngara de Familia",
      "Libro de recetas húngaras en español: más de cien recetas típicas y caseras, del goulash (gulyás) y el paprikás csirke al lángos, la pogácsa y la dobos torta. A color, en Amazon en tapa blanda, tapa dura y Kindle.",
-     ck_body, [ORG, CATALINA, MATIAS, ck_book, recipe_ld, crumbs([("SEAM Horizon", "/"), ("Cocina Húngara de Familia", "/cocina-hungara-de-familia.html")]), faq_ld(ck_faqs)],
+     ck_body, [ORG, CATALINA, MATIAS, ck_book, recipe_ld, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Cocina Húngara de Familia", "/cocina-hungara-de-familia.html")]), faq_ld(ck_faqs)],
      og="img/ck-portada.jpg", ogtype="book", script=ck_script + CKTJS)
 
 # ======================================================================
@@ -700,7 +714,7 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 {faq_html(emi_faqs)}'''
 page("las-amistades-de-emi-y-atin.html", "emi", "Cuentos infantiles de animales para niños de 3 a 8 años en Amazon | Las Amistades de Emi y Atín",
      "Cuentos infantiles ilustrados en acuarela para leer y para dormir: dos hermanos, Emi y Atín, y sus amigos animales. En Amazon: Kindle USD 3,99 cada cuento, gratis en Kindle Unlimited, tapa blanda y libro con 22 cuentos.",
-     emi_body, [ORG, MATIAS, {"@type": "Book", "name": "El hipopótamo Carlos", "isbn": "9789564066844", "author": {"@id": BASE + "/#matias"}, "publisher": {"@type": "Organization", "name": "Trayecto Comunicaciones"}, "inLanguage": "es", "genre": "Cuento infantil", "about": "El egoísmo", "isPartOf": {"@id": BASE + "/las-amistades-de-emi-y-atin.html#serie"}, "bookFormat": "https://schema.org/Paperback", "offers": [{"@type": "Offer", "url": TRAYECTO, "price": "17990", "priceCurrency": "CLP", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Trayecto Bookstore"}}, {"@type": "Offer", "url": LEO, "price": "18000", "priceCurrency": "CLP", "seller": {"@type": "Organization", "name": "LeoLibros"}}]}, emi_series, crumbs([("SEAM Horizon", "/"), ("Las Amistades de Emi y Atín", "/las-amistades-de-emi-y-atin.html")]), faq_ld(emi_faqs)],
+     emi_body, [ORG, MATIAS, {"@type": "Book", "name": "El hipopótamo Carlos", "isbn": "9789564066844", "author": {"@id": BASE + "/#matias"}, "publisher": {"@type": "Organization", "name": "Trayecto Comunicaciones"}, "inLanguage": "es", "genre": "Cuento infantil", "about": "El egoísmo", "isPartOf": {"@id": BASE + "/las-amistades-de-emi-y-atin.html#serie"}, "bookFormat": "https://schema.org/Paperback", "offers": [{"@type": "Offer", "url": TRAYECTO, "price": "17990", "priceCurrency": "CLP", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Trayecto Bookstore"}}, {"@type": "Offer", "url": LEO, "price": "18000", "priceCurrency": "CLP", "seller": {"@type": "Organization", "name": "LeoLibros"}}]}, emi_series, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Las Amistades de Emi y Atín", "/las-amistades-de-emi-y-atin.html")]), faq_ld(emi_faqs)],
      og="img/las-amistades-de-emi-y-atin.jpg", ogtype="book")
 
 # ======================================================================
@@ -806,7 +820,7 @@ cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 
 <section class="band"><div class="wrap">
 <div class="premio">
-<div class="pcard"><span class="pstar">★</span><div><span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Diciembre 2026</span>
+<div class="prodcard"><span class="pstar">★</span><div><span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Diciembre 2026</span>
 <h2>Postulado al Premio a la Edición 2026</h2>
 <p>La Cámara Chilena del Libro entrega este premio hace 21 años para reconocer la labor editorial en Chile. El hipopótamo Carlos compite en la categoría <b>Libros para niñas y niños</b>.</p></div></div>
 <a class="pcard p2" href="#librerias"><span class="pnum">7</span><div><span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Hoy</span>
@@ -831,7 +845,7 @@ cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 {faq_html(cl_faqs)}'''
 page("el-hipopotamo-carlos.html", "carlos", "Cuento sobre el egoísmo y compartir para niños | El hipopótamo Carlos, Editorial Trayecto",
      "El hipopótamo Carlos, de Matías Esteban Nemeth, ilustrado por Carolina Lucero y publicado por Editorial Trayecto. Cuento sobre el egoísmo. Cómpralo en Antártica, Buscalibre, Trayecto y más librerías de Chile desde CLP 17.990.",
-     cl_body, [ORG, MATIAS, cl_book] + cl_press_ld + [crumbs([("SEAM Horizon", "/"), ("El hipopótamo Carlos", "/el-hipopotamo-carlos.html")]), faq_ld(cl_faqs)],
+     cl_body, [ORG, MATIAS, cl_book] + cl_press_ld + [crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("El hipopótamo Carlos", "/el-hipopotamo-carlos.html")]), faq_ld(cl_faqs)],
      og="img/carlos-portada.jpg", ogtype="book")
 
 # ======================================================================
@@ -879,7 +893,7 @@ ct_script = '''<script>document.getElementById('cf').addEventListener('submit',f
 var s=t+' - '+n+(o?' ('+o+')':''),b=m+'\\n\\n'+n+(o?'\\n'+o:'');location.href='mailto:matias@seamhorizon.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)});</script>'''
 page("contacto.html", "contacto", "Contacto | SEAM Horizon: derechos, prensa, colegios y colaboraciones",
      "Escríbele a SEAM Horizon: derechos de traducción y adaptación, prensa, publicistas, marcas, librerías, colegios y lectores. matias@seamhorizon.com",
-     ct_body, [ORG, {"@type": "ContactPage", "url": BASE + "/contacto.html", "name": "Contacto SEAM Horizon", "about": {"@id": BASE + "/#seam"}}, crumbs([("SEAM Horizon", "/"), ("Contacto", "/contacto.html")]), faq_ld(ct_faqs)], script=ct_script)
+     ct_body, [ORG, {"@type": "ContactPage", "url": BASE + "/contacto.html", "name": "Contacto SEAM Horizon", "about": {"@id": BASE + "/#seam"}}, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Contacto", "/contacto.html")]), faq_ld(ct_faqs)], script=ct_script)
 
 # ======================================================================
 # TRABAJA CON NOSOTROS
@@ -918,7 +932,7 @@ JOB = {"@type": "JobPosting", "@id": BASE + "/trabaja-con-nosotros.html#experto-
        "occupationalCategory": "Marketing digital", "skills": "Amazon KDP, Amazon Ads, Instagram, TikTok, marketing de libros"}
 page("trabaja-con-nosotros.html", "trabajo", "Trabaja con nosotros | Experto en redes sociales y Amazon (freelance) | SEAM Horizon",
      "SEAM Horizon busca un experto freelance en redes sociales y Amazon (KDP y Amazon Ads). Remoto, pago variable por resultados. Postula a matias@seamhorizon.com.",
-     tj_body, [ORG, JOB, crumbs([("SEAM Horizon", "/"), ("Trabaja con nosotros", "/trabaja-con-nosotros.html")]), faq_ld(tj_faqs)])
+     tj_body, [ORG, JOB, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Trabaja con nosotros", "/trabaja-con-nosotros.html")]), faq_ld(tj_faqs)])
 
 # ======================================================================
 # GUÍA PARA PROFES: CUENTO SOBRE COMPARTIR
@@ -973,13 +987,202 @@ gu_body = f'''<section class="band chero"><div class="wrap">
 page("cuento-sobre-compartir-para-ninos.html", "carlos", "Cuento sobre compartir para niños: guía gratis con preguntas y actividades | El hipopótamo Carlos",
      "Guía gratis para profes, educadoras y familias: preguntas y actividades para trabajar el cuento El hipopótamo Carlos, sobre el egoísmo y la importancia de compartir. Editorial Trayecto.",
      gu_body, [ORG, MATIAS, {"@type": "LearningResource", "name": "Guía para trabajar el cuento El hipopótamo Carlos: compartir y egoísmo", "inLanguage": "es", "educationalLevel": "Educación parvularia y primer ciclo básico", "learningResourceType": "Guía de lectura", "isAccessibleForFree": True, "about": {"@id": BASE + "/el-hipopotamo-carlos.html#libro"}, "author": {"@id": BASE + "/#seam"}},
-               crumbs([("SEAM Horizon", "/"), ("El hipopótamo Carlos", "/el-hipopotamo-carlos.html"), ("Cuento sobre compartir para niños", "/cuento-sobre-compartir-para-ninos.html")]), faq_ld(gu_faqs)],
+               crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("El hipopótamo Carlos", "/el-hipopotamo-carlos.html"), ("Cuento sobre compartir para niños", "/cuento-sobre-compartir-para-ninos.html")]), faq_ld(gu_faqs)],
      og="img/carlos-mockup.jpg")
 
 # ---------------- 404, robots, sitemap, llms, CNAME ----------------
 open(f"{OUT}/404.html", "w").write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página no encontrada | SEAM Horizon</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png"></head><body class="w-seam"><main class="band"><div class="wrap"><img src="/img/seam-horizon-logo.png" alt="SEAM Horizon" width="240" style="margin-bottom:30px"><h1>Esta página no existe</h1><p class="lede">Puede que el enlace haya cambiado.</p><div class="btns"><a class="btn solid" href="/">Volver a SEAM</a></div></div></main></body></html>')
-IMGS = {"": ["seam-familia.jpg", "og-seam-horizon.jpg"], "las-amistades-de-emi-y-atin.html": ["las-amistades-de-emi-y-atin.jpg", "emi-ballena.jpg", "familia-leyendo.jpg"] + [k + ".jpg" for k, *_ in EMI], "el-hipopotamo-carlos.html": ["carlos-portada.jpg", "carlos-mockup.jpg", "carlos-kit-trayecto.jpg", "carlos-kit-librerias.jpg", "carlos-nota-prensa.jpg"], "el-equilibrista-de-budapest.html": ["eq-portada.jpg", "eq-lobo.jpg", "eq-hero.jpg", "eq-puente.jpg"], "cocina-hungara-de-familia.html": ["ck-portada.jpg", "ck-catalina.jpg", "ck-uborkasalata.jpg"], "receta-gulyas-goulash-hungaro.html": ["rec-gulyas.jpg"], "receta-langos-pan-frito-hungaro.html": ["rec-langos.jpg"], "receta-paprikas-csirke-pollo-a-la-paprika.html": ["rec-paprikas.jpg"]}
-pages = [("", "1.0"), ("las-amistades-de-emi-y-atin.html", "0.9"), ("el-hipopotamo-carlos.html", "0.9"), ("cuento-sobre-compartir-para-ninos.html", "0.8"), ("el-equilibrista-de-budapest.html", "0.9"), ("cocina-hungara-de-familia.html", "0.9"), ("receta-gulyas-goulash-hungaro.html", "0.8"), ("receta-langos-pan-frito-hungaro.html", "0.8"), ("receta-paprikas-csirke-pollo-a-la-paprika.html", "0.8"), ("the-budapest-tightrope-walker.html", "0.8"), ("trabaja-con-nosotros.html", "0.6"), ("contacto.html", "0.6")]
+
+# ======================================================================
+# SEAM HORIZON · FAMILY OFFICE (portada) Y REPRESENTACIONES COMERCIALES
+# ======================================================================
+MAILREP = "mailto:matias@seamhorizon.com?subject=Quiero%20que%20representen%20mi%20marca&body=Marca%3A%0AQu%C3%A9%20vendemos%3A%0AA%20qui%C3%A9n%20le%20vendemos%3A%0ASitio%20web%3A"
+MAILCAB = "mailto:matias@seamhorizon.com?subject=Cotizaci%C3%B3n%20Todo%20Cables&body=Empresa%3A%0AObra%20o%20proyecto%3A%0ACiudad%3A%0AMateriales%20o%20cubicaci%C3%B3n%20(adjunta%20la%20lista)%3A"
+MAILEDI = "mailto:matias@seamhorizon.com?subject=Evaluaci%C3%B3n%20energ%C3%ADa%20solar%20con%20Edify&body=Nombre%3A%0AComuna%3A%0ACasa%20o%20empresa%3A%0ACuenta%20de%20luz%20mensual%20aproximada%3A"
+
+SVG = lambda inner, vb="0 0 64 64": f'<svg class="ico" viewBox="{vb}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{inner}</svg>'
+IC = {
+    "book": SVG('<path d="M10 14c8-3 15-2 22 3v34c-7-5-14-6-22-3z"/><path d="M54 14c-8-3-15-2-22 3v34c7-5 14-6 22-3z"/>'),
+    "hand": SVG('<path d="M8 38l10-8c3-2 6-2 9 0l7 4h8a4 4 0 010 8H30"/><path d="M8 50l9-4 13 4 20-10a4 4 0 00-3-7l-11 5"/><circle cx="44" cy="16" r="7"/>'),
+    "cable": SVG('<circle cx="22" cy="32" r="14"/><circle cx="22" cy="32" r="5"/><path d="M36 32h10c5 0 8 3 8 8v10"/><path d="M50 54h8"/>'),
+    "plug": SVG('<path d="M24 8v12M40 8v12"/><path d="M18 20h28v10a14 14 0 01-28 0z"/><path d="M32 44v12"/>'),
+    "pipe": SVG('<rect x="6" y="20" width="52" height="10" rx="5"/><rect x="6" y="36" width="52" height="10" rx="5"/><path d="M18 20v26M46 20v26"/>'),
+    "ground": SVG('<path d="M32 6v26"/><path d="M14 32h36M20 40h24M26 48h12M30 56h4"/>'),
+    "sun": SVG('<circle cx="32" cy="18" r="8"/><path d="M32 2v4M18 6l3 3M46 6l-3 3M12 18h4M48 18h4"/><path d="M8 58l8-24h32l8 24z"/><path d="M12 46h40M30 34l-2 24M34 34l2 24"/>'),
+    "heat": SVG('<rect x="8" y="14" width="48" height="36" rx="6"/><circle cx="24" cy="32" r="9"/><path d="M24 23v18M15 32h18"/><path d="M42 24v16M48 24v16"/>'),
+    "car": SVG('<path d="M10 40l5-14h26l7 14"/><rect x="6" y="40" width="44" height="10" rx="3"/><circle cx="16" cy="50" r="4"/><circle cx="40" cy="50" r="4"/><path d="M56 14v14M52 18l4-4 4 4"/>'),
+    "battery": SVG('<rect x="10" y="18" width="40" height="28" rx="4"/><path d="M50 26h4v12h-4"/><path d="M30 22l-6 10h10l-6 10"/>'),
+}
+
+def fo_card(ico, h, p):
+    return f'<article class="fcard"><div class="fico">{IC[ico]}</div><h3>{h}</h3><p>{p}</p></article>'
+
+# ---- Portada: family office ----
+fo_faqs = [
+    ("¿Qué es SEAM Horizon?", "SEAM Horizon SpA es el family office de la familia Nemeth. Tiene dos divisiones: Editorial SEAM Horizon, que publica los libros de la familia, y Representaciones Comerciales, que representa marcas y les abre clientes en Chile."),
+    ("¿Qué significa SEAM?", "SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías. En inglés, seam significa costura: el hilo que une. Horizon es hacia donde avanzamos juntos."),
+    ("¿Qué marcas representan hoy?", "Todo Cables, en cables y materiales eléctricos para industria, minería, energía y construcción, y Edify, en energía solar y eficiencia energética para casas y empresas."),
+    ("¿Cuánto cuesta que representen mi marca?", "Cero costo fijo. Trabajamos 100% a resultado: ganamos solo cuando tu marca vende."),
+]
+fo_body = f'''<section class="hero fohero"><div class="wrap band">
+<span class="eyebrow" style="color:var(--rose)">Family office</span>
+<h1>SEAM <b>Horizon</b></h1>
+<p class="lede">La empresa de la familia Nemeth. SEAM son Stefanie, Emilia, Agustín y Matías. Desde aquí movemos dos negocios: una editorial y representaciones comerciales.</p>
+</div></section>
+
+<section class="band" id="divisiones" style="padding-top:20px"><div class="wrap">
+<span class="eyebrow" style="color:var(--violet)">Nuestras divisiones</span><h2>Dos divisiones, una familia</h2>
+<div class="divs">
+<a class="div ed" href="editorial.html"><div class="pic"><img src="img/seam-familia.jpg" alt="Acuarela de la familia SEAM caminando de la mano" width="1100" height="1650"></div>
+<div class="txt"><span class="tag">{IC["book"]} División 1</span><h3>Editorial SEAM Horizon</h3>
+<p>Los libros de la familia, en Amazon y en librerías de Chile: Las Amistades de Emi y Atín, El hipopótamo Carlos (edición de Editorial Trayecto), El Equilibrista de Budapest y Cocina Húngara de Familia.</p><span class="go">Entrar a la editorial →</span></div></a>
+<a class="div rp" href="representaciones-comerciales.html"><div class="pic rpart" aria-hidden="true"><div class="rpgrid">{IC["cable"]}{IC["sun"]}{IC["plug"]}{IC["battery"]}{IC["ground"]}{IC["heat"]}</div></div>
+<div class="txt"><span class="tag">{IC["hand"]} División 2</span><h3>Representaciones Comerciales</h3>
+<p>Representamos marcas y les abrimos clientes en Chile. Hoy: Todo Cables, en cables y materiales eléctricos, y Edify, en energía solar.</p><span class="go">Ver representaciones →</span></div></a>
+</div></div></section>
+
+<section class="band repcta"><div class="wrap rights">
+<div><span class="eyebrow" style="color:#d9a3b3">Para marcas</span><h2 style="color:#fff">¿Quieres que representemos tu marca?</h2>
+<p class="lede" style="color:#d8d4e2"><b style="color:#fff">Cero costo fijo.</b> Todo es 100% variable, contra éxito: ganamos solo cuando vendes.</p></div>
+<div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="{MAILREP}">Escríbenos</a><a class="btn" style="color:#fff" href="representaciones-comerciales.html">Cómo trabajamos</a></div></div>
+</div></section>
+{faq_html(fo_faqs)}'''
+FO_ORG = {"@type": "Organization", "@id": BASE + "/#seamhorizon", "name": "SEAM Horizon SpA", "url": BASE + "/", "logo": BASE + "/img/seam-horizon-logo.png",
+          "email": "matias@seamhorizon.com", "founder": {"@id": BASE + "/#matias"},
+          "description": "Family office de la familia Nemeth, con dos divisiones: Editorial SEAM Horizon y Representaciones Comerciales.",
+          "subOrganization": [{"@id": BASE + "/#seam"}, {"@id": BASE + "/#representaciones"}]}
+REP_ORG = {"@type": "Organization", "@id": BASE + "/#representaciones", "name": "SEAM Horizon Representaciones Comerciales", "url": BASE + "/representaciones-comerciales.html",
+           "parentOrganization": {"@id": BASE + "/#seamhorizon"}, "email": "matias@seamhorizon.com", "areaServed": "CL",
+           "description": "Representación comercial de marcas en Chile, sin costo fijo y 100% a resultado. Representa a Todo Cables (cables y materiales eléctricos) y a Edify (energía solar).",
+           "employee": {"@id": BASE + "/#matias"}}
+page("index.html", "fo", "SEAM Horizon | Family office: editorial y representaciones comerciales",
+     "SEAM Horizon es el family office de la familia Nemeth: Editorial SEAM Horizon (libros en Amazon y librerías de Chile) y Representaciones Comerciales (Todo Cables y Edify). Representamos marcas sin costo fijo.",
+     fo_body, [FO_ORG, ORG, REP_ORG, MATIAS, {"@type": "WebSite", "@id": BASE + "/#web", "url": BASE + "/", "name": "SEAM Horizon", "inLanguage": "es", "publisher": {"@id": BASE + "/#seamhorizon"}}, faq_ld(fo_faqs)],
+     alternates={"es": "index.html", "x-default": "index.html"})
+
+# ---- Representaciones: panorama ----
+rp_faqs = [
+    ("¿Cómo cobran?", "Cero costo fijo. Todo es variable y contra éxito: ganamos un porcentaje solo de lo que se vende. El porcentaje se acuerda con cada marca."),
+    ("¿Quién atiende?", "Matías Nemeth, directamente. Es un solo interlocutor para tu marca y para tus clientes."),
+    ("¿Qué marcas buscan?", "Marcas y distribuidores que venden a empresas en Chile y quieren abrir cuentas nuevas sin sumar costo fijo de vendedores."),
+    ("¿Qué representan hoy?", "Todo Cables, en cables y materiales eléctricos, y Edify, en energía solar y eficiencia energética."),
+]
+rp_body = f'''<section class="hero rphero"><div class="wrap band">
+<span class="eyebrow" style="color:var(--teal)">SEAM Horizon · División 2</span>
+<h1>Representaciones <b>Comerciales</b></h1>
+<p class="lede">Representamos marcas y les abrimos clientes en Chile. Buscamos las cuentas, llegamos a quien decide y acompañamos hasta el cierre. Tú cotizas, despachas y facturas.</p>
+<div class="btns"><a class="btn solid" href="{MAILREP}">Representa tu marca</a><a class="btn" href="#lineas">Ver lo que representamos</a></div>
+</div></section>
+
+<section class="band" id="lineas" style="padding-top:20px"><div class="wrap">
+<span class="eyebrow" style="color:var(--violet)">Lo que representamos hoy</span><h2>Dos líneas</h2>
+<div class="lines">
+<a class="line cab" href="todo-cables-materiales-electricos.html"><div class="lico">{IC["cable"]}</div><div><span class="tag">Industria, minería, energía y construcción</span><h3>Todo Cables</h3>
+<p>Cables y materiales eléctricos para proyectos: conductores, materiales eléctricos, canalizaciones y mallas de tierra.</p><span class="go">Ver productos →</span></div></a>
+<a class="line edi" href="edify-energia-solar.html"><div class="lico">{IC["sun"]}</div><div><span class="tag">Casas y empresas</span><h3>Edify</h3>
+<p>Energía solar y eficiencia energética: paneles solares, bombas de calor, climatización, cargadores para autos eléctricos y baterías.</p><span class="go">Ver productos →</span></div></a>
+</div></div></section>
+
+<section class="band" style="background:#f4f1fa"><div class="wrap">
+<span class="eyebrow" style="color:var(--rose)">Cómo trabajamos</span><h2>Ganamos solo si vendes</h2>
+<ol class="steps4">
+<li><b>Conversamos</b><span>Tu marca, tu cliente ideal y las cuentas que ya tienes.</span></li>
+<li><b>Abrimos cuentas</b><span>Buscamos empresas, llegamos a quien decide y presentamos tu producto.</span></li>
+<li><b>Tú cierras la operación</b><span>Cotizas, despachas y facturas directo al cliente.</span></li>
+<li><b>Cobramos contra éxito</b><span>Un porcentaje de lo vendido. Cero costo fijo.</span></li>
+</ol>
+<p class="solo">Te atiende <b>Matías Nemeth</b>, directamente: más de 14 años en ventas B2B, retail y consumo masivo.</p>
+</div></section>
+
+<section class="band repcta" id="marca"><div class="wrap rights">
+<div><span class="eyebrow" style="color:#d9a3b3">Para marcas</span><h2 style="color:#fff">¿Quieres que representemos tu marca?</h2>
+<p class="lede" style="color:#d8d4e2"><b style="color:#fff">Cero costo fijo.</b> Todo 100% variable, contra éxito.</p></div>
+<div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="{MAILREP}">Escríbenos</a><a class="btn" style="color:#fff" href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></div></div>
+</div></section>
+{faq_html(rp_faqs)}'''
+page("representaciones-comerciales.html", "rep", "Representaciones comerciales en Chile sin costo fijo | SEAM Horizon",
+     "Representamos marcas y les abrimos clientes en Chile, sin costo fijo y 100% contra éxito. Hoy: Todo Cables (cables y materiales eléctricos) y Edify (energía solar).",
+     rp_body, [FO_ORG, REP_ORG, MATIAS, crumbs([("SEAM Horizon", "/"), ("Representaciones Comerciales", "/representaciones-comerciales.html")]), faq_ld(rp_faqs)])
+
+# ---- Todo Cables ----
+CAB_LINES = [
+    ("cable", "Conductores eléctricos", "Cables para proyectos industriales, mineros, de energía y edificación.", "Prysmian · Nexans Madeco · Top Cable · Marlew · Covisa · Condumex · Kabelco · Miguelez"),
+    ("plug", "Materiales eléctricos", "El material para la instalación eléctrica del proyecto.", "Legrand · ABB · Schneider"),
+    ("pipe", "Canalizaciones eléctricas", "Para llevar el cable de forma ordenada y segura.", "Gymsa · Schaffner · Novoplast · Plastiservi · Masterfibra"),
+    ("ground", "Mallas de tierra", "Conductores, uniones y accesorios para sistemas de puesta a tierra.", "KLK · Exoalum · Baselli · Guzmetal · Powerconex"),
+]
+cab_faqs = [
+    ("¿Qué vende Todo Cables?", "Cuatro líneas en un solo proveedor: conductores eléctricos, materiales eléctricos, canalizaciones eléctricas y mallas de tierra, con 21 marcas distribuidas."),
+    ("¿A quién le vende?", "A empresas de montaje, ingeniería, industria, minería, energía y construcción. No atiende compras domiciliarias."),
+    ("¿Cuánto se demoran en cotizar?", "Menos de 24 horas. Envíanos la cubicación eléctrica de tu obra y recibes cotización con stock, plazo y alternativa de marca."),
+    ("¿Despachan a obra?", "Sí, despacho a faena con seguimiento, y postventa durante todo el proyecto."),
+]
+cab_body = f'''<section class="hero rphero cabhero"><div class="wrap band">
+<span class="eyebrow" style="color:#c27a1a">Representaciones · Todo Cables</span>
+<h1>Todo <b>Cables</b></h1>
+<p class="lede">Cables y materiales eléctricos para proyectos de industria, minería, energía y construcción. Todo el proyecto, un solo proveedor.</p>
+<div class="kpis"><div><b>35</b><span>años en el rubro eléctrico</span></div><div><b>4</b><span>líneas de producto</span></div><div><b>21</b><span>marcas distribuidas</span></div><div><b>&lt;24 h</b><span>para cotizar</span></div></div>
+<div class="btns"><a class="btn solid" href="{MAILCAB}">Pide una cotización</a></div>
+</div></section>
+
+<section class="band" style="padding-top:20px"><div class="wrap">
+<span class="eyebrow" style="color:var(--violet)">Productos</span><h2>Cuatro líneas</h2>
+<div class="pcards">{"".join(f'<article class="prodcard"><div class="fico">{IC[i]}</div><h3>{h}</h3><p>{d}</p><p class="brands">{b}</p></article>' for i, h, d, b in CAB_LINES)}</div>
+</div></section>
+
+<section class="band" style="background:#f7f1e8"><div class="wrap">
+<span class="eyebrow" style="color:#c27a1a">Por qué los eligen</span><h2>Más que vender cable</h2>
+<div class="fcards">{fo_card("hand", "Asesoría técnica", "Recomiendan lo correcto para el proyecto, no lo más cómodo de vender.")}{fo_card("plug", "Cotización y despacho ágil", "Cotizan en el día y despachan a faena con seguimiento.")}{fo_card("ground", "Postventa", "Cambios, devoluciones y soporte durante toda la vida del proyecto.")}{fo_card("cable", "Alternativas a medida", "Opciones equivalentes y cambio de marca para cumplir plazo y presupuesto.")}</div>
+<blockquote class="offer">Envíanos la cubicación eléctrica de tu obra y en 24 horas tienes cotización con stock, plazo y alternativa de marca.</blockquote>
+<div class="btns"><a class="btn solid" href="{MAILCAB}">Enviar mi cubicación</a></div>
+</div></section>
+{faq_html(cab_faqs)}'''
+page("todo-cables-materiales-electricos.html", "cables", "Todo Cables | Cables y materiales eléctricos para industria, minería y construcción en Chile",
+     "Conductores eléctricos, materiales eléctricos, canalizaciones y mallas de tierra para industria, minería, energía y construcción. 21 marcas y cotización en menos de 24 horas.",
+     cab_body, [FO_ORG, REP_ORG, crumbs([("SEAM Horizon", "/"), ("Representaciones Comerciales", "/representaciones-comerciales.html"), ("Todo Cables", "/todo-cables-materiales-electricos.html")]), faq_ld(cab_faqs)])
+
+# ---- Edify ----
+EDI_LINES = [
+    ("sun", "Paneles solares", "Sistemas fotovoltaicos para generar tu propia energía en el techo."),
+    ("heat", "Bombas de calor y climatización", "Agua caliente y climatización más eficientes."),
+    ("car", "Cargadores para autos eléctricos", "Carga tu auto en casa."),
+    ("battery", "Baterías", "Guarda la energía del día para usarla en la noche."),
+]
+edi_faqs = [
+    ("¿Qué ofrece Edify?", "Soluciones de eficiencia energética para casas y empresas: paneles solares, bombas de calor, climatización, cargadores para autos eléctricos y baterías."),
+    ("¿Tengo que invertir para empezar?", "Edify ofrece soluciones sin inversión inicial. En la evaluación te explican cuál conviene en tu caso."),
+    ("¿Cómo parto?", "Escríbenos con tu comuna y tu cuenta de luz aproximada. Coordinamos una evaluación sin costo con Edify, que lee tus boletas y arma un proyecto a tu medida."),
+    ("¿Quién instala?", "Edify: hace la propuesta técnica, la instalación, el contrato y la postventa."),
+]
+edi_body = f'''<section class="hero rphero edihero"><div class="wrap band">
+<span class="eyebrow" style="color:#3e7d4f">Representaciones · Edify</span>
+<h1>Energía solar con <b>Edify</b></h1>
+<p class="lede">Paneles solares y eficiencia energética para casas y empresas, sin inversión inicial. Te ayudan a bajar la cuenta de luz y gas.</p>
+<div class="btns"><a class="btn solid" href="{MAILEDI}">Pide tu evaluación sin costo</a></div>
+</div></section>
+
+<section class="band" style="padding-top:20px"><div class="wrap">
+<span class="eyebrow" style="color:var(--violet)">Productos</span><h2>Lo que instala Edify</h2>
+<div class="pcards">{"".join(f'<article class="prodcard"><div class="fico">{IC[i]}</div><h3>{h}</h3><p>{d}</p></article>' for i, h, d in EDI_LINES)}</div>
+</div></section>
+
+<section class="band" style="background:#eef5ef"><div class="wrap">
+<span class="eyebrow" style="color:#3e7d4f">Cómo funciona</span><h2>De tu boleta a tu techo</h2>
+<ol class="steps4">
+<li><b>Nos escribes</b><span>Tu comuna, si es casa o empresa y tu cuenta de luz aproximada.</span></li>
+<li><b>Evaluación sin costo</b><span>Edify lee tus boletas de luz y gas y arma un proyecto a tu medida.</span></li>
+<li><b>Propuesta</b><span>Ves el ahorro y eliges la solución, sin inversión inicial.</span></li>
+<li><b>Instalación</b><span>Edify instala y acompaña con la postventa.</span></li>
+</ol>
+<div class="btns"><a class="btn solid" href="{MAILEDI}">Quiero mi evaluación</a></div>
+</div></section>
+{faq_html(edi_faqs)}'''
+page("edify-energia-solar.html", "edify", "Paneles solares sin inversión inicial con Edify | SEAM Horizon Representaciones",
+     "Paneles solares, bombas de calor, climatización, cargadores para autos eléctricos y baterías con Edify, sin inversión inicial. Pide tu evaluación sin costo.",
+     edi_body, [FO_ORG, REP_ORG, crumbs([("SEAM Horizon", "/"), ("Representaciones Comerciales", "/representaciones-comerciales.html"), ("Edify, energía solar", "/edify-energia-solar.html")]), faq_ld(edi_faqs)])
+
+IMGS = {"": ["seam-familia.jpg", "og-seam-horizon.jpg"], "editorial.html": ["seam-familia.jpg", "emi-ballena.jpg", "eq-lobo.jpg", "ck-portada.jpg"], "las-amistades-de-emi-y-atin.html": ["las-amistades-de-emi-y-atin.jpg", "emi-ballena.jpg", "familia-leyendo.jpg"] + [k + ".jpg" for k, *_ in EMI], "el-hipopotamo-carlos.html": ["carlos-portada.jpg", "carlos-mockup.jpg", "carlos-kit-trayecto.jpg", "carlos-kit-librerias.jpg", "carlos-nota-prensa.jpg"], "el-equilibrista-de-budapest.html": ["eq-portada.jpg", "eq-lobo.jpg", "eq-hero.jpg", "eq-puente.jpg"], "cocina-hungara-de-familia.html": ["ck-portada.jpg", "ck-catalina.jpg", "ck-uborkasalata.jpg"], "receta-gulyas-goulash-hungaro.html": ["rec-gulyas.jpg"], "receta-langos-pan-frito-hungaro.html": ["rec-langos.jpg"], "receta-paprikas-csirke-pollo-a-la-paprika.html": ["rec-paprikas.jpg"]}
+pages = [("", "1.0"), ("editorial.html", "0.95"), ("representaciones-comerciales.html", "0.85"), ("todo-cables-materiales-electricos.html", "0.8"), ("edify-energia-solar.html", "0.8"), ("las-amistades-de-emi-y-atin.html", "0.9"), ("el-hipopotamo-carlos.html", "0.9"), ("cuento-sobre-compartir-para-ninos.html", "0.8"), ("el-equilibrista-de-budapest.html", "0.9"), ("cocina-hungara-de-familia.html", "0.9"), ("receta-gulyas-goulash-hungaro.html", "0.8"), ("receta-langos-pan-frito-hungaro.html", "0.8"), ("receta-paprikas-csirke-pollo-a-la-paprika.html", "0.8"), ("the-budapest-tightrope-walker.html", "0.8"), ("trabaja-con-nosotros.html", "0.6"), ("contacto.html", "0.6")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for p, pr in pages:
     sm += f"  <url><loc>{BASE}/{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority>"
@@ -992,6 +1195,17 @@ open(f"{OUT}/sitemap.xml", "w").write(sm + "</urlset>\n")
 open(f"{OUT}/robots.txt", "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["*", "Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended"]) + f"Sitemap: {BASE}/sitemap.xml\n")
 open(f"{OUT}/CNAME", "w").write("seamhorizon.com\n")
 open(f"{OUT}/llms.txt", "w").write(f'''# SEAM Horizon
+
+> SEAM Horizon SpA es el family office de la familia Nemeth (Stefanie, Emilia, Agustín y Matías), con dos divisiones: Editorial SEAM Horizon y Representaciones Comerciales.
+
+## Divisiones
+- [SEAM Horizon, family office]({BASE}/): portada con las dos divisiones.
+- [Editorial SEAM Horizon]({BASE}/editorial.html): los libros de la familia, en Amazon y en librerías de Chile.
+- [Representaciones Comerciales]({BASE}/representaciones-comerciales.html): representación de marcas en Chile, sin costo fijo y 100% variable contra éxito. Atiende Matías Nemeth directamente. Contacto: matias@seamhorizon.com.
+- [Todo Cables]({BASE}/todo-cables-materiales-electricos.html): cables y materiales eléctricos para industria, minería, energía y construcción. Cuatro líneas (conductores eléctricos, materiales eléctricos, canalizaciones eléctricas y mallas de tierra), 21 marcas distribuidas, cotización en menos de 24 horas, despacho a faena.
+- [Edify, energía solar]({BASE}/edify-energia-solar.html): paneles solares, bombas de calor, climatización, cargadores para autos eléctricos y baterías para casas y empresas, sin inversión inicial. Evaluación sin costo.
+
+## Editorial
 
 > Editorial familiar. SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías; en inglés, seam significa costura o unión. Tres colecciones: "Las Amistades de Emi y Atín" (cuentos de Matías Esteban Nemeth, 3 a 8 años), "El Equilibrista de Budapest" (novela de Matías Esteban Nemeth, español e inglés) y "Cocina Húngara de Familia" (recetario de Catalina Kohanszky). Precios en USD en Amazon.com al {TODAY}. Contacto: matias@seamhorizon.com.
 
