@@ -1185,15 +1185,32 @@ edi_body = f'''<section class="phero edihero" style="background-image:url(img/re
 
 <section class="band"><div class="wrap">
 <h2>Caso de éxito</h2>
-<div class="case">
-<div class="casenum"><span class="was">Antes<b>$100.000</b><small>al mes de luz</small></span><span class="arrow" aria-hidden="true">→</span><span class="now">Con Edify<b>$70.000</b><small>al mes</small></span>
-<p class="save">Hasta <b>$360.000</b> de ahorro al año, sin poner un peso para instalar.</p>
-<p class="src">Ejemplo de una familia que dio Edify a la prensa. Edify cubre instalación, mantención y operación del sistema.</p></div>
-<div class="gal">
+<div class="case2">
+<div class="c2head"><span class="c2tag">Cliente de Edify · Valle de La Dehesa, Lo Barnechea</span>
+<p class="c2big">Sus últimas 9 cuentas de luz: <b>$1.145</b> promedio.</p>
+<p class="c2sub">Sin paneles, julio 2026 habría sido <b>$168.190</b>.</p>
+<p class="c2note">En 2023 la cuota de los paneles era 3 veces su cuenta de luz. Hoy la luz subió tanto que la cuota sale más barata.</p></div>
+<div class="c2tiles">
+<div class="t blue"><span>Su luz · julio 2026</span><b>$1.180</b><small>boleta del 21/07/2026</small></div>
+<div class="t red"><span>Sin paneles</span><b>$168.190</b><small>mismo consumo</small></div>
+<div class="t ink"><span>Cuota paneles</span><b>$150.000</b><small>48 meses sin interés</small></div>
+<div class="t green"><span>A favor</span><b>$18.190</b><small>la cuota salió más barata</small></div>
+</div>
+<div class="c2row">
+<div class="c2box"><span>Años 1 a 4</span><b>Ahorro ≈ $0</b><small>La luz que deja de pagar se va en la cuota de los paneles.</small></div>
+<div class="c2box win"><span>Al terminar la cuota</span><b>+$1.374.096 al año</b><small>Ese ahorro queda entero y sube con la tarifa.</small></div>
+<div class="c2box dev"><span>Además, devolución de excedentes</span><b>$745.396</b><small>Boleta de diciembre 2025: la energía que sobró, Enel se la devolvió.</small></div>
+</div>
+<div class="bills"><h3>Sus boletas Enel</h3>
+{"".join(f'<div class="bill{" neg" if v < 0 else ""}"><span class="bm">{m}</span><span class="bb"><i style="width:{max(1.5, min(100, abs(v) / 745396 * 100)):.1f}%"></i></span><span class="bv">{"−" if v < 0 else ""}${abs(v):,}</span></div>'.replace(",", ".") for m, v in [("ago 2025", 59128), ("sep 2025", 18068), ("oct 2025", 1133), ("dic 2025", -745396), ("dic 2025", 1138), ("ene 2026", 1135), ("feb 2026", 1130), ("mar 2026", 1123), ("abr 2026", 1135), ("may 2026", 1159), ("jun 2026", 1175), ("jul 2026", 1180)])}
+<p class="src">Proyección sin paneles: su consumo real valorizado con la tarifa de cada período (alza de 73,5% entre julio 2024 y julio 2025 según el INE y 4,9% en julio 2026).</p></div>
+</div>
+<h3 class="galt">Instalaciones de Edify</h3>
+<div class="gal3">
 <figure><img src="img/rep/edify-proyecto-1.jpg" alt="Paneles solares instalados por Edify en el techo de una casa, vista aérea" width="1400" height="733" loading="lazy"></figure>
 <figure><img src="img/rep/edify-proyecto-2.jpg" alt="Instalación solar de Edify en un techo plano, vista aérea" width="1400" height="867" loading="lazy"></figure>
 <figure><img src="img/rep/edify-proyecto-3.jpg" alt="Techo con paneles solares de Edify, vista desde dron" width="1200" height="705" loading="lazy"></figure>
-</div></div>
+</div>
 <div class="tsts">{"".join(f'<blockquote class="tst"><p>{t}</p><cite>Cliente de Edify</cite></blockquote>' for t in EDI_TST)}</div>
 <p class="srcnote">Reseñas publicadas en edify.cl.</p>
 </div></section>
