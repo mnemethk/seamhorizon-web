@@ -794,3 +794,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .div.ed .pic::after{background:linear-gradient(rgba(21,21,31,.05) 10%,rgba(21,21,31,.55) 45%,rgba(21,21,31,.92))}
 .div .txt{text-shadow:0 1px 12px rgba(0,0,0,.35)}
 @media(max-width:760px){.rpgrid{inset:28px 34px 340px;gap:16px}.rpgrid .ico{max-height:64px}}
+.fohero{min-height:calc(100vh - 120px)}
+.fohero .band{padding-top:clamp(30px,5vw,70px)}
+.fohero h1{margin-bottom:6px}
+.fohero .lede{margin-bottom:8px;color:#555}
+.fohero .divs{margin-top:28px}
+.fohero .div{min-height:min(62vh,560px)}
+.fohero .div h3{font-size:clamp(32px,3.4vw,48px)}
+.div.rp .pic.rpart{background:linear-gradient(160deg,#2E8CA0 0%,#574A8E 55%,#211e33 100%)}

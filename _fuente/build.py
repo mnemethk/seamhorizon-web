@@ -51,12 +51,15 @@ REPTABS = [("fo", "SEAM Horizon", "index.html", None), ("seam", "Editorial", "ed
 
 def header(cur, dark=False, lang="es"):
     logo = "img/seam-horizon-logo-claro.png" if dark else "img/seam-horizon-logo.png"
+    if cur == "fo":
+        return f'''<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="bar"><div class="wrap"><a class="logo" href="index.html" aria-label="SEAM Horizon, inicio"><img src="{logo}" alt="SEAM Horizon" width="440" height="173"></a></div><hr class="thread"></header>'''
     if cur in REPW:
         def rtab(k, n, u, sub):
             c = " aria-current=page" if k == cur else ""
             return f'<a class="tab {k}" href="{u}"{c}><span class="tn"><i></i>{n}</span>' + (f'<small class="ta">{sub}</small>' if sub else '<small class="ta" aria-hidden="true">&nbsp;</small>') + '</a>'
         lines = "".join(rtab(*t) for t in REPTABS if t[3])
-        rtabs = "".join(rtab(*t) for t in REPTABS[:3]) + f'<div class="tgroup"><span class="glabel">Representamos</span><div class="gtabs">{lines}</div></div>'
+        rtabs = "".join(rtab(*t) for t in REPTABS[1:3]) + f'<div class="tgroup"><span class="glabel">Representamos</span><div class="gtabs">{lines}</div></div>'
         return f'''<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="bar"><div class="wrap"><a class="logo" href="index.html" aria-label="SEAM Horizon, inicio"><img src="{logo}" alt="SEAM Horizon" width="440" height="173"></a>
 <nav class="tabs" aria-label="Secciones">{rtabs}</nav></div><hr class="thread"></header>'''
@@ -1025,28 +1028,14 @@ fo_faqs = [
     ("¿Cuánto cuesta que representen mi marca?", "Cero costo fijo. Trabajamos 100% a resultado: ganamos solo cuando tu marca vende."),
 ]
 fo_body = f'''<section class="hero fohero"><div class="wrap band">
-<span class="eyebrow" style="color:var(--rose)">Family office</span>
 <h1>SEAM <b>Horizon</b></h1>
-<p class="lede">La empresa de la familia Nemeth. SEAM son Stefanie, Emilia, Agustín y Matías. Desde aquí movemos dos negocios: una editorial y representaciones comerciales.</p>
-</div></section>
-
-<section class="band" id="divisiones" style="padding-top:20px"><div class="wrap">
-<span class="eyebrow" style="color:var(--violet)">Nuestras divisiones</span><h2>Dos divisiones, una familia</h2>
+<p class="lede">Elige dónde quieres entrar.</p>
 <div class="divs">
 <a class="div ed" href="editorial.html"><div class="pic"><img src="img/seam-familia.jpg" alt="Acuarela de la familia SEAM caminando de la mano" width="1100" height="1650"></div>
-<div class="txt"><span class="tag">{IC["book"]} División 1</span><h3>Editorial SEAM Horizon</h3>
-<p>Los libros de la familia, en Amazon y en librerías de Chile: Las Amistades de Emi y Atín, El hipopótamo Carlos (edición de Editorial Trayecto), El Equilibrista de Budapest y Cocina Húngara de Familia.</p><span class="go">Entrar a la editorial →</span></div></a>
-<a class="div rp" href="representaciones-comerciales.html"><div class="pic rpart" aria-hidden="true"><div class="rpgrid">{IC["cable"]}{IC["sun"]}{IC["plug"]}{IC["battery"]}{IC["ground"]}{IC["heat"]}</div></div>
-<div class="txt"><span class="tag">{IC["hand"]} División 2</span><h3>Representaciones Comerciales</h3>
-<p>Representamos marcas y les abrimos clientes en Chile. Hoy: Todo Cables, en cables y materiales eléctricos, y Edify, en energía solar.</p><span class="go">Ver representaciones →</span></div></a>
-</div></div></section>
-
-<section class="band repcta"><div class="wrap rights">
-<div><span class="eyebrow" style="color:#d9a3b3">Para marcas</span><h2 style="color:#fff">¿Quieres que representemos tu marca?</h2>
-<p class="lede" style="color:#d8d4e2"><b style="color:#fff">Cero costo fijo.</b> Todo es 100% variable, contra éxito: ganamos solo cuando vendes.</p></div>
-<div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="{MAILREP}">Escríbenos</a><a class="btn" style="color:#fff" href="representaciones-comerciales.html">Cómo trabajamos</a></div></div>
-</div></section>
-{faq_html(fo_faqs)}'''
+<div class="txt"><h3>Editorial</h3><p>Nuestros libros: Emi y Atín, El Equilibrista de Budapest y Cocina Húngara de Familia.</p><span class="go">Entrar →</span></div></a>
+<a class="div rp" href="representaciones-comerciales.html"><div class="pic rpart" aria-hidden="true"></div>
+<div class="txt"><h3>Representaciones Comerciales</h3><p>Marcas que representamos: Todo Cables y Edify.</p><span class="go">Entrar →</span></div></a>
+</div></div></section>'''
 FO_ORG = {"@type": "Organization", "@id": BASE + "/#seamhorizon", "name": "SEAM Horizon SpA", "url": BASE + "/", "logo": BASE + "/img/seam-horizon-logo.png",
           "email": "matias@seamhorizon.com", "founder": {"@id": BASE + "/#matias"},
           "description": "Family office de la familia Nemeth, con dos divisiones: Editorial SEAM Horizon y Representaciones Comerciales.",
@@ -1057,7 +1046,7 @@ REP_ORG = {"@type": "Organization", "@id": BASE + "/#representaciones", "name": 
            "employee": {"@id": BASE + "/#matias"}}
 page("index.html", "fo", "SEAM Horizon | Family office: editorial y representaciones comerciales",
      "SEAM Horizon es el family office de la familia Nemeth: Editorial SEAM Horizon (libros en Amazon y librerías de Chile) y Representaciones Comerciales (Todo Cables y Edify). Representamos marcas sin costo fijo.",
-     fo_body, [FO_ORG, ORG, REP_ORG, MATIAS, {"@type": "WebSite", "@id": BASE + "/#web", "url": BASE + "/", "name": "SEAM Horizon", "inLanguage": "es", "publisher": {"@id": BASE + "/#seamhorizon"}}, faq_ld(fo_faqs)],
+     fo_body, [FO_ORG, ORG, REP_ORG, MATIAS, {"@type": "WebSite", "@id": BASE + "/#web", "url": BASE + "/", "name": "SEAM Horizon", "inLanguage": "es", "publisher": {"@id": BASE + "/#seamhorizon"}}],
      alternates={"es": "index.html", "x-default": "index.html"})
 
 # ---- Representaciones: panorama ----
