@@ -866,7 +866,7 @@ ct_faqs = [
     ("¿Cómo contacto a SEAM Horizon?", "Escribiendo a matias@seamhorizon.com. Responde Matías Esteban Nemeth directamente."),
     ("¿Qué derechos están disponibles?", "Traducción, edición impresa en otros países y adaptación audiovisual de El Equilibrista de Budapest, Cocina Húngara de Familia y Las Amistades de Emi y Atín. Los derechos de El hipopótamo Carlos son de la editorial Trayecto."),
     ("¿Hacen lecturas en colegios?", "Sí, de los cuentos de Emi y Atín. Escríbenos con el curso, la comuna y la fecha que buscan."),
-    ("¿Están buscando gente?", "Sí. Buscamos un especialista freelance en redes sociales y Amazon (KDP y Amazon Ads). Los detalles están en Trabaja con nosotros."),
+    ("¿Están buscando gente?", "Sí, dos personas freelance: un experto en redes sociales y Amazon (KDP y Amazon Ads) y un experto en redes sociales para la difusión y las campañas de El hipopótamo Carlos. Los detalles están en Trabaja con nosotros."),
 ]
 ct_body = f'''<section class="band ctop"><div class="wrap">
 <span class="eyebrow" style="color:var(--rose)">Contacto</span>
