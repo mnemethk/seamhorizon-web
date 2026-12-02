@@ -1,0 +1,592 @@
+[
+{
+"es": "Arrollado de Jamón",
+"hu": "Sonkás Tekercs",
+"c": "ap"
+},
+{
+"es": "Bolitas de Migas",
+"hu": "Zsemlye Gombóc",
+"c": "ap"
+},
+{
+"es": "Fideítos para Sopa",
+"hu": "Csipetke",
+"c": "ap"
+},
+{
+"es": "Ensalada Húngara de Pepino",
+"hu": "Uborkasaláta",
+"c": "ap"
+},
+{
+"es": "Fideos de Crema para Sopa",
+"hu": "Tejszín Galuska",
+"c": "ap"
+},
+{
+"es": "",
+"hu": "Lángos",
+"c": "ap"
+},
+{
+"es": "Paté de Hígado de Pollo",
+"hu": "Máj Pástétom",
+"c": "ap"
+},
+{
+"es": "Masitas de Queso y Almendra",
+"hu": "Sajtos-mandulás Sütemény",
+"c": "ap"
+},
+{
+"es": "Medialunas de Ricota y Jamón",
+"hu": "Túrós Sonkás Kifli",
+"c": "ap"
+},
+{
+"es": "Medialunas Saladas",
+"hu": "Sós Kifli",
+"c": "ap"
+},
+{
+"es": "Medias Lunitas para Aperitivo",
+"hu": "Omlós Kifli",
+"c": "ap"
+},
+{
+"es": "Omelette de Champiñones",
+"hu": "Gombás Omelette",
+"c": "ap"
+},
+{
+"es": "Palitos de Queso (Aszód)",
+"hu": "Sajtos Rudacskák",
+"c": "ap"
+},
+{
+"es": "Palitos Salados",
+"hu": "Sós Rudacska",
+"c": "ap"
+},
+{
+"es": "Palitos Salados (Nagymama)",
+"hu": "Stangli",
+"c": "ap"
+},
+{
+"es": "Pan",
+"hu": "Kenyér",
+"c": "ap"
+},
+{
+"es": "Pancitos de Mantequilla",
+"hu": "Vajas Pogácsa (Versión I)",
+"c": "ap"
+},
+{
+"es": "Pancitos de Mantequilla",
+"hu": "Vajas Pogácsa",
+"c": "ap"
+},
+{
+"es": "Pancitos Húngaros (Márta Nagymama)",
+"hu": "Pogácsa",
+"c": "ap"
+},
+{
+"es": "Pancitos Salados (Matyinéni)",
+"hu": "Pogácsa",
+"c": "ap"
+},
+{
+"es": "Saladitos",
+"hu": "Omlós Sós Perec",
+"c": "ap"
+},
+{
+"es": "Saladitos de Mantequilla",
+"hu": "Vajas Pogácsa",
+"c": "ap"
+},
+{
+"es": "Saladitos tipo Scones con Chicharrones",
+"hu": "Töpörtyús Pogácsa",
+"c": "ap"
+},
+{
+"es": "Scons Salados de Mantequilla",
+"hu": "Vajas Pogácsa",
+"c": "ap"
+},
+{
+"es": "Sopa de Coliflor",
+"hu": "Karfiol Leves",
+"c": "so"
+},
+{
+"es": "Sopa de Papa",
+"hu": "Krumpli Leves",
+"c": "so"
+},
+{
+"es": "Sopa de Tomate",
+"hu": "Paradicsom Leves",
+"c": "so"
+},
+{
+"es": "Carne Guisada en Cuadraditos",
+"hu": "Pörkölt",
+"c": "pl"
+},
+{
+"es": "Fideos Cuadraditos con Repollo",
+"hu": "Káposztás Kocka",
+"c": "pl"
+},
+{
+"es": "Guiso de Lentejas",
+"hu": "Lencse Fözelek",
+"c": "pl"
+},
+{
+"es": "",
+"hu": "Gulyás",
+"c": "pl"
+},
+{
+"es": "Ñoquis con Tocino Dorado (Nagymama)",
+"hu": "Sztrapacska",
+"c": "pl"
+},
+{
+"es": "Papa en Capas",
+"hu": "Rakott Krumpli",
+"c": "pl"
+},
+{
+"es": "Pollo a la Paprika",
+"hu": "Paprikás Csirke",
+"c": "pl"
+},
+{
+"es": "Peceto o Pollo Ganso Mechado de Mamá",
+"hu": "Pácolt Marhahús",
+"c": "pl"
+},
+{
+"es": "Pollo Relleno de la Abuela",
+"hu": "Töltött Csirke (Nagymama)",
+"c": "pl"
+},
+{
+"es": "Repollo en Capas",
+"hu": "Rakott Káposzta",
+"c": "pl"
+},
+{
+"es": "Repollo Relleno",
+"hu": "Töltött Káposzta",
+"c": "pl"
+},
+{
+"es": "10–20–30",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Arrollado de Nuez y Amapola",
+"hu": "Mákos és Díós Beigli",
+"c": "po"
+},
+{
+"es": "Bolitas de Oro",
+"hu": "Aranygaluska",
+"c": "po"
+},
+{
+"es": "Arrollado de Nuez con Castañas",
+"hu": "Diós Tekercs Gesztenyével (Babi Nagymama)",
+"c": "po"
+},
+{
+"es": "Berlines",
+"hu": "Fánk",
+"c": "po"
+},
+{
+"es": "Bolitas de Almendra",
+"hu": "Mandulás Golyók",
+"c": "po"
+},
+{
+"es": "Bolitas de Nuez",
+"hu": "Diós Golyók",
+"c": "po"
+},
+{
+"es": "Bollos de Ricota Dulces",
+"hu": "Túrós Gombóc",
+"c": "po"
+},
+{
+"es": "Budín de Mantequilla Mamá",
+"hu": "Vajas Piskóta",
+"c": "po"
+},
+{
+"es": "Budín de Sémola (Márta Nagymama)",
+"hu": "Dara Kuglóf",
+"c": "po"
+},
+{
+"es": "Calzones Rotos",
+"hu": "Csörögö",
+"c": "po"
+},
+{
+"es": "Carteritas de Ricota",
+"hu": "Túrós Táska",
+"c": "po"
+},
+{
+"es": "Crema de Nueces o Almendras (Márta Nagymama)",
+"hu": "Dió vagy Mandulakrém",
+"c": "po"
+},
+{
+"es": "Crema de Vino",
+"hu": "Borsodó",
+"c": "po"
+},
+{
+"es": "Crema de Moca (Márta Nagymama)",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Cuadrados de Sémola Fritos",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Flan Casero (Ágnes Nagymama)",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Galletitas Albert",
+"hu": "Albert Keksz",
+"c": "po"
+},
+{
+"es": "Galletitas de Limón",
+"hu": "Citrom Keksz",
+"c": "po"
+},
+{
+"es": "Galletitas Secas (Márta Nagymama)",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Galletitas Secas de Avena",
+"hu": "",
+"c": "po"
+},
+{
+"es": "",
+"hu": "Gerbeaud Szelet",
+"c": "po"
+},
+{
+"es": "",
+"hu": "Képviselő Fánk",
+"c": "po"
+},
+{
+"es": "",
+"hu": "Kigyörétes",
+"c": "po"
+},
+{
+"es": "",
+"hu": "Krémes (Nagymama)",
+"c": "po"
+},
+{
+"es": "Mogyorós Lepény",
+"hu": "Tarta de Avellanas",
+"c": "po"
+},
+{
+"es": "Kuchen de Guinda Ácida o Ciruela",
+"hu": "Meggyes Lepény",
+"c": "po"
+},
+{
+"es": "Kuchen de Manzana (Ágnes Néni)",
+"hu": "Almás Lepény",
+"c": "po"
+},
+{
+"es": "Kuchen de Ricota (Ágnes Nagymama)",
+"hu": "Túrós Lepény",
+"c": "po"
+},
+{
+"es": "Kuchen de Ricota y Eneldo",
+"hu": "Kapros Túrós Lepény",
+"c": "po"
+},
+{
+"es": "Kuchen Enrejado (Márta Nagymama)",
+"hu": "Rácsós Tészta",
+"c": "po"
+},
+{
+"es": "Lemon Cheese Fácil",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Leche de Pájaro",
+"hu": "Madártej",
+"c": "po"
+},
+{
+"es": "Manzanas Rebozadas",
+"hu": "Bundás Alma",
+"c": "po"
+},
+{
+"es": "Masa de Hojaldre",
+"hu": "Krémes Pite (Bözsi) Levelestészta",
+"c": "po"
+},
+{
+"es": "Masita de Miel Rellena",
+"hu": "Töltött Mézes",
+"c": "po"
+},
+{
+"es": "Torta de Coco",
+"hu": "Kókusz Torta",
+"c": "po"
+},
+{
+"es": "Masitas de Coco",
+"hu": "Kókuszos Sütemény",
+"c": "po"
+},
+{
+"es": "Masitas de Miel (Márta Nagymama)",
+"hu": "Mézes",
+"c": "po"
+},
+{
+"es": "Masitas de Nuez Bañadas en Chocolate",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Masitas de Ricota",
+"hu": "Túrós Sütemény",
+"c": "po"
+},
+{
+"es": "Masitas Linzer",
+"hu": "Linzer Karika",
+"c": "po"
+},
+{
+"es": "Medialunas de Almendra (Mamá)",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Medialunas de Vainilla",
+"hu": "Vaniliás Kifli",
+"c": "po"
+},
+{
+"es": "Migas de Sémola",
+"hu": "Morzsa",
+"c": "po"
+},
+{
+"es": "Nido de Avispa",
+"hu": "Darázsfészek",
+"c": "po"
+},
+{
+"es": "Non Plus Ultra (Nagymama)",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Pan de Fruta (Márta Nagymama)",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Pan de Limón",
+"hu": "Citrom Kenyér",
+"c": "po"
+},
+{
+"es": "Pan de Miel",
+"hu": "Mézes Kalács",
+"c": "po"
+},
+{
+"es": "Pan del Obispo",
+"hu": "Püspök Kenyér",
+"c": "po"
+},
+{
+"es": "Pan Dulce Trenzado",
+"hu": "Fonott Kalács",
+"c": "po"
+},
+{
+"es": "Panqueque Patinado",
+"hu": "Csúsztatott Palacsinta",
+"c": "po"
+},
+{
+"es": "Panqueques de Ricota de mi Abuela",
+"hu": "Túrós Palacsinta",
+"c": "po"
+},
+{
+"es": "Panqueques Rellenos de Ricota",
+"hu": "Túrós Palacsinta",
+"c": "po"
+},
+{
+"es": "Pionono (Brazo de Reina)",
+"hu": "Piskóta Tekercs",
+"c": "po"
+},
+{
+"es": "Porciones de Londres",
+"hu": "Londoni Szelet",
+"c": "po"
+},
+{
+"es": "Postre de Arroz (Márta Nagymama)",
+"hu": "Rizskóh",
+"c": "po"
+},
+{
+"es": "Postre de Chocolate",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Queque",
+"hu": "Jó Kis Tészta",
+"c": "po"
+},
+{
+"es": "Queque Blanco (Márta Nagymama)",
+"hu": "Fehér Piskóta",
+"c": "po"
+},
+{
+"es": "Queque de Mermelada (Márta Nagymama)",
+"hu": "",
+"c": "po"
+},
+{
+"es": "Queque Marmolado",
+"hu": "Csokoládés Kuglóf",
+"c": "po"
+},
+{
+"es": "Kuchen Enrejado",
+"hu": "Rácsos Tészta",
+"c": "po"
+},
+{
+"es": "",
+"hu": "Rigó Jancsi",
+"c": "po"
+},
+{
+"es": "Señorita de Medianoche",
+"hu": "Éjjeli Kisasszony",
+"c": "po"
+},
+{
+"es": "Teclas de Piano (Nagymama)",
+"hu": "Zongorabilentyű",
+"c": "po"
+},
+{
+"es": "Strudel Tirolés",
+"hu": "Tiroli Rétes",
+"c": "po"
+},
+{
+"es": "Torres (Ágnes Nagymama)",
+"hu": "Torony",
+"c": "po"
+},
+{
+"es": "Torta María",
+"hu": "Mária Féle Torta",
+"c": "po"
+},
+{
+"es": "Torta de Avellana",
+"hu": "Aszódi Mogyoró Torta",
+"c": "po"
+},
+{
+"es": "Torta de Avellanas",
+"hu": "Pörkölt Mogyoró Torta",
+"c": "po"
+},
+{
+"es": "Torta de Café",
+"hu": "Kávé Torta",
+"c": "po"
+},
+{
+"es": "Torta de Café de mi Tierra",
+"hu": "Othoni Kávétorta",
+"c": "po"
+},
+{
+"es": "Torta de Manzana",
+"hu": "Almás Torta",
+"c": "po"
+},
+{
+"es": "Torta de Naranja",
+"hu": "Narancs Torta",
+"c": "po"
+},
+{
+"es": "Torta de Nuez al Chocolate (Márta Nagymama)",
+"hu": "Csokoládés Dió Torta",
+"c": "po"
+},
+{
+"es": "Torta Dobos",
+"hu": "Dobos Torta",
+"c": "po"
+},
+{
+"es": "Torta Eva (Márta Nagymama)",
+"hu": "Éva Torta",
+"c": "po"
+},
+{
+"es": "Torta de Mermelada (Budín)",
+"hu": "Lekváros Torta",
+"c": "po"
+}
+]

@@ -1,0 +1,1014 @@
+import re
+import json, html, os
+OUT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))  # raíz del repo
+BASE = "https://seamhorizon.com"
+TODAY = "2026-11-30"
+AMZ = "https://www.amazon.com/dp/"
+
+# Amazon Attribution (campaña "Sitio seamhorizon.com", 1-12-2026): un grupo por libro
+_AA = {"es": "maas_adg_69B5CE66A62126DA976047B203DDC56E_afap_abs", "en": "maas_adg_3ACC82BE7373B4F92D2DFD77DCCC78B4_afap_abs",
+       "ck": "maas_adg_E358A44AF0476A55A2863C933EE829FE_afap_abs", "emi": "maas_adg_48F0288A1E67DE7BBF1F65379C2C6FE6_afap_abs"}
+AATAG = {"B0H565MKHJ": _AA["es"], "9560304038": _AA["es"], "B0H54KXNSQ": _AA["en"],
+         "B0HRBG9587": _AA["ck"], "B0HQRNYZKK": _AA["ck"], "B0HRBC19RK": _AA["ck"], "_emi": _AA["emi"]}
+E = html.escape
+IG = {"emi": "https://www.instagram.com/lasamistadesdeemiyatin/", "cocina": "https://www.instagram.com/cocinahungara/",
+      "eq": "https://www.instagram.com/elequilibristadebudapest/"}
+RECETAS = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "recetas.json")))
+
+ORG = {"@type": "Organization", "@id": BASE + "/#seam", "name": "SEAM Horizon", "alternateName": "Editorial SEAM Horizon",
+       "legalName": "SEAM Horizon SpA", "url": BASE + "/", "logo": BASE + "/img/seam-horizon-logo.png",
+       "email": "matias@seamhorizon.com", "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "email": "matias@seamhorizon.com", "areaServed": "CL", "availableLanguage": ["es", "en"]}, {"@type": "ContactPoint", "contactType": "press", "email": "matias@seamhorizon.com"}],
+       "knowsAbout": ["Libros infantiles", "Cuentos ilustrados", "Novela histórica", "Cocina húngara", "Publicación en Amazon KDP"],
+       "description": "Editorial familiar. SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías; en inglés, seam significa costura o unión.",
+       
+       "founder": {"@id": BASE + "/#matias"}, "sameAs": list(IG.values())}
+MATIAS = {"@type": "Person", "@id": BASE + "/#matias", "name": "Matías Esteban Nemeth", "birthDate": "1986",
+          "description": "Escritor e ingeniero civil industrial, nacido en Argentina y criado en Chile. Autor de El Equilibrista de Budapest y de Las Amistades de Emi y Atín.",
+          "spouse": {"@type": "Person", "name": "Stefanie"}, "children": [{"@type": "Person", "name": "Emilia"}, {"@type": "Person", "name": "Agustín"}],
+          "parent": {"@id": BASE + "/#catalina"}}
+CATALINA = {"@type": "Person", "@id": BASE + "/#catalina", "name": "Catalina Kohanszky", "alternateName": "Catalina María Kohanszky",
+            "birthPlace": {"@type": "Place", "name": "Buenos Aires, Argentina"},
+            "description": "Autora de Cocina Húngara de Familia. Hija de los húngaros Eugenio y Juliana; profesora de inglés en Argentina y paisajista en Chile desde 1990."}
+
+def offer(asin, price):
+    return {"@type": "Offer", "url": AMZ + asin, "price": price, "priceCurrency": "USD", "availability": "https://schema.org/InStock",
+            "seller": {"@type": "Organization", "name": "Amazon"}}
+def faq_ld(f):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in f]}
+def crumbs(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
+def faq_html(f, title="Preguntas frecuentes"):
+    return f'<section class="band"><div class="wrap faq"><h2>{title}</h2>' + "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in f) + "</div></section>"
+
+TABS = [("seam", "SEAM", "index.html", None), ("emi", "Emi y Atín", "las-amistades-de-emi-y-atin.html", "Infantil"),
+        ("carlos", "Hipopótamo Carlos", "el-hipopotamo-carlos.html", "Infantil"), ("eq", "El Equilibrista", "el-equilibrista-de-budapest.html", "Adulto"),
+        ("ck", "Cocina Húngara", "cocina-hungara-de-familia.html", "Adulto"), ("trabajo", "Trabaja con nosotros", "trabaja-con-nosotros.html", None),
+        ("contacto", "Contacto", "contacto.html", None)]
+
+def header(cur, dark=False, lang="es"):
+    logo = "img/seam-horizon-logo-claro.png" if dark else "img/seam-horizon-logo.png"
+    def tab(k, n, u, sub):
+        cur_ = " aria-current=page" if k == {"en": "eq"}.get(cur, cur) else ""
+        return f'<a class="tab {k}" href="{u}"{cur_}><span class="tn"><i></i>{n}</span>' + (f'<small class="ta">{sub}</small>' if sub else '<small class="ta" aria-hidden="true">&nbsp;</small>') + '</a>'
+    books = "".join(tab(*t) for t in TABS if t[3])
+    tabs = tab(*TABS[0]) + f'<div class="tgroup"><span class="glabel">Libros</span><div class="gtabs">{books}</div></div>' + "".join(tab(*t) for t in TABS[1:] if not t[3])
+    return f'''<a class="skip" href="#contenido">{"Saltar al contenido" if lang=="es" else "Skip to content"}</a>
+<header class="bar"><div class="wrap"><a class="logo" href="index.html" aria-label="SEAM Horizon, inicio"><img src="{logo}" alt="SEAM Horizon" width="440" height="173"></a>
+<nav class="tabs" aria-label="{"Secciones" if lang=="es" else "Sections"}">{tabs}</nav>{'<a class="langsw" href="the-budapest-tightrope-walker.html" lang="en" hreflang="en" title="The Budapest Tightrope Walker, English edition">EN</a>' if lang=="es" else '<a class="langsw" href="el-equilibrista-de-budapest.html" lang="es" hreflang="es" title="Edición en español">ES</a>'}</div><hr class="thread"></header>'''
+
+def footer(lang="es"):
+    es = lang == "es"
+    return f'''<footer class="foot"><div class="wrap cols">
+<div><img class="flogo" src="img/seam-horizon-logo-claro.png" alt="SEAM Horizon" width="440" height="173" loading="lazy">
+<p>{"SEAM son Stefanie, Emilia, Agustín y Matías. Una editorial familiar." if es else "SEAM stands for Stefanie, Emilia, Agustín and Matías. A family publisher."}</p></div>
+<div><h2>{"Libros" if es else "Books"}</h2><ul><li><a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a></li><li><a href="el-hipopotamo-carlos.html">El hipopótamo Carlos</a></li><li><a href="el-equilibrista-de-budapest.html">El Equilibrista de Budapest</a></li><li><a href="the-budapest-tightrope-walker.html" lang="en">The Budapest Tightrope Walker</a></li><li><a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a></li></ul></div>
+<div><h2>{"Contacto" if es else "Contact"}</h2><ul><li><a href="contacto.html">{"Editoriales y derechos" if es else "Publishers and rights"}</a></li><li><a href="contacto.html#prensa">{"Prensa y publicistas" if es else "Press"}</a></li><li><a href="contacto.html#colegios">{"Librerías y colegios" if es else "Bookstores and schools"}</a></li><li><a href="trabaja-con-nosotros.html">{"Trabaja con nosotros" if es else "Work with us"}</a></li><li><a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></li></ul></div>
+<div><h2>Instagram</h2><ul><li><a href="{IG['emi']}" rel="me">@lasamistadesdeemiyatin</a></li><li><a href="{IG['eq']}" rel="me">@elequilibristadebudapest</a></li><li><a href="{IG['cocina']}" rel="me">@cocinahungara</a></li></ul></div>
+</div><div class="wrap legal">© 2026 SEAM Horizon SpA · {"Precios en Amazon.com al 30 de noviembre de 2026." if es else "Prices on Amazon.com as of November 30, 2026."}</div></footer>'''
+
+REVEAL = """<script>(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=[].slice.call(document.querySelectorAll('main section .wrap > *:not(.famwrap):not(.ihero-art), .friend, .soon, .tale, .vreel, .acard'));
+els.forEach(function(e){var p=e.parentElement,i=[].indexOf.call(p.children,e);e.classList.add('rv');if(/friends|soons|shelf|reels|acards/.test(p.className))e.style.transitionDelay=(i%7)*70+'ms'});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(e){io.observe(e)});
+document.querySelectorAll('video[data-auto]').forEach(function(v){var o=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.35});o.observe(v)});
+})();</script>"""
+
+def flip(views, prefix, w, h, alt, endcard, label):
+    out = []
+    for v in views:
+        imgs = "".join(f'<img src="img/prev/{prefix}-{n}.jpg" alt="{alt}, página {n}" width="{w}" height="{h}" loading="lazy">' for n in v)
+        out.append(f'<div class="fv{" one" if len(v) == 1 else ""}">{imgs}</div>')
+    out.append(f'<div class="fv one"><div class="fend">{endcard}</div></div>')
+    return (f'<div class="flip" aria-label="{label}"><div class="ftrack" tabindex="0">' + "".join(out) +
+            '</div><div class="fnav"><button class="fb prev" type="button" aria-label="Página anterior">‹</button>'
+            '<span class="fcount"></span><button class="fb next" type="button" aria-label="Página siguiente">›</button></div></div>')
+
+FLIPJS = """<script>document.querySelectorAll('.flip').forEach(function(f){var t=f.querySelector('.ftrack'),c=f.querySelector('.fcount'),
+items=function(){return [].slice.call(t.querySelectorAll(matchMedia('(max-width:720px)').matches?'.fv > *':'.fv'))};
+function cur(){var it=items(),x=t.scrollLeft+t.clientWidth/2,b=0;it.forEach(function(e,i){if(e.offsetLeft<=x)b=i});return b}
+function upd(){var it=items();c.textContent=(cur()+1)+' / '+it.length}
+function go(d){var it=items(),i=Math.max(0,Math.min(it.length-1,cur()+d)),e=it[i];t.scrollTo({left:e.offsetLeft-(t.clientWidth-e.offsetWidth)/2,behavior:'smooth'})}
+f.querySelector('.prev').onclick=function(){go(-1)};f.querySelector('.next').onclick=function(){go(1)};
+t.addEventListener('keydown',function(e){if(e.key=='ArrowRight'){go(1);e.preventDefault()}if(e.key=='ArrowLeft'){go(-1);e.preventDefault()}});
+t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(upd,60)});addEventListener('resize',upd);upd()})</script>"""
+
+def backbtn(fname, ld, lang):
+    if fname in ("index.html", "404.html"):
+        return ""
+    bc = next((x for x in ld if isinstance(x, dict) and x.get("@type") == "BreadcrumbList"), None)
+    items = bc["itemListElement"] if bc else []
+    par = items[-2] if len(items) >= 2 else None
+    href = (par["item"].replace(BASE + "/", "") or "index.html") if par else "index.html"
+    name = ("Inicio" if lang == "es" else "Home") if href == "index.html" else par["name"]
+    lab = "Volver" if lang == "es" else "Back"
+    return (f'<div class="backbar"><div class="wrap"><a class="back" href="{href}" '
+            f'onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){{history.back();return false}}">'
+            f'<span aria-hidden="true">←</span> {lab}</a></div></div>\n')
+
+def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="img/og-seam-horizon.jpg", ogtype="website", dark=False, script=""):
+    url = BASE + "/" + ("" if fname == "index.html" else fname)
+    alts = "".join(f'<link rel="alternate" hreflang="{k}" href="{BASE}/{"" if v=="index.html" else v}">\n' for k, v in (alternates or {}).items())
+    bodycls = {"en": "eq", "contacto": "seam w-contacto", "trabajo": "seam w-contacto", "carlos": "emi w-carlos"}.get(world, world)
+    doc = f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+{alts}<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="zEWXPBHauHtJSIRMeeMJytP6P_dpaLmtE9rSgmXxpJw">
+<meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="SEAM Horizon">
+<meta property="og:locale" content="{"es_LA" if lang=="es" else "en_US"}">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/{og}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="{"#0d0a08" if dark else "#ffffff"}">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="fonts/raleway-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>
+</head>
+<body class="w-{bodycls}">
+{header(world, dark, lang)}
+<main id="contenido">
+{backbtn(fname, ld, lang)}{body}
+</main>
+{footer(lang)}
+{REVEAL}
+{FLIPJS if 'class="flip"' in body else ""}
+{script}
+</body>
+</html>
+'''
+    doc = re.sub(r'href="https://www\.amazon\.com/dp/([A-Z0-9]{10})"', lambda m: f'href="https://www.amazon.com/dp/{m.group(1)}?maas={AATAG.get(m.group(1), AATAG["_emi"])}&amp;ref_=aa_maas&amp;tag=maas"', doc)
+    open(os.path.join(OUT, fname), "w").write(doc)
+
+# ======================================================================
+# SEAM (home)
+# ======================================================================
+FAM = [("S", "Stefanie", 190), ("E", "Emilia", 440), ("A", "Agustín", 680), ("M", "Matías", 935)]
+letters = "".join(f'''<g class="lt"><text class="letter" x="{x}" y="560">{L}</text><text class="who" x="{x}" y="608">{n}</text><line class="drop" x1="{x}" y1="630" x2="{x}" y2="700"/></g>''' for L, n, x in FAM)
+fam_svg = f'''<svg class="famsvg" viewBox="0 380 1100 1270" role="img" aria-labelledby="famt famd">
+<title id="famt">SEAM: Stefanie, Emilia, Agustín y Matías</title>
+<desc id="famd">Acuarela de una familia de cuatro caminando de la mano por un campo. Sobre cada persona aparece la inicial de su nombre, S, E, A y M, unidas por un hilo de color.</desc>
+<defs><linearGradient id="seamgrad" x1="0" x2="1"><stop offset="0" stop-color="#574A8E"/><stop offset=".55" stop-color="#B9506A"/><stop offset="1" stop-color="#2E8CA0"/></linearGradient></defs>
+<image href="img/seam-familia.jpg" x="0" y="0" width="1100" height="1650" preserveAspectRatio="xMidYMid slice"/>
+{letters}
+<path class="stitch" d="M40 545 C120 470 150 560 190 518 S330 470 440 520 S600 560 680 515 S860 470 935 520 S1040 560 1080 500"/>
+</svg>'''
+
+TRAYECTO = "https://www.trayectobookstore.cl/el-hipopotamo-carlos"
+LEO = "https://leolibros.cl/products/el-hipopotamo-carlos-9789564066844"
+
+home_faqs = [
+    ("¿Qué significa SEAM?", "SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías, la familia detrás de la editorial. En inglés, seam significa costura o unión: el hilo que los une. Horizon es hacia donde avanzan juntos."),
+    ("¿Qué libros publica SEAM Horizon?", "Tres colecciones: los cuentos infantiles Las Amistades de Emi y Atín, la saga de espionaje histórico El Equilibrista de Budapest y el recetario Cocina Húngara de Familia."),
+    ("¿Dónde se compran?", "En Amazon, en eBook para Kindle y en papel. El hipopótamo Carlos, el primer cuento de Emi y Atín, es un libro impreso de Editorial Trayecto que se compra en Antártica, Buscalibre, Trayecto Bookstore y otras librerías de Chile."),
+    ("¿Se pueden leer con Kindle Unlimited?", "Sí. Los cuentos de Emi y Atín, El Equilibrista de Budapest y el eBook de Cocina Húngara de Familia están en Kindle Unlimited."),
+    ("¿Cómo contacto a la editorial?", "Escribiendo a matias@seamhorizon.com o desde la página de contacto. Atendemos a editoriales, productoras, prensa, publicistas, librerías y colegios."),
+]
+home_body = f'''<section class="hero"><div class="wrap band" style="padding-bottom:40px"><div class="intro">
+<div style="padding-top:clamp(0px,3vw,40px)"><span class="eyebrow" style="color:var(--rose)">Editorial familiar</span>
+<h1>Somos <b>SEAM</b></h1><p style="font:300 clamp(22px,2.2vw,30px)/1.3 Raleway,sans-serif;margin:-4px 0 22px">Stefanie, Emilia, Agustín y Matías</p>
+<p class="lede">Las iniciales de nuestros nombres forman SEAM. En inglés, <em>seam</em> significa costura: el hilo que une. Horizon es hacia donde avanzamos juntos.</p>
+<p>Cada libro que publicamos está dedicado a alguien de la familia.</p>
+<div class="btns"><a class="btn solid" href="#libros">Ver los libros</a><a class="btn" href="contacto.html">Escríbenos</a></div></div>
+<div class="famwrap">{fam_svg}</div>
+</div></div></section>
+
+<section class="band" id="libros" style="padding-top:50px"><div class="wrap">
+<span class="eyebrow" style="color:var(--violet)">Nuestros libros</span>
+<h2>Tres colecciones, tres dedicatorias</h2>
+<div class="doors">
+<a class="door emi" href="las-amistades-de-emi-y-atin.html"><div class="pic"><img src="img/emi-ballena.jpg" alt="Emi con cola de sirena sobre la ballena Morfeo" width="900" height="1350" style="object-position:center 35%"></div>
+<div class="txt"><span class="tag">Para Emilia y Agustín</span><h3>Las Amistades de Emi y Atín</h3><p>22 cuentos en acuarela para 3 a 8 años. Los protagonistas son nuestros hijos.</p><span class="go">Entrar a los cuentos →</span></div></a>
+<a class="door eq" href="el-equilibrista-de-budapest.html"><div class="pic"><img src="img/eq-lobo.jpg" alt="Un lobo mira Budapest en llamas mientras pasan bombarderos" width="800" height="800"></div>
+<div class="txt"><span class="tag">Para Stefanie</span><h3>El Equilibrista de Budapest</h3><p>Espionaje y ucronía en Budapest, 1940. Nueve tomos inspirados en los abuelos de Matías.</p><span class="go">Entrar al expediente →</span></div></a>
+<a class="door ck" href="cocina-hungara-de-familia.html"><div class="pic"><img src="img/ck-portada.jpg" alt="Portada de Cocina Húngara de Familia, con Catalina Kohanszky" width="760" height="1013"></div>
+<div class="txt"><span class="tag">De Catalina, para sus hijos</span><h3>Cocina Húngara de Familia</h3><p>Más de cien recetas húngaras de la mamá de Matías y sus abuelas.</p><span class="go">Entrar a la cocina →</span></div></a>
+</div></div></section>
+
+<section class="carlosbar"><div class="wrap"><span class="new">En librerías de Chile</span><p><b>El hipopótamo Carlos</b>, el primer cuento de Emi y Atín, es el único que está en librerías de Chile, en edición exclusiva de Editorial Trayecto, y está postulado al Premio a la Edición 2026 de la Cámara Chilena del Libro. Los demás cuentos se compran en Amazon, en Kindle o en papel.</p><a class="btn" href="el-hipopotamo-carlos.html">Ver dónde comprarlo · desde CLP 17.990</a></div></section>
+
+<section class="band" style="background:#211e33;color:#f1eef6"><div class="wrap rights">
+<div><span class="eyebrow" style="color:#d9a3b3">Editoriales, productoras, prensa y colegios</span><h2 style="color:#fff">¿Quieres trabajar con nosotros?</h2>
+<p class="lede" style="color:#d8d4e2">Derechos de traducción y adaptación, entrevistas, colaboraciones y lecturas en colegios.</p></div>
+<div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="contacto.html">Ir a contacto</a><a class="btn" style="color:#fff" href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></div></div>
+</div></section>
+{faq_html(home_faqs)}'''
+home_ld = [ORG, MATIAS, CATALINA, {"@type": "WebSite", "@id": BASE + "/#web", "url": BASE + "/", "name": "SEAM Horizon", "inLanguage": "es", "publisher": {"@id": BASE + "/#seam"}}, faq_ld(home_faqs)]
+page("index.html", "seam", "SEAM Horizon | Editorial familiar: Emi y Atín, El Equilibrista de Budapest y Cocina Húngara",
+     "SEAM son Stefanie, Emilia, Agustín y Matías. Editorial familiar de Chile: los cuentos de Emi y Atín, la saga de espionaje El Equilibrista de Budapest y el recetario Cocina Húngara de Familia.",
+     home_body, home_ld, alternates={"es": "index.html", "x-default": "index.html"})
+
+# ======================================================================
+# EL EQUILIBRISTA
+# ======================================================================
+TOMOS = ["El Banquero", "La Agente", "La Purga", "El Cuarto de Guerra", "La Loba", "La Alianza de la Bestia", "El Fuego de Dios", "El Caballo de Troya", "El Equilibrista"]
+TOMOS_EN = ["The Banker", "The Agent", "The Purge", "The War Room", "The She-Wolf", "The Alliance of the Beast", "The Fire of God", "The Trojan Horse", "The Tightrope Walker"]
+pitch = '''<svg class="pitch" viewBox="0 0 600 420" role="img" aria-label="Esquema de un arco de fútbol con las trayectorias que Matt calcula antes del disparo">
+<g fill="none" stroke="#a79a7a" stroke-width="2.4" opacity=".75"><rect x="40" y="30" width="520" height="360"/><rect x="150" y="190" width="300" height="200"/><rect x="225" y="300" width="150" height="90"/><path d="M215 190 A90 90 0 0 1 385 190"/></g>
+<circle cx="300" cy="330" r="12" fill="none" stroke="#a79a7a" stroke-width="2.4"/>
+<g stroke="#c9a35a" stroke-width="2.4" stroke-dasharray="9 8" fill="none"><path d="M196 120 L268 386"/><path d="M196 120 L298 330"/></g>
+<circle cx="196" cy="120" r="14" fill="#c9a35a"/>
+<text x="60" y="68" fill="#c9a35a" font-family="Elite, monospace" font-size="18" letter-spacing="3">ÚJPEST FC</text>
+</svg>'''
+eq_faqs = [
+    ("¿Qué es una ucronía?", "Una novela que imagina qué habría pasado si la historia hubiera tomado otro camino. El Equilibrista de Budapest parte de la Segunda Guerra Mundial real, en Budapest en 1940, y cambia su curso desde las finanzas: cinco millonarios intentan detener la carrera hacia la bomba atómica con dinero."),
+    ("¿Es una novela de la Segunda Guerra Mundial?", "Sí. Es una novela histórica de espionaje que parte en Budapest en 1940, en plena Segunda Guerra Mundial, y la sigue a lo largo de nueve tomos."),
+    ("¿Dónde comprar El Equilibrista de Budapest?", "En Amazon: eBook Kindle USD 2,99 (gratis con Kindle Unlimited) y tapa blanda USD 9,99. También en inglés como The Budapest Tightrope Walker."),
+    ("¿De qué trata El Equilibrista de Budapest?", "Budapest, 1940. Cinco de los hombres más ricos del planeta entran a la oficina de Matt István, el banquero más discreto de Europa y custodio de la Cuenta Cero. Quieren frenar la carrera hacia la bomba atómica con el dinero y necesitan a Matt para el mayor magnicidio jamás planeado."),
+    ("¿Cuántos tomos tiene?", "Nueve: El Banquero, La Agente, La Purga, El Cuarto de Guerra, La Loba, La Alianza de la Bestia, El Fuego de Dios, El Caballo de Troya y El Equilibrista. La edición integral los reúne en un solo libro."),
+    ("¿Qué género es?", "Thriller histórico de espionaje con ucronía: parte de la Segunda Guerra Mundial real y cambia su curso."),
+    ("¿Está en Kindle Unlimited?", "Sí, la edición integral en español y la edición en inglés."),
+    ("¿Hay versión en inglés?", "Sí: The Budapest Tightrope Walker, Complete Edition."),
+    ("¿A quién está dedicada?", "A Stefanie, la señora del autor: «Para Stefanie, mi compañera de vida»."),
+]
+eq_book = {"@type": "Book", "@id": BASE + "/el-equilibrista-de-budapest.html#libro", "name": "El Equilibrista de Budapest: Edición Integral", "author": {"@id": BASE + "/#matias"},
+           "publisher": {"@id": BASE + "/#seam"}, "inLanguage": "es", "genre": ["Thriller histórico", "Espionaje", "Ucronía", "Novela de la Segunda Guerra Mundial"],
+           "about": ["Budapest", "Segunda Guerra Mundial", "Hungría", "Espionaje"], "image": BASE + "/img/eq-portada.jpg",
+           "description": "Budapest, 1940. Cinco millonarios, un banquero y un plan para frenar la Segunda Guerra Mundial. Saga de espionaje histórico y ucronía en nueve tomos.",
+           "character": [{"@type": "Person", "name": "Matt István"}, {"@type": "Person", "name": "Stef Nikolett"}, {"@type": "Person", "name": "Lenke Kovács"}],
+           "workExample": [{"@type": "Book", "bookFormat": "https://schema.org/EBook", "inLanguage": "es", "offers": offer("B0H565MKHJ", "2.99")},
+                           {"@type": "Book", "bookFormat": "https://schema.org/Paperback", "inLanguage": "es", "isbn": "9560304038", "offers": offer("9560304038", "9.99")}],
+           "workTranslation": {"@id": BASE + "/the-budapest-tightrope-walker.html#book"},
+           "hasPart": [{"@type": "Book", "name": f"Tomo {i+1}: {t}", "position": i + 1} for i, t in enumerate(TOMOS)]}
+vols = "".join(f"<li><b>Tomo {['I','II','III','IV','V','VI','VII','VIII','IX'][i]}</b><span>{t}</span></li>" for i, t in enumerate(TOMOS))
+eq_flip = flip([[3], [9, 10], [13, 14], [15, 16], [17, 18]], "eq", 720, 1080, "El Equilibrista de Budapest, edición impresa",
+    f'<span class="elite">Sigue en el libro</span><h3>Matt István acaba de empezar su día.</h3><p>Lee el resto en Kindle o en tapa blanda.</p><div class="btns"><a class="btn solid" href="{AMZ}B0H565MKHJ">eBook Kindle <small>USD 2,99</small></a><a class="btn" href="{AMZ}9560304038">Tapa blanda <small>USD 9,99</small></a></div>',
+    "Hojeador de las primeras páginas de El Equilibrista de Budapest")
+eq_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="Una explosión sobre Budapest en llamas, con el Parlamento y el Puente de las Cadenas sobre el Danubio" width="1600" height="1000" style="object-position:70% 50%">
+<div class="wrap"><div class="copy">
+<span class="elite">Thriller histórico · Espionaje · Ucronía</span>
+<h1 style="margin-top:18px"><span>Budapest, 1940</span>El Equilibrista de Budapest</h1>
+<p class="lede">Cinco millonarios le encargan a un banquero matar a los líderes de la guerra. Antes de que alguno llegue a la bomba.</p>
+<div class="btns"><a class="btn solid" href="{AMZ}B0H565MKHJ">eBook Kindle <small>USD 2,99</small></a><a class="btn" href="{AMZ}9560304038">Tapa blanda <small>USD 9,99</small></a></div>
+<p class="ku">Incluido en Kindle Unlimited · <a href="the-budapest-tightrope-walker.html" hreflang="en" lang="en">Also in English</a></p>
+</div></div></section>
+
+<section class="band grain"><div class="wrap">
+<span class="elite kick">01 · De qué se trata</span>
+<div class="dossier" style="margin-top:22px"><div class="head"><span>Expediente N.º 1940-BUD</span><span>Banco Nacional de Crédito de Hungría</span><span>3 de septiembre de 1940 · 07:00</span></div>
+<div class="stamp">Confidencial</div>
+<p>Budapest, 1940. Mientras Europa se convierte en un incendio de balas y bombas, cinco de los hombres más ricos del planeta entran sin avisar en la oficina de Matt István, el banquero más discreto de Europa y custodio de la Cuenta Cero, el oro secreto de los gobiernos en guerra.</p>
+<p>No vienen a negociar. Han decidido frenar la carrera hacia la bomba atómica con la única arma capaz de doblegar a un imperio: el dinero. Y necesitan a Matt para el mayor magnicidio jamás planeado: eliminar a los líderes de las potencias que empujan al mundo al abismo.</p>
+<p>La cuenta es simple y monstruosa: sacar del tablero a los hombres exactos para que nadie gane la guerra ni llegue a la bomba. Si sobra uno, el mundo se cae. Si falta uno, también. Por ese alambre camina Matt István.</p>
+</div></div></section>
+
+<section class="claims grain"><div class="wrap">
+<p class="claim c1">Catorce líderes en la mira.</p>
+<p class="claim c2">¿Y si la plata hubiera frenado la bomba?</p>
+<p class="claim c3">Cinco millonarios. Un banquero. Cero margen.</p>
+<p class="claim c4">Budapest, 1940. Hitler, Stalin, Roosevelt, Churchill, Mussolini.</p>
+</div></section>
+
+<section class="band" style="padding-top:20px"><div class="wrap">
+<span class="elite">Los nuestros</span><h2 style="margin-top:12px">Matt, Stef, Lenke y la COM</h2>
+<div class="cast four">
+<article class="file"><span class="tabl">Ficha 01</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40 Q32 46 60 40"/><path d="M10 26 L54 26"/><circle cx="32" cy="14" r="4"/><path d="M32 18 V32 M32 32 L26 42 M32 32 L38 42 M32 22 L22 26 M32 22 L42 26"/></svg></div><h3>Matt István</h3><dl><dt>Cargo</dt><dd>Director del Banco Nacional de Crédito de Hungría</dd><dt>Antes</dt><dd>Arquero del Újpest y de la selección. La prensa lo llamaba «El Halcón de Hungría»</dd><dt>Custodia</dt><dd>La Cuenta Cero</dd></dl></article>
+<article class="file"><span class="tabl">Ficha 02</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 54 L46 14"/><circle cx="49" cy="10" r="5"/><path d="M45 22 C52 18 56 24 52 30 M38 30 C44 28 46 34 42 38"/><path d="M14 54 l-4 4"/></svg></div><h3>Stef Nikolett</h3><dl><dt>Oficio</dt><dd>Espía</dd><dt>Ubicación</dt><dd>Infiltrada en las SS</dd><dt>Arma</dt><dd>Un pinche de acero en el moño</dd></dl></article>
+<article class="file"><span class="tabl">Ficha 03</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 L22 26 L32 22 L42 26 L50 10 L48 34 L40 48 L32 54 L24 48 L16 34 Z"/><path d="M24 34 l4 2 M40 34 l-4 2"/><path d="M29 46 L32 49 L35 46"/></svg></div><h3>Lenke Kovács</h3><dl><dt>Apariencia</dt><dd>Una anciana a la que nadie mira</dd><dt>Nota</dt><dd>Más peligrosa que una loba</dd><dt>Base</dt><dd>Budapest</dd></dl></article>
+<article class="file"><span class="tabl">Ficha 04</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="15"/><path d="M32 10 v5 M32 49 v5 M10 32 h5 M49 32 h5"/><ellipse cx="32" cy="32" rx="5" ry="7"/></svg></div><h3>La COM</h3><dl><dt>Qué es</dt><dd>La Congregación de Millonarios</dd><dt>Quiénes</dt><dd>Cinco de los hombres más ricos del planeta. Thorne, Davies y Liu entre ellos</dd><dt>Arma</dt><dd>El dinero</dd></dl></article>
+</div>
+<p style="margin-top:30px;font-size:20px;max-width:60ch">La guerra no se gana en el frente. Se gana en una bóveda de Budapest.</p>
+</div></section>
+
+<section class="band grain lista"><div class="wrap">
+<span class="elite kick">La lista</span><h2 style="margin-top:12px">Los peores del siglo, en su peor versión</h2>
+<p style="font-size:20px;max-width:62ch;margin-top:14px">Hitler, Stalin, Roosevelt, Churchill y Mussolini como nunca los viste: más bizarros, más maléficos y más tiranos que en los libros de historia. Catorce nombres en la mira de la COM.</p>
+<div class="targets">
+<article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 C14 24 20 28 24 30 M52 12 C50 24 44 28 40 30"/><path d="M20 30 C20 44 26 54 32 54 C38 54 44 44 44 30 Z"/><path d="M26 38 l4 2 M38 38 l-4 2"/><path d="M28 48 h8"/></svg></div><span class="tcountry">Alemania</span><h3>Adolf Hitler</h3><p>La Bestia. Quiere territorio, sangre y adoración, y Europa no le alcanza.</p></article>
+<article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="48" height="34" rx="3"/><path d="M8 18 L32 36 L56 18"/><path d="M34 6 L28 20 H36 L30 32"/></svg></div><span class="tcountry">Unión Soviética</span><h3>Iósif Stalin</h3><p>Mueve cables falsos para aterrar a sus propios aliados. Su plan maestro tiene doble fondo.</p></article>
+<article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6 V58 M10 19 L54 45 M54 19 L10 45"/><path d="M26 10 L32 16 L38 10 M26 54 L32 48 L38 54"/><path d="M44 4 L38 18 H46 L40 30" stroke-width="2"/></svg></div><span class="tcountry">Estados Unidos</span><h3>Franklin D. Roosevelt</h3><p>El más peligroso de todos. Sueña con un mundo de cinco megaprovincias, con él de único árbitro y cárceles de hielo en el Ártico para sus rivales.</p></article>
+<article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 H34 L40 26 H48 C54 26 56 32 56 36 C56 46 48 50 42 50 C36 50 34 44 34 38 V34 H8 Z"/><path d="M44 20 c0 -4 4 -4 4 -8 M50 20 c0 -4 4 -4 4 -8"/></svg></div><span class="tcountry">Reino Unido</span><h3>Winston Churchill</h3><p>Dirige la guerra desde un búnker bajo Londres, pipa en mano, a semanas de tener un proyectil atómico.</p></article>
+<article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="40" height="30" rx="4"/><path d="M24 22 V16 H40 V22"/><path d="M32 30 V44 M25 37 H39"/></svg></div><span class="tcountry">Italia</span><h3>Benito Mussolini</h3><p>El Duce. El primer nombre de la lista.</p></article>
+<article class="tgt more"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M32 4 V16 M32 48 V60 M4 32 H16 M48 32 H60"/><circle cx="32" cy="32" r="3"/></svg></div><span class="tcountry">Y más</span><h3>Nueve nombres más</h3><p>Primeros ministros, generales y jefes de Estado. Catorce en total.</p></article>
+</div></div></section>
+
+<section class="band" style="padding-top:40px"><div class="wrap">
+<span class="elite kick">02 · Adentro del libro</span><h2 style="margin-top:12px">Tres escenas</h2>
+<div class="reels">
+<figure class="vreel"><video data-auto muted loop playsinline preload="none" poster="vid/eq-lenke.jpg" width="540" height="960"><source src="vid/eq-lenke.mp4" type="video/mp4"></video><figcaption>Lenke en la antesala</figcaption></figure>
+<figure class="vreel"><video data-auto muted loop playsinline preload="none" poster="vid/eq-carta-davies.jpg" width="540" height="960"><source src="vid/eq-carta-davies.mp4" type="video/mp4"></video><figcaption>La carta a Davies</figcaption></figure>
+<figure class="vreel"><video data-auto muted loop playsinline preload="none" poster="vid/eq-dos-ramas.jpg" width="540" height="960"><source src="vid/eq-dos-ramas.mp4" type="video/mp4"></video><figcaption>Antes de la novela: las dos ramas de la familia</figcaption></figure>
+</div></div></section>
+
+<section class="band hojea dark"><div class="wrap">
+<span class="elite kick">Hojea el libro</span><h2 style="margin-top:12px">Ábrelo</h2><p style="font-size:19px;max-width:60ch">La portadilla, el índice de los nueve tomos y el comienzo del Prólogo, tal como salen en la edición impresa.</p>
+{eq_flip}
+</div></section>
+
+<section class="band grain" style="background:#15110d"><div class="wrap excerpt">
+<div>{pitch}<p class="elite" style="margin-top:14px">«István no ataja, audita la portería.»</p></div>
+<div><span class="elite">Primeras líneas · Tomo I</span>
+<blockquote style="margin-top:18px">Budapest, 1940. Matt István, a sus treinta y cinco años, no era un hombre; era una máquina de medir y optimizar riesgos. Medía 185 centímetros, una torre de disciplina y acero húngaro, con una complexión atlética que la sastrería inglesa apenas lograba disimular.<br><br>La hora exacta eran las 7:00 de la mañana del 3 de septiembre de 1940. La precisión era su religión, el sustituto exacto de la adrenalina y la gloria que había perdido. Su vida entera, ahora, era un algoritmo.<cite>El Equilibrista de Budapest · Prólogo</cite></blockquote>
+<div class="btns"><a class="btn" href="{AMZ}B0H565MKHJ">Leer la muestra gratis en Amazon</a></div></div>
+</div></section>
+
+<section class="band grain" style="background:#15110d"><div class="wrap author">
+<img src="img/eq-puente.jpg" alt="Un hombre con abrigo y sombrero cruza un puente de Budapest en la niebla" width="720" height="700" loading="lazy">
+<div><span class="elite kick">03 · Detrás del libro</span><h2 style="margin-top:12px">Para Stefanie</h2>
+<p>Matías Esteban Nemeth nació en Argentina en 1986 y creció en Chile. Es ingeniero civil industrial. Por una línea, sus abuelos escaparon de la caída del Imperio Austro-Húngaro; por la otra, huyeron del régimen comunista después de la Segunda Guerra Mundial.</p>
+<p>De esa herencia nació la pregunta que mueve la saga: qué vivieron, qué callaron, y qué habría pasado si alguien hubiera tenido el poder de detener la barbarie. Es su primera novela.</p>
+<p class="sig">Para Stefanie, mi compañera de vida.</p>
+<p style="font-size:16px;font-family:Raleway,sans-serif;color:#b8ab95">Stefanie es la S de <a href="index.html">SEAM</a>.</p></div></div></section>
+
+<section class="band"><div class="wrap">
+<span class="elite kick">04 · Cómo leerlo</span><h2 style="margin-top:12px">Los nueve tomos, en un solo libro</h2>
+<ol class="volumes">{vols}</ol>
+<div class="buywrap" style="margin-top:60px"><img src="img/eq-portada.jpg" alt="Portada de El Equilibrista de Budapest: un lobo sobre una roca frente a Budapest en llamas" width="390" height="624" loading="lazy"><div>
+<h2>Cómpralo en Amazon</h2>
+<div class="buy" style="margin-top:28px">
+<a href="{AMZ}B0H565MKHJ"><span>eBook Kindle · español</span><b>USD 2,99</b><span>En Kindle Unlimited</span></a>
+<a href="{AMZ}9560304038"><span>Tapa blanda · español</span><b>USD 9,99</b><span>ISBN 9560304038</span></a>
+<a href="the-budapest-tightrope-walker.html" lang="en"><span>Kindle eBook · English</span><b>USD 2.99</b><span>The Budapest Tightrope Walker</span></a>
+</div>
+<p style="margin-top:26px;font-family:Raleway,sans-serif;font-size:16px;color:#b8ab95">¿Editorial, productora o agente? Los derechos de traducción y adaptación audiovisual están disponibles. <a href="contacto.html">Escríbenos</a>.</p></div></div></div></section>
+
+{faq_html(eq_faqs)}'''
+page("el-equilibrista-de-budapest.html", "eq", "Novela de ucronía y espionaje en la Segunda Guerra Mundial | El Equilibrista de Budapest",
+     "Ucronía de la Segunda Guerra Mundial: Budapest, 1940, cinco millonarios y un banquero intentan frenar la guerra con dinero. Novela histórica de espionaje en 9 tomos. eBook USD 2,99 en Amazon y gratis en Kindle Unlimited.",
+     eq_body, [ORG, MATIAS, eq_book, crumbs([("SEAM Horizon", "/"), ("El Equilibrista de Budapest", "/el-equilibrista-de-budapest.html")]), faq_ld(eq_faqs)],
+     alternates={"es": "el-equilibrista-de-budapest.html", "en": "the-budapest-tightrope-walker.html"}, og="img/eq-lobo.jpg", ogtype="book", dark=True)
+
+# ---------------- ENGLISH ----------------
+en_faqs = [
+    ("What is The Budapest Tightrope Walker about?", "Budapest, 1940. Five of the richest men on the planet walk into the office of Matt István, Europe's most discreet banker and keeper of the Zero Account. They want to stop the race for the atomic bomb with money, and they need Matt for the greatest assassination plot ever conceived."),
+    ("How many volumes?", "Nine, collected in one Complete Edition."),
+    ("What genre is it?", "Historical spy thriller and alternate history of World War II."),
+    ("Is it on Kindle Unlimited?", "Yes."),
+    ("Who is the author?", "Matías Esteban Nemeth, born in Argentina in 1986 and raised in Chile. His grandparents fled the collapse of the Austro-Hungarian Empire and the communist regime after World War II. This is his first novel, dedicated to his wife Stefanie."),
+]
+en_book = {"@type": "Book", "@id": BASE + "/the-budapest-tightrope-walker.html#book", "name": "The Budapest Tightrope Walker: Complete Edition", "author": {"@id": BASE + "/#matias"},
+           "publisher": {"@id": BASE + "/#seam"}, "inLanguage": "en", "genre": ["Historical thriller", "Spy fiction", "Alternate history", "World War II fiction"],
+           "image": BASE + "/img/eq-lobo.jpg", "translationOfWork": {"@id": BASE + "/el-equilibrista-de-budapest.html#libro"},
+           "bookFormat": "https://schema.org/EBook", "offers": offer("B0H54KXNSQ", "2.99"),
+           "description": "Budapest, 1940. Five millionaires, one banker and a plan to stop World War II. A nine-volume historical spy thriller and alternate history."}
+vols_en = "".join(f"<li><b>Vol. {['I','II','III','IV','V','VI','VII','VIII','IX'][i]}</b><span>{t}</span></li>" for i, t in enumerate(TOMOS_EN))
+en_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="An explosion over burning Budapest, with Parliament and the Chain Bridge on the Danube" width="1600" height="1000" style="object-position:70% 50%">
+<div class="wrap"><div class="copy"><span class="elite">Historical thriller · Espionage · Alternate history</span>
+<h1 style="margin-top:18px"><span>Budapest, 1940</span>The Budapest Tightrope Walker</h1>
+<p class="lede">One banker, five visitors and a tightrope stretched across World War II. Nine volumes in one Complete Edition.</p>
+<div class="btns"><a class="btn solid" href="{AMZ}B0H54KXNSQ">Kindle eBook <small>USD 2.99</small></a><a class="btn" href="https://www.amazon.co.uk/dp/B0H54KXNSQ">Amazon UK</a><a class="btn" href="https://www.amazon.ca/dp/B0H54KXNSQ">Amazon Canada</a></div>
+<p class="ku">Free with Kindle Unlimited · <a href="el-equilibrista-de-budapest.html" lang="es" hreflang="es">En español</a></p></div></div></section>
+<section class="band grain"><div class="wrap"><div class="dossier"><div class="head"><span>File No. 1940-BUD</span><span>National Credit Bank of Hungary</span><span>September 3, 1940 · 7:00 a.m.</span></div><div class="stamp">Classified</div>
+<p>Budapest, 1940. While Europe burns under bullets and bombs, five of the richest men on the planet walk unannounced into the office of Matt István, Europe's most discreet banker and keeper of the Zero Account, the secret gold of the nations at war.</p>
+<p>They have not come to negotiate. They have decided to stop the race for the atomic bomb with the only weapon able to bring an empire to its knees: money. And they need Matt for the greatest assassination plot ever conceived.</p>
+<p>It is not revenge or ideology. It is arithmetic: remove exactly the right men so that no power wins the war or gets the bomb, and hold the world in an impossible balance with no margin for error. That is the tightrope Matt István walks.</p></div></div></section>
+<section class="claims grain"><div class="wrap">
+<p class="claim c1">"The boldest alternate history of World War II."</p>
+<p class="claim c2">"What if money could have stopped the atomic bomb?"</p>
+<p class="claim c3">"Five millionaires. One banker. No margin for error."</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><span class="elite">The players</span><h2 style="margin-top:12px">On this board, every alliance hides a betrayal</h2>
+<div class="cast"><article class="file"><span class="tabl">File 01</span><h3>Matt István</h3><dl><dt>Role</dt><dd>Head of the National Credit Bank of Hungary</dd><dt>Before</dt><dd>Goalkeeper for Újpest and Hungary, "The Falcon of Hungary"</dd><dt>Keeps</dt><dd>The Zero Account</dd></dl></article>
+<article class="file"><span class="tabl">File 02</span><h3>Stef</h3><dl><dt>Trade</dt><dd>Spy</dd><dt>Location</dt><dd>At the heart of the enemy</dd><dt>Threat</dt><dd>Lethal</dd></dl></article>
+<article class="file"><span class="tabl">File 03</span><h3>Lenke Kovács</h3><dl><dt>Looks like</dt><dd>An old woman nobody notices</dd><dt>Note</dt><dd>More dangerous than a she-wolf</dd><dt>Base</dt><dd>Budapest</dd></dl></article></div></div></section>
+<section class="band"><div class="wrap"><span class="elite">The saga</span><h2 style="margin-top:12px">Nine volumes, one Complete Edition</h2><ol class="volumes">{vols_en}</ol></div></section>
+<section class="band grain" style="background:#15110d"><div class="wrap author"><img src="img/eq-puente.jpg" alt="A man in a coat and hat crosses a Budapest bridge in the fog" width="720" height="700" loading="lazy">
+<div><span class="elite">The author</span><h2 style="margin-top:12px">About the author</h2>
+<p>Matías Esteban Nemeth was born in Argentina in 1986 and grew up in Chile. On one side, his grandparents fled the collapse of the Austro-Hungarian Empire; on the other, they escaped the communist regime after World War II. The saga grows out of that inheritance: what they lived through, what they never said, and what might have happened if someone had the power to stop it.</p>
+<p class="sig">For Stefanie, my partner in life.</p>
+<p style="font-family:Raleway,sans-serif;font-size:16px;color:#b8ab95;margin-top:20px">Publishers, producers and agents: translation, print and film or TV rights are available. <a href="mailto:matias@seamhorizon.com?subject=Rights%20The%20Budapest%20Tightrope%20Walker">Write to us</a>.</p></div></div></section>
+{faq_html(en_faqs, "Frequently asked questions")}'''
+page("the-budapest-tightrope-walker.html", "en", "The Budapest Tightrope Walker | WWII Spy Thriller & Alternate History (Complete Edition)",
+     "Budapest, 1940. Five millionaires, one banker and a plan to stop World War II. A nine-volume historical spy thriller by Matías Esteban Nemeth. Kindle USD 2.99, on Kindle Unlimited.",
+     en_body, [ORG, MATIAS, en_book, faq_ld(en_faqs)], lang="en",
+     alternates={"en": "the-budapest-tightrope-walker.html", "es": "el-equilibrista-de-budapest.html"}, og="img/eq-lobo.jpg", ogtype="book", dark=True)
+
+# ======================================================================
+# COCINA
+# ======================================================================
+CATS = [("all", "Todas"), ("ap", "Aperitivos y panes"), ("so", "Sopas"), ("pl", "Platos principales"), ("po", "Postres y masitas")]
+rx_items = ""
+for r in RECETAS:
+    main, sub = (r["es"], r["hu"]) if r["es"] else (r["hu"], "")
+    rx_items += f'<li data-c="{r["c"]}"><b>{E(main)}</b>{f"<i lang=hu>{E(sub)}</i>" if sub else ""}</li>'
+chips = "".join(f'<button class="chip" type="button" data-f="{k}" aria-pressed="{"true" if k=="all" else "false"}">{n}</button>' for k, n in CATS)
+ck_faqs = [
+    ("¿Hacen clases de cocina húngara?", "Sí. Hacemos clases presenciales de cocina húngara en Santiago y en Concepción, con las recetas del libro, para grupos de amigos, familias y empresas. Escribe a matias@seamhorizon.com y te contamos las próximas fechas y valores."),
+    ("¿Dónde comprar un libro de cocina húngara en español?", "Cocina Húngara de Familia está en Amazon en tapa blanda (USD 39,90), tapa dura (USD 49,99) y Kindle (USD 6,99, gratis con Kindle Unlimited). Son recetas típicas húngaras escritas en español."),
+    ("¿Trae la receta del goulash húngaro?", "Sí. Trae el gulyás, que es el goulash húngaro original, junto al pörkölt, el paprikás csirke y otros platos típicos de la cocina húngara."),
+    ("¿Qué recetas trae Cocina Húngara de Familia?", "Más de cien recetas caseras: aperitivos y panes como lángos y pogácsa, sopas, platos como gulyás, pörkölt, paprikás csirke y repollo relleno, y una gran sección de postres con dobos torta, Rigó Jancsi, beigli y krémes."),
+    ("¿Quién es Catalina Kohanszky?", "La autora. Nació en Buenos Aires en 1960, hija de los húngaros Eugenio y Juliana, y vive en Chile desde 1990. Aprendió estas recetas acompañando a su madre y a su abuela en la cocina."),
+    ("¿Las recetas están en español?", "Sí. Cada receta tiene su nombre en español y en húngaro, ingredientes, preparación paso a paso y los secretos de la familia."),
+    ("¿Sirve para regalar?", "Es un libro pensado para regalar: a color, en tapa blanda y tapa dura. Es especialmente cercano para familias con raíces húngaras o centroeuropeas."),
+    ("¿En qué formatos está?", "Tapa blanda USD 39,90, tapa dura USD 49,99 y eBook USD 6,99, en Amazon. Es la segunda edición."),
+    ("¿Está en Kindle Unlimited?", "Sí, el eBook se lee gratis con Kindle Unlimited."),
+]
+ck_book = {"@type": "Book", "@id": BASE + "/cocina-hungara-de-familia.html#libro", "name": "Cocina Húngara de Familia", "bookEdition": "2.ª edición",
+           "author": {"@id": BASE + "/#catalina"}, "contributor": {"@id": BASE + "/#matias"}, "publisher": {"@id": BASE + "/#seam"}, "inLanguage": "es",
+           "genre": ["Libro de cocina", "Cocina húngara", "Recetas familiares"], "image": BASE + "/img/ck-portada.jpg",
+           "about": ["Cocina húngara", "Gulyás", "Pörkölt", "Paprikás csirke", "Dobos torta", "Pogácsa", "Repostería húngara"],
+           "description": "Más de cien recetas caseras húngaras de la familia de Catalina Kohanszky, en español y con sus nombres en húngaro.",
+           "workExample": [{"@type": "Book", "bookFormat": "https://schema.org/Paperback", "offers": offer("B0HRBG9587", "39.90")},
+                           {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "offers": offer("B0HQRNYZKK", "49.99")},
+                           {"@type": "Book", "bookFormat": "https://schema.org/EBook", "offers": offer("B0HRBC19RK", "6.99")}]}
+recipe_ld = {"@type": "Recipe", "name": "Uborkasaláta, ensalada húngara de pepino", "author": {"@id": BASE + "/#catalina"}, "recipeCuisine": "Húngara",
+             "recipeCategory": "Ensalada", "image": BASE + "/img/ck-uborkasalata.jpg", "isPartOf": {"@id": BASE + "/cocina-hungara-de-familia.html#libro"},
+             "recipeIngredient": ["2 a 3 pepinos frescos", "1 cucharadita de sal", "3 cucharadas de vinagre blanco", "½ cucharadita de azúcar", "Pimienta a gusto", "½ taza de crema de leche o yogur natural", "Paprika dulce para terminar"],
+             "recipeInstructions": [{"@type": "HowToStep", "name": f"Paso {k}", "text": t, "url": f"{BASE}/cocina-hungara-de-familia.html#pepino-paso-{k}"} for k, t in enumerate(["Pelar los pepinos y cortarlos en rodajas muy finas, casi transparentes.", "Ponerlos en un bol con la sal y dejarlos reposar unos minutos hasta que suelten agua. Escurrir.", "Mezclar el vinagre con el azúcar y la pimienta.", "Incorporar las rodajas escurridas y revolver para que se impregnen.", "Antes de servir, añadir la crema o el yogur.", "Espolvorear paprika dulce y servir frío."], 1)]}
+ck_flip = flip([[1], [9], [12, 13], [14, 15]], "ck", 720, 932, "Cocina Húngara de Familia",
+    f'<span class="hand" style="font-size:26px">y más de cien recetas</span><h3>Gulyás, pörkölt, paprikás csirke, lángos, pogácsa…</h3><p>El libro completo en tapa blanda, tapa dura o Kindle.</p><div class="btns"><a class="btn solid" href="{AMZ}B0HRBG9587">Tapa blanda <small>USD 39,90</small></a><a class="btn" href="{AMZ}B0HRBC19RK">Kindle <small>USD 6,99</small></a></div>',
+    "Hojeador de las primeras páginas de Cocina Húngara de Familia")
+ck_body = f'''<div class="folkband" aria-hidden="true"></div>
+<section class="band" style="padding-top:40px"><div class="wrap khero">
+<div><span class="hand" style="font-size:28px">recetas de familia, en español</span>
+<h1 style="margin-top:6px">Cocina Húngara de Familia</h1>
+<p class="lede">Más de cien recetas húngaras de casa, paso a paso y en español. Del gulyás a la dobos torta.</p>
+<ul class="ckpoints"><li>Cada receta con su nombre en español y en húngaro</li><li>A color, con fotos e ilustraciones</li><li>Escrito por Catalina Kohanszky, la mamá de Matías</li></ul>
+<div class="btns"><a class="btn solid" href="{AMZ}B0HRBG9587">Tapa blanda <small>USD 39,90</small></a><a class="btn" href="{AMZ}B0HQRNYZKK">Tapa dura <small>USD 49,99</small></a><a class="btn" href="{AMZ}B0HRBC19RK">eBook <small>USD 6,99</small></a></div>
+<p style="font-size:15px;margin-top:12px">El eBook está en Kindle Unlimited.</p>
+<div class="flags"><span class="flag hu"><i></i><i></i><i></i></span><span class="flag ar"><i></i><i></i><i></i></span><span class="flag cl"><i></i><i></i><i></i></span><span>Hungría, Argentina y Chile · 2.ª edición</span></div></div>
+<div class="art"><img class="cover" src="img/ck-portada.jpg" alt="Portada de Cocina Húngara de Familia: Catalina Kohanszky con delantal y cuchara de palo, rodeada de flores húngaras pintadas" width="760" height="1013"></div>
+</div></section>
+
+<section class="band" id="recetas"><div class="wrap">
+<span class="hand kick" style="font-size:28px">01 · de qué se trata</span>
+<h2>Todas las recetas del libro</h2>
+<p style="font-size:19px">Busca por nombre en español o en húngaro.</p>
+<div class="rx-tools">{chips}<input class="rx-search" type="search" placeholder="Buscar: gulyás, torta, pogácsa..." aria-label="Buscar receta"><span class="rx-count" aria-live="polite"></span></div>
+<ul class="rx" id="rx">{rx_items}</ul>
+<div class="btns" style="justify-content:center"><button class="btn" id="rx-more" type="button" hidden style="background:#fff;cursor:pointer;font-family:Nunito,sans-serif">Ver todas las recetas</button></div>
+</div></section>
+
+<section class="band hojea"><div class="wrap">
+<span class="hand kick" style="font-size:28px">hojea el libro</span><h2>Las primeras páginas</h2><p style="font-size:19px;max-width:60ch">La portada, la entrada de Aperitivos y dos recetas con su foto, tal como salen en el libro.</p>
+{ck_flip}
+</div></section>
+
+@@CKTABS@@
+
+<section class="band story"><div class="wrap storygrid">
+<img src="img/ck-catalina.jpg" alt="Retrato en acuarela de Catalina Kohanszky con delantal azul y cuchara de palo" width="500" height="499" loading="lazy">
+<div><span class="hand kick" style="font-size:26px">03 · detrás del libro</span>
+<h2>Catalina Kohanszky</h2>
+<p class="quote">«Quien no sabe de abuela, no sabe de cosa buena.»</p>
+<p>Catalina nació en Buenos Aires, hija de húngaros, y vive en Chile desde 1990.</p>
+<p>Sus hijos le pidieron que escribiera las recetas de la casa. Ella juntó las de su madre, sus abuelas y la familia de su marido, y a cada una le dejó el nombre de quien se la enseñó.</p>
+<p style="margin-top:24px">Su hijo Matías, la M de <a href="index.html">SEAM</a>, diseñó el libro.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap"><span class="hand kick" style="font-size:28px">04 · cómo leerlo</span><h2>Elige tu edición</h2><p style="font-size:19px">Para cocinarlo, guardarlo o regalarlo.</p>
+<div class="prices" style="margin-top:26px">
+<a href="{AMZ}B0HRBG9587"><span class="hand" style="font-size:22px">la más pedida</span><b>USD 39,90</b>Tapa blanda a color</a>
+<a href="{AMZ}B0HQRNYZKK"><span class="hand" style="font-size:22px">para regalar</span><b>USD 49,99</b>Tapa dura a color</a>
+<a href="{AMZ}B0HRBC19RK"><span class="hand" style="font-size:22px">en la tablet</span><b>USD 6,99</b>eBook Kindle · Kindle Unlimited</a>
+</div></div></section>
+
+<section class="band clases" id="clases"><div class="wrap clgrid">
+<div class="clph"><img src="img/ck-csipetke.jpg" alt="Ilustración: una mano echa csipetke a una olla de gulyás" width="720" height="450" loading="lazy"></div>
+<div><span class="hand kick" style="font-size:28px">a cocinar juntos</span><h2>Clases de cocina húngara presenciales en Santiago y Concepción</h2>
+<p style="font-size:19px;max-width:52ch">Aprende en persona las recetas de la familia: gulyás, lángos, paprikás csirke y los dulces de la abuela. Para grupos de amigos, familias y empresas.</p>
+<div class="clcities"><a class="clcity" href="mailto:matias@seamhorizon.com?subject=Clases%20de%20cocina%20h%C3%BAngara%20en%20Santiago"><b>Santiago</b><span>Quiero una clase →</span></a><a class="clcity" href="mailto:matias@seamhorizon.com?subject=Clases%20de%20cocina%20h%C3%BAngara%20en%20Concepci%C3%B3n"><b>Concepción</b><span>Quiero una clase →</span></a></div>
+<p class="clnote">Escríbenos y te contamos las próximas fechas y valores.</p></div>
+</div></section>
+
+{faq_html(ck_faqs)}
+<div class="folkband" aria-hidden="true"></div>'''
+ck_script = '''<script>
+(function(){var list=document.getElementById('rx');if(!list)return;var items=[].slice.call(list.children),chips=[].slice.call(document.querySelectorAll('.chip')),q=document.querySelector('.rx-search'),count=document.querySelector('.rx-count'),f='all';
+function norm(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()}
+var more=document.getElementById('rx-more'),open=false,LIM=24;
+function run(){var t=norm(q.value.trim()),n=0,shown=0,cut=(f==='all'&&!t&&!open);items.forEach(function(li){var ok=(f==='all'||li.dataset.c===f)&&(!t||norm(li.textContent).indexOf(t)>-1);if(ok)n++;var vis=ok&&(!cut||shown<LIM);if(vis)shown++;li.hidden=!vis});count.textContent=n+(n===1?' receta':' recetas');more.hidden=!(cut&&n>LIM);more.textContent='Ver las '+n+' recetas'}
+more.addEventListener('click',function(){open=true;run()});
+chips.forEach(function(c){c.addEventListener('click',function(){f=c.dataset.f;chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});run()})});q.addEventListener('input',run);run()})();
+</script>'''
+# ======================================================================
+# RECETAS SUELTAS (SEO)
+# ======================================================================
+RECIPES = [
+ dict(slug="receta-gulyas-goulash-hungaro", img="rec-gulyas.jpg", page=66, name="Gulyás", hu="Gulyás",
+      h1="Gulyás, el goulash húngaro original",
+      title="Gulyás: receta del goulash húngaro original | Cocina Húngara de Familia",
+      desc="Receta casera del gulyás, el goulash húngaro original: carne, paprika, verduras y galuska. Del libro Cocina Húngara de Familia de Catalina Kohanszky.",
+      intro="El guiso húngaro por excelencia. Un plato de pastores que se convirtió en símbolo nacional: carne, paprika, verduras y galuska, servido humeante con crema y picante al gusto. El favorito de mi hija menor Mayu. <i lang=\"hu\">A legkisebb lányom, Mayu kedvence.</i>",
+      yld="4 personas", cat="Plato principal",
+      groups=[("Ingredientes (para 4 personas)", ["½ kg de carne (posta, cortada en cubos)", "2 cebollas (idealmente moradas)", "Paprika", "Tocino", "Caldo (hecho con carne para sopa y verduras)", "2 zanahorias (en cubos)", "Perejil", "3 papas (en cubos)", "2 morrones (en tiras)"]),
+              ("Ingredientes galuska", ["1 huevo", "Sal", "Harina (cantidad necesaria para una masa muy dura)"])],
+      steps=[("Preparación", ["Dorar la cebolla en una cacerola, agregar la paprika y la carne en cubos junto con las verduras.", "En otra cacerola, dorar el tocino. Agregar la carne ya dorada y cubrir con el caldo.", "Cocinar lentamente hasta que la carne esté tierna.", "Antes de servir, incorporar las papas en cubos y los morrones en tiras.", "Preparar la masa de galuska con huevo, sal y harina muy dura. Cortar con los dedos y cocinarlos dentro de la sopa."])],
+      secrets=["El gulyás admite prepararse con antelación: las papas y morrones se añaden al final para mantener su textura.", "Se suele acompañar con crema de leche servida aparte y un picantito casero."],
+      faq=[("¿Cuál es la diferencia entre gulyás y goulash?", "Es el mismo plato. Gulyás es el nombre húngaro y goulash es como se conoce en el resto del mundo. En Hungría es un guiso caldoso de carne, paprika y verduras, más sopa que estofado."),
+           ("¿Con qué se acompaña el gulyás?", "En esta receta familiar se sirve con galuska cocida dentro de la sopa, crema de leche aparte y un picantito casero.")]),
+ dict(slug="receta-langos-pan-frito-hungaro", img="rec-langos.jpg", page=22, name="Lángos", hu="Lángos",
+      h1="Lángos, el pan frito húngaro",
+      title="Lángos: receta del pan frito húngaro con ajo | Cocina Húngara de Familia",
+      desc="Receta casera del lángos, el pan frito húngaro crujiente por fuera y suave por dentro, frotado con ajo. Del libro Cocina Húngara de Familia de Catalina Kohanszky.",
+      intro="Un pan frito húngaro, crujiente por fuera y suave por dentro. Tradicionalmente se sirve frotado con ajo, aunque hoy también se acompaña con crema agria y queso rallado.",
+      yld="", cat="Aperitivo",
+      groups=[("Ingredientes", ["20 gramos de levadura (diluir en leche tibia con 1 cucharadita de azúcar y dejar levar)", "½ litro de leche tibia", "Sal", "Harina (cantidad necesaria)"])],
+      steps=[("Preparación", ["Diluir la levadura en leche tibia con azúcar y dejar levar.", "Mezclar con la leche restante, la sal y la harina hasta formar una masa suave.", "Dejar levar hasta que duplique volumen.", "Formar bollitos y uslerear en discos finos.", "Cocinar en sartén con apenas aceite, dorando de ambos lados.", "Servir frotados con diente de ajo a gusto."])],
+      secrets=["Se disfrutan mejor recién hechos, aún tibios.", "Además de ajo, pueden servirse con crema agria, queso rallado o incluso mermelada, para la versión moderna."],
+      faq=[("¿Qué es el lángos?", "Un pan frito típico de Hungría, de masa con levadura. Se come caliente, frotado con ajo, y hoy también con crema agria y queso rallado."),
+           ("¿Con qué se come el lángos?", "La forma tradicional es frotado con ajo. También con crema agria, queso rallado o, en versión moderna, mermelada.")]),
+ dict(slug="receta-paprikas-csirke-pollo-a-la-paprika", img="rec-paprikas.jpg", page=72, name="Pollo a la paprika", hu="Paprikás csirke",
+      h1="Paprikás csirke, el pollo a la paprika húngaro",
+      title="Paprikás csirke: receta de pollo a la paprika húngaro con nokedli | Cocina Húngara de Familia",
+      desc="Receta casera de paprikás csirke, el pollo a la paprika húngaro en salsa cremosa, con nokedli hechos a mano. Del libro Cocina Húngara de Familia de Catalina Kohanszky.",
+      intro="Un clásico indiscutible de la cocina húngara: pollo tierno en salsa de paprika, acompañado de nokedli caseros. Un plato reconfortante y lleno de tradición.",
+      yld="", cat="Plato principal",
+      groups=[("Ingredientes (pollo a la paprika)", ["Presas de pollo (con o sin hueso)", "1 cebolla (cortada en cuadraditos)", "1 pimiento rojo grande (cortado en cuadraditos)", "2 tomates (picados)", "1 cucharadita de paprika o pimentón", "Mantequilla (para freír)", "Agua (cantidad necesaria para formar la salsa)", "1 cucharada de maicena (disuelta en crema de leche fresca)", "Sal (a gusto)", "Perejil picado (para espolvorear)"]),
+              ("Ingredientes (nokedli)", ["½ kg de harina", "1 huevo", "Leche (cantidad necesaria)", "Sal (a gusto)", "2 cucharadas de sémola (opcional)"])],
+      steps=[("Preparación (pollo a la paprika)", ["Freír la cebolla en mantequilla hasta dorar.", "Agregar las presas de pollo saladas y dorarlas bien por todos lados.", "Incorporar la paprika, el pimiento y los tomates.", "Añadir agua en cantidad suficiente para formar la salsa.", "Cocinar a fuego medio hasta que el pollo esté tierno.", "Antes de servir, espesar con maicena disuelta en crema de leche.", "Espolvorear con perejil picado."]),
+             ("Preparación (nokedli)", ["Hacer una masa más espesa que la mezcla de panqueques.", "Pasar la mezcla por la maquinita para hacer spaetzli, o en su defecto, colocarla sobre una tabla y cortar trocitos rústicos que se dejen caer en agua hirviendo.", "Cocinar hasta que suban a la superficie.", "Escurrir y reservar.", "Si se preparan con antelación, calentar a baño María antes de servir."])],
+      secrets=["El equilibrio está en la salsa: cremosa, con el aroma del pimentón y el frescor del perejil.", "El nokedli hecho a mano, aunque rústico, tiene un encanto único.", "Servir todo junto, bien caliente, para sentir el espíritu de la mesa húngara."],
+      faq=[("¿Qué es el paprikás csirke?", "El pollo a la paprika húngaro: presas de pollo en una salsa cremosa de paprika, pimiento y tomate, que se sirve con nokedli, unos ñoquis chicos hechos a mano."),
+           ("¿Qué son los nokedli?", "Unos trocitos de masa de harina, huevo y leche que se cuecen en agua hirviendo. Son parecidos al spätzle alemán y acompañan el paprikás csirke.")]),
+]
+CK_BUY = f'<div class="btns"><a class="btn solid" href="{AMZ}B0HRBG9587">Tapa blanda <small>USD 39,90</small></a><a class="btn" href="{AMZ}B0HQRNYZKK">Tapa dura <small>USD 49,99</small></a><a class="btn" href="{AMZ}B0HRBC19RK">Kindle <small>USD 6,99</small></a></div>'
+for r in RECIPES:
+    url = f"{r['slug']}.html"
+    ing = "".join(f'<h3>{E(t)}</h3><ul>' + "".join(f"<li>{E(i)}</li>" for i in items) + "</ul>" for t, items in r["groups"])
+    _n = [0]
+    def _li(i):
+        _n[0] += 1
+        return f'<li id="paso-{_n[0]}">{E(i)}</li>'
+    stp = "".join(f'<h3>{E(t)}</h3><ol>' + "".join(_li(i) for i in items) + "</ol>" for t, items in r["steps"])
+    sec = "<ul class=\"sec\">" + "".join(f"<li>{E(s)}</li>" for s in r["secrets"]) + "</ul>"
+    others = "".join(f'<a class="rlink" href="{o["slug"]}.html"><img src="img/{o["img"]}" alt="{E(o["h1"])}" width="794" height="1185" loading="lazy"><span>{E(o["h1"])}</span></a>' for o in RECIPES if o is not r)
+    body = f'''<div class="folkband" aria-hidden="true"></div>
+<section class="band"><div class="wrap rcp">
+<figure class="rimg"><img src="img/{r['img']}" alt="{E(r['h1'])}, foto del libro Cocina Húngara de Familia" width="794" height="1185"></figure>
+<div class="rtxt"><nav class="bc"><a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a> · Recetas</nav>
+<span class="hand kick" style="font-size:26px">receta de familia</span>
+<h1>{E(r['h1'])}</h1>
+<p class="rintro"><em>{r['intro']}</em></p>
+<p class="rmeta">De <b>Cocina Húngara de Familia</b>, de Catalina Kohanszky, página {r['page']}.</p>
+<div class="rcols"><div>{ing}</div><div>{stp}<h3>Secretos</h3>{sec}</div></div>
+</div></div></section>
+<section class="band" style="background:#f4e6cf"><div class="wrap rbuy">
+<img src="img/ck-portada.jpg" alt="Portada de Cocina Húngara de Familia de Catalina Kohanszky" width="600" height="776" loading="lazy">
+<div><span class="hand kick" style="font-size:26px">esta es una de más de cien</span><h2>El libro completo de la familia</h2>
+<p>Esta receta sale de <b>Cocina Húngara de Familia</b>, un libro a color con más de cien recetas típicas húngaras en español: gulyás, pörkölt, paprikás csirke, lángos, pogácsa y la repostería de las abuelas. El eBook se lee gratis con Kindle Unlimited.</p>
+{CK_BUY}<p style="margin-top:14px"><a href="cocina-hungara-de-familia.html">Ver el libro y hojear sus páginas</a></p></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>Más recetas del libro</h2><div class="rlinks">{others}</div></div></section>
+{faq_html(r['faq'])}'''
+    rld = {"@type": "Recipe", "@id": BASE + "/" + url + "#receta", "name": r["h1"], "alternateName": r["hu"], "author": {"@id": BASE + "/#catalina"},
+           "image": BASE + "/img/" + r["img"], "description": r["desc"], "recipeCuisine": "Húngara", "recipeCategory": r["cat"],
+           "recipeIngredient": [i for _, items in r["groups"] for i in items],
+           "recipeInstructions": [{"@type": "HowToStep", "name": f"Paso {k}", "text": s, "url": f"{BASE}/{url}#paso-{k}"} for k, s in enumerate([x for _, items in r["steps"] for x in items], 1)],
+           "isPartOf": {"@id": BASE + "/cocina-hungara-de-familia.html#libro"}, "inLanguage": "es"}
+    if r["yld"]: rld["recipeYield"] = r["yld"]
+    page(url, "ck", r["title"], r["desc"], body, [ORG, CATALINA, rld, crumbs([("SEAM Horizon", "/"), ("Cocina Húngara de Familia", "/cocina-hungara-de-familia.html"), (r["h1"], "/" + url)]), faq_ld(r["faq"])],
+         og="img/" + r["img"], ogtype="article")
+
+
+# ---- Cocina: selector de cuatro recetas gratis ----
+PEPINO = dict(key="pepino", img="ck-uborkasalata.jpg", w=900, h=583, tab="Ensalada de pepino", hu="Uborkasaláta", sub="Ensalada húngara de pepino, lista en diez minutos", page=None, link=None,
+    ing=[("Ingredientes", ["2 a 3 pepinos frescos", "1 cucharadita de sal", "3 cucharadas de vinagre blanco", "½ cucharadita de azúcar", "Pimienta a gusto", "½ taza de crema de leche o yogur natural", "Paprika dulce para terminar"])],
+    steps=["Pela los pepinos y córtalos en rodajas muy finas.", "Ponlas en un bol con la sal hasta que suelten agua. Escúrrelas.", "Mezcla el vinagre con el azúcar y la pimienta.", "Incorpora las rodajas y revuelve.", "Antes de servir, añade la crema o el yogur.", "Espolvorea paprika dulce y sirve frío."],
+    note="Catalina corta el pepino hasta que una rodaja, a contraluz, queda casi transparente.")
+KEKSZ = dict(key="keksz", img="ck-citrom-keksz.jpg", w=720, h=594, tab="Galletitas de limón", hu="Citrom keksz", sub="Las galletitas de limón de Catalina", page=124, link=None,
+    ing=[("Ingredientes", ["500 g de harina con polvo de hornear", "250 g de margarina", "250 g de azúcar", "1 huevo entero y 1 yema", "Ralladura y jugo de ½ limón"])],
+    steps=["Ralla el medio limón y después exprímelo. Guarda la ralladura y el jugo.", "Amasa todos los ingredientes hasta que la masa esté uniforme.", "Estírala con un rodillo y corta las galletitas con los moldes que quieras.", "Hornéalas hasta que estén apenas doradas.", "Cuando estén frías, puedes espolvorearlas con azúcar flor."],
+    note="El limón entra dos veces: rallado y exprimido.")
+
+def from_r(slug, key, tab, sub, note):
+    r = next(x for x in RECIPES if x["slug"] == slug)
+    return dict(key=key, img=r["img"], w=794, h=1185, tab=tab, hu=r["hu"], sub=sub, page=r["page"], link=slug + ".html",
+                ing=r["groups"], steps=[i for _, items in r["steps"] for i in items], note=note)
+
+CKT = [PEPINO,
+       from_r("receta-langos-pan-frito-hungaro", "langos", "Lángos", "El pan frito húngaro, frotado con ajo", "Se disfrutan mejor recién hechos, aún tibios."),
+       from_r("receta-paprikas-csirke-pollo-a-la-paprika", "paprikas", "Pollo a la paprika", "Paprikás csirke, el pollo a la paprika", None),
+       KEKSZ]
+
+def ck_card(t, i):
+    ing = "".join(f"<strong>{E(h)}</strong><ul>" + "".join(f"<li>{E(x)}</li>" for x in items) + "</ul>" for h, items in t["ing"])
+    st = "<strong>Preparación</strong><ol>" + "".join(f'<li id="{t["key"]}-paso-{k}">{E(x)}</li>' for k, x in enumerate(t["steps"], 1)) + "</ol>"
+    note = f'<p class="note">{E(t["note"])}</p>' if t["note"] else ""
+    more = f'<div class="btns"><a class="btn" href="{t["link"]}">Ver la receta completa →</a></div>' if t["link"] else ""
+    pg = f'<p class="rpg">Cocina Húngara de Familia{", página " + str(t["page"]) if t["page"] else ""}</p>'
+    return (f'<article class="card-recipe ckpanel" id="ck-{t["key"]}" role="tabpanel"{" hidden" if i else ""}>'
+            f'<div class="ph"><img src="img/{t["img"]}" alt="{E(t["hu"])}: {E(t["sub"])}" width="{t["w"]}" height="{t["h"]}" loading="lazy"></div>'
+            f'<div class="body"><h3 lang="hu">{E(t["hu"])}</h3><div class="hu">{E(t["sub"])}</div>{ing}{st}{note}{pg}{more}</div></article>')
+
+ck_tabs = ('<section class="band" id="recetas-gratis" style="background:#f4e6cf"><div class="wrap">\n'
+    '<span class="hand kick" style="font-size:28px">prueba en tu casa</span><h2>Cuatro recetas del libro, gratis</h2>'
+    '<p style="font-size:19px;max-width:60ch">Elige una y cocínala hoy.</p>'
+    '<div class="cksel" role="tablist" aria-label="Recetas gratis">' + "".join(
+        f'<button type="button" role="tab" class="ckt" aria-selected="{"true" if i == 0 else "false"}" aria-controls="ck-{t["key"]}">'
+        f'<img src="img/{t["img"]}" alt="" width="{t["w"]}" height="{t["h"]}" loading="lazy"><span>{E(t["tab"])}</span></button>'
+        for i, t in enumerate(CKT)) + '</div>\n'
+    + "\n".join(ck_card(t, i) for i, t in enumerate(CKT)) + '\n</div></section>')
+
+CKTJS = """<script>(function(){var bs=[].slice.call(document.querySelectorAll('.ckt'));bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');document.getElementById(x.getAttribute('aria-controls')).hidden=(x!==b)})})})})();</script>"""
+
+ck_body = ck_body.replace("@@CKTABS@@", ck_tabs)
+page("cocina-hungara-de-familia.html", "ck", "Libro de cocina húngara en español: recetas típicas de familia | Cocina Húngara de Familia",
+     "Libro de recetas húngaras en español: más de cien recetas típicas y caseras, del goulash (gulyás) y el paprikás csirke al lángos, la pogácsa y la dobos torta. A color, en Amazon en tapa blanda, tapa dura y Kindle.",
+     ck_body, [ORG, CATALINA, MATIAS, ck_book, recipe_ld, crumbs([("SEAM Horizon", "/"), ("Cocina Húngara de Familia", "/cocina-hungara-de-familia.html")]), faq_ld(ck_faqs)],
+     og="img/ck-portada.jpg", ogtype="book", script=ck_script + CKTJS)
+
+# ======================================================================
+# EMI Y ATÍN
+# ======================================================================
+EMI = [
+    ("el-dia-que-conocimos-a-bunny", "El día que conocimos a Bunny", "3 a 7 años", "B0GYQ9ST4P", "Un paseo por el cerro termina con papá sentado en el suelo y un tobillo que le duele. Entonces aparece un conejo que solo conversa con niños."),
+    ("emi-la-reina-de-los-mares", "Emi, la reina de los mares", "4 a 8 años", "B0HJL3MC4V", "Emi mete los pies en el agua y le aparece una cola de sirena. Sobre el lomo de la ballena Morfeo parte hacia un mar sin luz."),
+    ("emi-viaja-al-futuro", "Emi viaja al futuro", "5 a 8 años", "B0HJHYGR52", "Emi quiere ser astronauta y también veterinaria. Una cápsula del tiempo la lleva a 2110, cuando los animales ya viven en la Luna."),
+    ("emi-de-crucero", "Emi de crucero", "5 a 8 años", "B0FV6TZ842", "Emi solo puede llevar a un amigo en el crucero y elige a Toto. Los demás encuentran su propia manera de viajar."),
+    ("ecosh-viaja-a-saturno", "Ecosh viaja a Saturno", "4 a 8 años", "B0FX521YWJ", "Con cartones, tubos y una rueda de bicicleta, la pandilla arma una nave y despega rumbo a los anillos de Saturno."),
+    ("el-dia-que-atin-se-convirtio-en-ecosh", "El día que Atín se convirtió en Ecosh", "3 a 7 años", "B0HSNJSL1K", "Una tarde de playa, Atín huele unas plantas y de pronto tiene cola, escamas y una larga lengua rosada."),
+]
+SOON = [["la-escuela-de-los-animales-amigos", "La escuela de los animales amigos", "4 a 8 años", "Trompita tiene una memoria estupenda para dar clases. Pero cuando una tormenta deja barro por todas partes, su escuela necesita algo que ningún maestro puede hacer solo. Pinky sale a buscar un camino, Toto tiene frío y Manesa descubre que desde lo alto puede ver más lejos. Una aventura para conversar con los niños sobre lo que cada uno puede aportar."], ["el-unicornio-blanco", "El unicornio blanco", "4 a 8 años", "Emi recuerda haber conocido a un unicornio, pero ha olvidado cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo. Allí alguien recuerda una lengua húmeda en el pelo y un animal que no hacía ni guau, ni muu, ni oinc."], ["emi-y-atin-viaje-espacial-a-jupiter", "Emi y Atín: viaje espacial a Júpiter", "5 a 8 años", "Faltan diez segundos para cerrar las alianzas del colegio y Emi y Atín vuelven con una piedra extraordinaria. Para descubrir de dónde salió, hay que subir a un cohete con una serpiente astronauta y dos hermanos que se animaron a pedir un favor inmenso."], ["emi-y-el-dragon-de-komodo", "Emi y el dragón de Komodo", "4 a 8 años", "Una linterna, unas tizas y tres silbidos para volver a casa. Eso llevan Emi y Atín a una isla de Indonesia donde esperan conocer a un dragón de Komodo. Al caer la noche, algo enorme se acerca. Emi saca una tiza y decide empezar por una pregunta."], ["morfeo-la-ballena-perdida", "Morfeo, la ballena perdida", "4 a 8 años", "Desde el avión, Emi ve una isla que se mueve. Mira de nuevo y distingue unas letras. Allá abajo, Morfeo necesita ayuda. Atín llama a los únicos amigos capaces de mandar a un diminuto cangrejo en el viaje más disparatado de su vida."], ["como-manesa-encontro-su-nombre", "Cómo Manesa encontró su nombre", "3 a 7 años", "Toto ha encontrado un chanchito tan pequeño que puede llevarlo sobre el lomo. Tiene hambre, un juguete favorito y ganas de jugar, pero todavía le falta un nombre. Emi y Atín reúnen tres pistas. ¿Podrás juntarlas antes que ellos?"], ["emi-y-atin-en-las-piramides-de-egipto", "Emi y Atín en las pirámides de Egipto", "5 a 8 años", "Cuando llegan a las pirámides, Atín tiene miedo de entrar y Emi le toma la mano. Después es ella quien agradece la linterna de su hermano. Una momia que mueve un brazo y un eco entre pasillos pondrán a prueba la promesa de cuidarse."], ["atin-se-convierte-en-auto", "Atín se convierte en auto", "3 a 7 años", "Atín quiere sorprender a su mamá con su comida favorita. La cocina queda patas arriba y su teléfono de juguete no llama a nadie. Por suerte, se le ocurre decir unas palabras que sí funcionan. ¡Brum! El viaje a buscar la cena está a punto de empezar."], ["manesa-en-el-desierto-de-atacama", "Manesa en el desierto de Atacama", "5 a 8 años", "Manesa vende bayas durante un año para pagarse su primer vuelo. Cuando llega a San Pedro encuentra casas de adobe y cerros donde esperaba una plaza enorme y pizza. Todos le aseguran que llegó al lugar correcto. ¿Cómo puede ser?"], ["la-laguna-de-pinky", "La laguna de Pinky", "4 a 8 años", "Emi recorre la cancha de golf en busca de un destello rosa. Cuando por fin encuentra a Pinky, aparecen una jirafa de dos colores, burbujas gigantes y un contratiempo. Su amiga tendrá que decidir cuándo es hora de dejar el juego y pedir ayuda."], ["el-misterio-de-la-granja-del-gran-amarillo", "El misterio de la Granja del Gran Amarillo", "4 a 8 años", "En la granja se oye un «¡guau!» y Toto contesta. Hasta ahí, todo normal. Pero quien ladró primero fue Manesa, el chanchito. Emi y Atín siguen las pistas de los animales para descubrir qué le pasó a su amigo."], ["la-busqueda-del-tesoro-escondido", "La búsqueda del tesoro escondido", "4 a 8 años", "Emi les pide algo extraño a un conejo, un cangrejo y un perro. Cada uno debe abrir un camino distinto para una sorpresa que espera a Atín. Dos hermanos, tres túneles y un último paquete que da sentido a todo el plan."], ["tun-tun-tun-el-misterio-del-ruido", "Tun, tun, tun: el misterio del ruido", "3 a 7 años", "Fex escucha un «tun, tun, tun» que no la deja dormir. Al día siguiente reúne a sus amigos. ¿Piedras que caen, un avión o un animal desconocido? Cada pista los acerca a una respuesta mucho más graciosa de lo que imaginan."], ["aventura-en-las-islas-galapagos", "Aventura en las islas Galápagos", "5 a 8 años", "Una sandalia que no cabe, un neceser que huele a perro y una maleta con pinzas. Las vacaciones de Emi y Atín empiezan con tres polizones y se vuelven una investigación cuando Escamas, una pequeña lagartija, necesita encontrar a su familia."], ["el-lobo-confundido", "El lobo confundido", "3 a 6 años", "Durante un camping con su papá, Emi y Atín inventan un nombre para un lobo. Cuando lo llaman desde la montaña, una voz les contesta. Un cuento para aullar en familia, equivocarse de nombre y oír qué devuelve el eco."], ["el-poder-secreto-de-emi", "El poder secreto de Emi", "4 a 8 años", "Papá sale al parque con Emi y con Atín, que todavía viaja en coche. Cuando levanta la vista, su hija ha desaparecido y un conejo le habla por su nombre. Así empieza la tarde en que papá conocerá el secreto mejor guardado de Emi."]]
+emi_faqs = [
+    ("¿Son cuentos de animales?", "Sí. En cada cuento Emi y Atín, dos hermanos, conocen a un animal nuevo: una ballena, un pulpo, un conejo, un chanchito, un flamenco, una jirafa y muchos más."),
+    ("¿Sirven como cuentos para dormir?", "Sí. Son cuentos cortos, pensados para leer en voz alta con los niños, y funcionan muy bien antes de dormir."),
+    ("¿Dónde comprar los cuentos de Emi y Atín?", "En Amazon: cada cuento en Kindle a USD 3,99 (gratis con Kindle Unlimited) y en tapa blanda a USD 11,99, y el libro con los 22 cuentos. El hipopótamo Carlos también está en librerías de Chile."),
+    ("¿Cuál fue el primer cuento?", "El hipopótamo Carlos, publicado por la editorial Trayecto Comunicaciones. Es el único que está en librerías de Chile: Trayecto Bookstore (CLP 17.990), LeoLibros y otras. Los demás cuentos se compran en Amazon, en Kindle o en papel."),
+    ("¿Para qué edad son?", "Para niños de 3 a 8 años. Los más chicos los disfrutan leídos en voz alta y los más grandes pueden leerlos solos."),
+    ("¿Hay que leerlos en orden?", "No. Cada cuento es independiente."),
+    ("¿Quiénes son Emi y Atín?", "Emilia y Agustín, los hijos del autor, Matías Esteban Nemeth, y de Stefanie. Los cuentos están dedicados a ellos."),
+    ("¿Cuánto cuestan?", "La edición con los 22 cuentos cuesta USD 9,99 en eBook y USD 49,99 en tapa dura; la tapa blanda viene pronto. Cada cuento por separado cuesta USD 3,99 en eBook."),
+    ("¿Están en Kindle Unlimited?", "Sí, se leen gratis con Kindle Unlimited."),
+    ("¿Cómo son las ilustraciones?", "Acuarelas a página completa, con el texto sobre la ilustración. Se ven mejor en tablet, en Kindle a color o en papel."),
+]
+emi_series = {"@type": "BookSeries", "@id": BASE + "/las-amistades-de-emi-y-atin.html#serie", "name": "Las Amistades de Emi y Atín", "author": {"@id": BASE + "/#matias"},
+              "publisher": {"@id": BASE + "/#seam"}, "inLanguage": "es", "genre": ["Cuentos infantiles", "Libros ilustrados"],
+              "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 8},
+              "character": [{"@type": "Person", "name": "Emi"}, {"@type": "Person", "name": "Atín"}],
+              "hasPart": [{"@type": "Book", "name": t, "url": AMZ + a, "image": BASE + f"/img/{k}.jpg", "description": d, "bookFormat": "https://schema.org/EBook", "inLanguage": "es", "offers": offer(a, "3.99")} for k, t, ag, a, d in EMI] + [{"@type": "Book", "name": t, "description": d, "image": BASE + f"/img/{k}.jpg", "inLanguage": "es", "creativeWorkStatus": "Próximamente"} for k, t, ag, d in SOON] +
+                         [{"@type": "Book", "name": "Las Amistades de Emi y Atín: 22 cuentos", "image": BASE + "/img/las-amistades-de-emi-y-atin.jpg",
+                           "workExample": [{"@type": "Book", "bookFormat": "https://schema.org/EBook", "offers": offer("B0HH9DDPD8", "9.99")}, {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "offers": offer("B0HSXB8J1L", "49.99")}]}]}
+SOON = [["la-escuela-de-los-animales-amigos", "La escuela de los animales amigos", "4 a 8 años", "Trompita tiene una memoria estupenda para dar clases. Pero cuando una tormenta deja barro por todas partes, su escuela necesita algo que ningún maestro puede hacer solo. Pinky sale a buscar un camino, Toto tiene frío y Manesa descubre que desde lo alto puede ver más lejos. Una aventura para conversar con los niños sobre lo que cada uno puede aportar."], ["el-unicornio-blanco", "El unicornio blanco", "4 a 8 años", "Emi recuerda haber conocido a un unicornio, pero ha olvidado cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo. Allí alguien recuerda una lengua húmeda en el pelo y un animal que no hacía ni guau, ni muu, ni oinc."], ["emi-y-atin-viaje-espacial-a-jupiter", "Emi y Atín: viaje espacial a Júpiter", "5 a 8 años", "Faltan diez segundos para cerrar las alianzas del colegio y Emi y Atín vuelven con una piedra extraordinaria. Para descubrir de dónde salió, hay que subir a un cohete con una serpiente astronauta y dos hermanos que se animaron a pedir un favor inmenso."], ["emi-y-el-dragon-de-komodo", "Emi y el dragón de Komodo", "4 a 8 años", "Una linterna, unas tizas y tres silbidos para volver a casa. Eso llevan Emi y Atín a una isla de Indonesia donde esperan conocer a un dragón de Komodo. Al caer la noche, algo enorme se acerca. Emi saca una tiza y decide empezar por una pregunta."], ["morfeo-la-ballena-perdida", "Morfeo, la ballena perdida", "4 a 8 años", "Desde el avión, Emi ve una isla que se mueve. Mira de nuevo y distingue unas letras. Allá abajo, Morfeo necesita ayuda. Atín llama a los únicos amigos capaces de mandar a un diminuto cangrejo en el viaje más disparatado de su vida."], ["como-manesa-encontro-su-nombre", "Cómo Manesa encontró su nombre", "3 a 7 años", "Toto ha encontrado un chanchito tan pequeño que puede llevarlo sobre el lomo. Tiene hambre, un juguete favorito y ganas de jugar, pero todavía le falta un nombre. Emi y Atín reúnen tres pistas. ¿Podrás juntarlas antes que ellos?"], ["emi-y-atin-en-las-piramides-de-egipto", "Emi y Atín en las pirámides de Egipto", "5 a 8 años", "Cuando llegan a las pirámides, Atín tiene miedo de entrar y Emi le toma la mano. Después es ella quien agradece la linterna de su hermano. Una momia que mueve un brazo y un eco entre pasillos pondrán a prueba la promesa de cuidarse."], ["atin-se-convierte-en-auto", "Atín se convierte en auto", "3 a 7 años", "Atín quiere sorprender a su mamá con su comida favorita. La cocina queda patas arriba y su teléfono de juguete no llama a nadie. Por suerte, se le ocurre decir unas palabras que sí funcionan. ¡Brum! El viaje a buscar la cena está a punto de empezar."], ["manesa-en-el-desierto-de-atacama", "Manesa en el desierto de Atacama", "5 a 8 años", "Manesa vende bayas durante un año para pagarse su primer vuelo. Cuando llega a San Pedro encuentra casas de adobe y cerros donde esperaba una plaza enorme y pizza. Todos le aseguran que llegó al lugar correcto. ¿Cómo puede ser?"], ["la-laguna-de-pinky", "La laguna de Pinky", "4 a 8 años", "Emi recorre la cancha de golf en busca de un destello rosa. Cuando por fin encuentra a Pinky, aparecen una jirafa de dos colores, burbujas gigantes y un contratiempo. Su amiga tendrá que decidir cuándo es hora de dejar el juego y pedir ayuda."], ["el-misterio-de-la-granja-del-gran-amarillo", "El misterio de la Granja del Gran Amarillo", "4 a 8 años", "En la granja se oye un «¡guau!» y Toto contesta. Hasta ahí, todo normal. Pero quien ladró primero fue Manesa, el chanchito. Emi y Atín siguen las pistas de los animales para descubrir qué le pasó a su amigo."], ["la-busqueda-del-tesoro-escondido", "La búsqueda del tesoro escondido", "4 a 8 años", "Emi les pide algo extraño a un conejo, un cangrejo y un perro. Cada uno debe abrir un camino distinto para una sorpresa que espera a Atín. Dos hermanos, tres túneles y un último paquete que da sentido a todo el plan."], ["tun-tun-tun-el-misterio-del-ruido", "Tun, tun, tun: el misterio del ruido", "3 a 7 años", "Fex escucha un «tun, tun, tun» que no la deja dormir. Al día siguiente reúne a sus amigos. ¿Piedras que caen, un avión o un animal desconocido? Cada pista los acerca a una respuesta mucho más graciosa de lo que imaginan."], ["aventura-en-las-islas-galapagos", "Aventura en las islas Galápagos", "5 a 8 años", "Una sandalia que no cabe, un neceser que huele a perro y una maleta con pinzas. Las vacaciones de Emi y Atín empiezan con tres polizones y se vuelven una investigación cuando Escamas, una pequeña lagartija, necesita encontrar a su familia."], ["el-lobo-confundido", "El lobo confundido", "3 a 6 años", "Durante un camping con su papá, Emi y Atín inventan un nombre para un lobo. Cuando lo llaman desde la montaña, una voz les contesta. Un cuento para aullar en familia, equivocarse de nombre y oír qué devuelve el eco."], ["el-poder-secreto-de-emi", "El poder secreto de Emi", "4 a 8 años", "Papá sale al parque con Emi y con Atín, que todavía viaja en coche. Cuando levanta la vista, su hija ha desaparecido y un conejo le habla por su nombre. Así empieza la tarde en que papá conocerá el secreto mejor guardado de Emi."]]
+PB = {"emi-la-reina-de-los-mares": "B0HTDWL8GQ", "ecosh-viaja-a-saturno": "B0HTDVT2GN"}
+soon_html = "".join(f'<article class="soon"><img src="img/{k}.jpg" alt="Portada de {E(t)}" width="360" height="540" loading="lazy"><span class="badge">Pronto</span><span class="age">{ag}</span><h3>{E(t)}</h3><p>{E(d)}</p><div class="fmt"><span><b>eBook</b> pronto</span><span><b>Tapa blanda</b> pronto</span></div></article>' for k, t, ag, d in SOON)
+shelf = "".join(f'''<article class="tale"><a href="{AMZ}{a}"><img src="img/{k}.jpg" alt="Portada de {E(t)}" width="480" height="720" loading="lazy"></a>
+<div><span class="age">{ag}</span><h3>{E(t)}</h3><p>{E(d)}</p><div class="fmt"><a href="{AMZ}{a}"><b>eBook Kindle</b> USD 3,99</a>{f'<a href="{AMZ}{PB[k]}"><b>Tapa blanda</b> USD 11,99</a>' if k in PB else '<span><b>Tapa blanda</b> pronto</span>'}</div></div></article>''' for k, t, ag, a, d in EMI)
+pronto_strip = "".join(f'<li><img src="img/{k}.jpg" alt="Portada de {E(t)}, próximamente" title="{E(t)}" width="360" height="540" loading="lazy"><span>{E(t)}</span></li>' for k, t, ag, d in SOON)
+emi_flip = flip([[1], [8, 9], [10, 11], [12, 13], [14, 15], [16, 17]], "emi", 613, 925, "Emi, la reina de los mares",
+    f'<span class="hand" style="font-size:26px;color:var(--pink)">¿cómo sigue?</span><h3>Emi, Morfeo y Tinta todavía no llegan al mar sin luz.</h3><p>El cuento completo está en Kindle y en tapa blanda.</p><div class="btns"><a class="btn solid" href="{AMZ}B0HJL3MC4V">eBook Kindle <small>USD 3,99</small></a><a class="btn" href="{AMZ}B0HTDWL8GQ">Tapa blanda <small>USD 11,99</small></a></div>',
+    "Hojeador de las primeras páginas de Emi, la reina de los mares")
+emi_body = f'''<section class="band wc"><div class="wrap ihero">
+<div><span class="eyebrow" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Cuentos ilustrados en acuarela · 3 a 8 años</span>
+<h1>Las Amistades de Emi y Atín</h1>
+<p class="lede">Historias de dos hermanos y sus amigos animales. En cada cuento, Emi y Atín conocen a alguien nuevo y se van juntos a una aventura.</p>
+<div class="btns"><a class="btn solid" href="{AMZ}B0HH9DDPD8">Los 22 cuentos en Kindle <small>USD 9,99</small></a><a class="btn" href="#leer">Ver formatos</a></div></div>
+<div class="art compil"><img class="bg" src="img/emi-ballena.jpg" alt="Acuarela de Emi con cola de sirena, recostada sobre una ballena en el mar, con un cangrejo en la cabeza" width="900" height="1350"><img class="book" src="img/las-amistades-de-emi-y-atin.jpg" alt="Portada de Las Amistades de Emi y Atín: Emi y Atín leen un libro en un prado junto a un conejo" width="480" height="720"><span class="sticker">22 cuentos</span></div>
+</div></section>
+
+<section class="band" id="leer"><div class="wrap">
+<span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Dónde comprarlos</span>
+<h2>Todos en Amazon, y Carlos también en librerías</h2>
+<div class="ways">
+<article class="way kindle"><span class="wtag">En Amazon · Kindle y papel</span><h3>Los 22 cuentos de la serie</h3>
+<p>Todos juntos en un libro o cada uno por separado, en Kindle o en papel. En Kindle Unlimited se leen gratis.</p>
+<div class="fmtbig">
+<a href="{AMZ}B0HH9DDPD8"><span>Los 22 cuentos</span><b>USD 9,99</b><i>eBook Kindle</i></a>
+<a href="#cuentos"><span>Cada cuento</span><b>USD 3,99</b><i>eBook Kindle</i></a>
+<a href="#cuentos"><span>Cada cuento en papel</span><b>USD 11,99</b><i>Tapa blanda</i></a>
+<a href="{AMZ}B0HSXB8J1L"><span>Los 22 en papel</span><b>USD 49,99</b><i>Tapa dura</i></a>
+</div></article>
+<article class="way print" id="carlos"><span class="wtag">En librerías de Chile</span><h3>El hipopótamo Carlos</h3>
+<p>El primer cuento de Emi y Atín y el único que está en librerías, impreso por la editorial Trayecto. Carlos es un hipopótamo grande que quiere toda la comida para él. Nació de una pelea de Emi y Atín por los dulces de una piñata y habla del egoísmo.</p>
+<p class="small">Editorial Trayecto Comunicaciones · ISBN 9789564066844 · despacho en Chile</p>
+<div class="btns"><a class="btn solid" href="el-hipopotamo-carlos.html">Ver las 7 librerías <small>desde CLP 17.990</small></a><a class="btn" href="el-hipopotamo-carlos.html#volumen">Compra por volumen</a></div></article>
+</div></div></section>
+
+<section class="band wc"><div class="wrap">
+<span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">01 · De qué se trata</span>
+<h2>Los amigos de Emi y Atín</h2>
+<p class="lede">Emi es una hermana mayor curiosa y Atín, un hermano chico que siempre se suma a la aventura. Estos son los amigos que van conociendo.</p>
+<div class="friends row"><article class="friend"><img src="img/bunny.jpg" alt="Bunny, conejo, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">conejo</span><h3>Bunny</h3><p>Solo conversa con niños.</p></div></article><article class="friend"><img src="img/pj-toto.jpg" alt="Toto, perro, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">perro</span><h3>Toto</h3><p>Viaja con Emi en el crucero.</p></div></article><article class="friend"><img src="img/pj-manesa.jpg" alt="Manesa, chanchito, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">chanchito</span><h3>Manesa</h3><p>Cabe en el lomo de Toto.</p></div></article><article class="friend"><img src="img/morfeo.jpg" alt="Morfeo, ballena, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">ballena</span><h3>Morfeo</h3><p>Lleva a Emi sobre su lomo.</p></div></article><article class="friend"><img src="img/pulpo.jpg" alt="Tinta, pulpo, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">pulpo</span><h3>Tinta</h3><p>Deja un rastro en el mar sin luz.</p></div></article><article class="friend"><img src="img/pj-ecosh.jpg" alt="Ecosh, serpiente, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">serpiente</span><h3>Ecosh</h3><p>Es Atín por una tarde.</p></div></article><article class="friend"><img src="img/pj-trompita.jpg" alt="Trompita, elefante, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">elefante</span><h3>Trompita</h3><p>Da clases en la escuela de los animales.</p></div></article><article class="friend"><img src="img/pj-pinky.jpg" alt="Pinky, flamenco, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">flamenco</span><h3>Pinky</h3><p>Un destello rosa en la laguna.</p></div></article><article class="friend"><img src="img/pj-fex.jpg" alt="Fex, jirafa, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">jirafa</span><h3>Fex</h3><p>Un «tun, tun, tun» no la deja dormir.</p></div></article><article class="friend"><img src="img/pj-escamas.jpg" alt="Escamas, lagartija, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">lagartija</span><h3>Escamas</h3><p>Busca a su familia en las Galápagos.</p></div></article><article class="friend"><img src="img/pj-unicornio.jpg" alt="El unicornio, unicornio blanco, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">unicornio blanco</span><h3>El unicornio</h3><p>Emi lo conoció, pero olvidó cómo.</p></div></article><article class="friend"><img src="img/pj-dragon.jpg" alt="El dragón, dragón de Komodo, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">dragón de Komodo</span><h3>El dragón</h3><p>Lo esperan en una isla de Indonesia.</p></div></article><article class="friend"><img src="img/pj-lobo.jpg" alt="El lobo, lobo, en una acuarela de los cuentos" width="480" height="480" loading="lazy"><div><span class="what">lobo</span><h3>El lobo</h3><p>Contesta desde la montaña.</p></div></article><article class="friend more"><div><span class="what">y muchos más</span><h3>La pandilla</h3><p>Pinzas el cangrejo, Arcoíris y Carlos, el hipopótamo. Son cerca de treinta personajes.</p></div></article></div></div></section>
+
+<section class="band hojea"><div class="wrap">
+<span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Hojea un cuento</span>
+<h2>Emi, la reina de los mares</h2><p class="lede">Las primeras páginas, tal como salen en el libro. Pasa las hojas con las flechas o deslizando.</p>
+{emi_flip}
+</div></section>
+
+<section class="band" id="cuentos"><div class="wrap">
+<span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">02 · Adentro de la serie</span>
+<h2>Cada cuento por separado</h2><p class="lede">Cada uno se lee solo, en el orden que quieran.</p>
+<div class="shelf">{shelf}</div>
+<div class="prontos"><h3>Pronto en Kindle</h3><p>16 cuentos más, ya escritos e ilustrados. Van saliendo cada semana.</p><ul>{pronto_strip}</ul></div>
+</div></section>
+
+<section class="band wc"><div class="wrap real">
+<img src="img/familia-leyendo.jpg" alt="Acuarela de Matías, Stefanie, Emilia y Agustín leyendo juntos un libro de animales" width="900" height="1125" loading="lazy" style="aspect-ratio:4/5;object-fit:cover">
+<div><span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">03 · Detrás de los cuentos</span>
+<h2>Para Emilia y Agustín</h2>
+<p class="big">Emi y Atín son Emilia y Agustín, los hijos de Matías y Stefanie.</p>
+<p>Los cuentos nacieron como historias para hacerlos dormir. Matías las inventaba en la noche, las grababa y después las pasaba a papel. Fue Stefanie la que lo empujó a mandar uno a una editorial: así salió El hipopótamo Carlos.</p>
+<p>Emilia es la E y Agustín la A de <a href="index.html">SEAM</a>.</p></div>
+</div></section>
+{faq_html(emi_faqs)}'''
+page("las-amistades-de-emi-y-atin.html", "emi", "Cuentos infantiles de animales para niños de 3 a 8 años en Amazon | Las Amistades de Emi y Atín",
+     "Cuentos infantiles ilustrados en acuarela para leer y para dormir: dos hermanos, Emi y Atín, y sus amigos animales. En Amazon: Kindle USD 3,99 cada cuento, gratis en Kindle Unlimited, tapa blanda y libro con 22 cuentos.",
+     emi_body, [ORG, MATIAS, {"@type": "Book", "name": "El hipopótamo Carlos", "isbn": "9789564066844", "author": {"@id": BASE + "/#matias"}, "publisher": {"@type": "Organization", "name": "Trayecto Comunicaciones"}, "inLanguage": "es", "genre": "Cuento infantil", "about": "El egoísmo", "isPartOf": {"@id": BASE + "/las-amistades-de-emi-y-atin.html#serie"}, "bookFormat": "https://schema.org/Paperback", "offers": [{"@type": "Offer", "url": TRAYECTO, "price": "17990", "priceCurrency": "CLP", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Trayecto Bookstore"}}, {"@type": "Offer", "url": LEO, "price": "18000", "priceCurrency": "CLP", "seller": {"@type": "Organization", "name": "LeoLibros"}}]}, emi_series, crumbs([("SEAM Horizon", "/"), ("Las Amistades de Emi y Atín", "/las-amistades-de-emi-y-atin.html")]), faq_ld(emi_faqs)],
+     og="img/las-amistades-de-emi-y-atin.jpg", ogtype="book")
+
+# ======================================================================
+# EL HIPOPÓTAMO CARLOS (Trayecto)
+# ======================================================================
+STORES = [
+    ("Trayecto Bookstore", "la librería de la editorial", "17.990", TRAYECTO),
+    ("Editorial Trayecto", "sitio de la editorial", "18.990", "https://editorial-trayecto.cl/producto/el-hipopotamo-carlos/"),
+    ("Buscalibre Chile", "despacho a todo Chile", "17.990", "https://www.buscalibre.cl/libro-el-hipopotamo-carlos/9789564066844/p/68527873"),
+    ("Antártica", "librerías y tienda online", "17.990", "https://www.antartica.cl/el-hipopotamo-carlos-9789564066844.html"),
+    ("LeoLibros · Qué Leo Copiapó", "tienda online", "18.000", LEO),
+    ("Librería Lolita", "librería independiente", "18.000", "https://www.librerialolita.com/el-hipopotamo-carlos-nemeth-matias"),
+    ("Libra Independent Bookstore", "librería independiente", "18.200", "https://librabooks.cl/hipopotamo-carlos-el"),
+]
+TRAYECTO_BLOG = "https://editorial-trayecto.cl/el-hipopotamo-carlos-el-cuento-de-matias-nemeth-que-ensena-sobre-las-consecuencias-del-egoismo/"
+stores_html = "".join(f'<a class="store" href="{u}"><b>{n}</b><span>{d}</span><i>CLP {p}</i><em>Comprar →</em></a>' for n, d, p, u in STORES)
+PRESS = [
+    ("cp-1", "1 de diciembre de 2026", "El hipopótamo Carlos, el cuento chileno sobre el egoísmo, ya está en las principales librerías del país",
+     ["El hipopótamo Carlos, primer libro de la serie Las Amistades de Emi y Atín, escrito por Matías Esteban Nemeth e ilustrado por Carolina Lucero, se vende en Antártica, Buscalibre, Trayecto Bookstore, Librería Lolita, Libra, LeoLibros y en el sitio de Editorial Trayecto, que lo publicó.",
+      "Carlos es un hipopótamo grande y fuerte que vive en un pantano y decide quedarse con toda la comida. La historia muestra a los niños, sin sermones, que ser egoísta trae consecuencias. El cuento no tiene un final feliz, y es a propósito.",
+      "El libro cuesta desde CLP 17.990 y tiene el ISBN 978-956-406-684-4."]),
+    ("cp-2", "1 de diciembre de 2026", "De un cuento para dormir a las librerías: la historia detrás de El hipopótamo Carlos",
+     ["Matías Esteban Nemeth inventaba cuentos para hacer dormir a sus hijos, Emilia y Agustín. Los improvisaba en la noche, los grababa y después los pasaba a papel. Su señora, Stefanie, lo empujó a mandar uno a una editorial.",
+      "Ese cuento fue El hipopótamo Carlos, inspirado en una pelea de los niños por los dulces de una piñata. Lo publicó Editorial Trayecto y hoy los hijos del autor usan «hipopótamo Carlos» para decirle egoísta al hermano.",
+      "Detrás de Carlos hay más de veinte cuentos escritos, con cerca de treinta personajes, que forman la serie Las Amistades de Emi y Atín."]),
+    ("cp-3", "1 de diciembre de 2026", "El hipopótamo Carlos abre ventas por volumen para colegios, librerías y empresas",
+     ["SEAM Horizon, la editorial familiar del autor, recibe pedidos por volumen de El hipopótamo Carlos para colegios, jardines infantiles, bibliotecas, librerías, regalos corporativos y fiestas de fin de año.",
+      "También busca revendedores en todo Chile. Los interesados pueden escribir a matias@seamhorizon.com con la cantidad de ejemplares y la comuna de entrega.",
+      "El libro sirve para trabajar en sala el compartir y las consecuencias del egoísmo con niños de primeros años."]),
+]
+press_html = "".join(f'<article class="press" id="{k}"><span class="pdate">Comunicado de prensa · {d}</span><h3>{E(t)}</h3>' + "".join(f"<p>{E(x)}</p>" for x in ps) + '<p class="pcontact">Contacto de prensa: <a href="mailto:matias@seamhorizon.com?subject=Prensa%20El%20hipop%C3%B3tamo%20Carlos">matias@seamhorizon.com</a></p></article>' for k, d, t, ps in PRESS)
+cl_faqs = [
+    ("¿Sirve para enseñar a compartir?", "Sí. Es un cuento sobre el egoísmo y sus consecuencias: Carlos se queda con toda la comida del pantano y descubre que compartir es mejor que quererlo todo. Sirve para conversar con niños en la casa, el jardín o el colegio."),
+    ("¿Dónde comprar El hipopótamo Carlos?", "En Trayecto Bookstore, en el sitio de Editorial Trayecto, Buscalibre Chile, Antártica, LeoLibros, Librería Lolita y Libra Independent Bookstore. Los precios van de CLP 17.990 a CLP 18.990."),
+    ("¿Quién publica El hipopótamo Carlos?", "Es una edición y publicación exclusiva de Editorial Trayecto (Trayecto Comunicaciones), de Santiago de Chile, que también lo distribuye en librerías del país."),
+    ("¿Está postulado a algún premio?", "Sí. En diciembre de 2026 fue postulado al Premio a la Edición 2026 de la Cámara Chilena del Libro, en la categoría Libros para niñas y niños. El premio se entrega hace 21 años para reconocer la labor editorial en Chile."),
+    ("¿Cuándo se lanzó?", "Tuvo preventa en julio de 2026 y su lanzamiento fue el 9 de septiembre de 2026 en el espacio de Trayecto, en Santiago."),
+    ("¿De qué trata?", "Carlos es un hipopótamo grande y fuerte que vive en un pantano y decide quedarse con toda la comida para él. Su plan le trae consecuencias. Es un cuento sobre el egoísmo para conversar con los niños."),
+    ("¿Quién lo escribió y quién lo ilustró?", "Lo escribió Matías Esteban Nemeth y lo ilustró Carolina Lucero."),
+    ("¿Para qué edad es?", "Para niños pequeños que leen acompañados y primeros lectores."),
+    ("¿Qué relación tiene con Emi y Atín?", "Es el primer cuento de la serie Las Amistades de Emi y Atín."),
+    ("¿Se puede comprar por volumen?", "Sí. Colegios, librerías, empresas y revendedores pueden escribir a matias@seamhorizon.com; el pedido se coordina con Editorial Trayecto."),
+    ("¿Cuál es el ISBN?", "978-956-406-684-4."),
+]
+cl_book = {"@type": "Book", "@id": BASE + "/el-hipopotamo-carlos.html#libro", "name": "El hipopótamo Carlos", "isbn": "9789564066844",
+           "author": {"@id": BASE + "/#matias"}, "illustrator": {"@type": "Person", "name": "Carolina Lucero"},
+           "publisher": {"@type": "Organization", "name": "Trayecto Comunicaciones", "url": "https://www.trayecto.cl"},
+           "inLanguage": "es", "bookFormat": "https://schema.org/Hardcover", "genre": ["Cuento infantil", "Libro álbum", "Emociones y valores"],
+           "about": ["El egoísmo", "Compartir", "Consecuencias"], "image": [BASE + "/img/carlos-portada.jpg", BASE + "/img/carlos-mockup.jpg"], "datePublished": "2026-09",
+           "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3},
+           "isPartOf": {"@id": BASE + "/las-amistades-de-emi-y-atin.html#serie"},
+           "description": "Carlos es un hipopótamo grande y fuerte que vive en un pantano y decide quedarse con toda la comida para él. Un cuento sobre el egoísmo y sus consecuencias.",
+           "offers": {"@type": "AggregateOffer", "priceCurrency": "CLP", "lowPrice": "17990", "highPrice": "18990", "offerCount": len(STORES), "availability": "https://schema.org/InStock",
+                      "offers": [{"@type": "Offer", "url": u, "price": p.replace(".", ""), "priceCurrency": "CLP", "seller": {"@type": "Organization", "name": n}} for n, d, p, u in STORES]}}
+cl_press_ld = [{"@type": "NewsArticle", "@id": BASE + f"/el-hipopotamo-carlos.html#{k}", "headline": t, "datePublished": "2026-12-01", "articleSection": "Comunicado de prensa",
+                "author": {"@id": BASE + "/#seam"}, "publisher": {"@id": BASE + "/#seam"}, "about": {"@id": BASE + "/el-hipopotamo-carlos.html#libro"}, "inLanguage": "es",
+                "image": BASE + "/img/carlos-portada.jpg"} for k, d, t, ps in PRESS]
+cl_flip = flip([[1], [6], [7], [8], [9], [10]], "carlos", 823, 697, "El hipopótamo Carlos, edición de Editorial Trayecto",
+    f'<span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">¿Y ahora qué pasa?</span><h3>Llega la sequía y Carlos tiene toda la comida.</h3><p>El final está en el libro impreso, en 7 librerías de Chile.</p><div class="btns"><a class="btn solid" href="{TRAYECTO}">Trayecto Bookstore <small>CLP 17.990</small></a><a class="btn" href="#librerias">Ver todas las librerías</a></div>',
+    "Hojeador de las primeras páginas de El hipopótamo Carlos")
+cl_body = f'''<section class="band chero"><div class="wrap chgrid">
+<div><span class="excl">Edición y publicación exclusiva de Editorial Trayecto</span> <span class="excl prem">Postulado al Premio a la Edición 2026 · Cámara Chilena del Libro</span>
+<h1>El hipopótamo Carlos</h1>
+<p class="ttag">«Una aventura que enseña que compartir siempre es mejor que quererlo todo.»<span>Editorial Trayecto</span></p>
+<p class="lede">Carlos es un hipopótamo grande y fuerte que decide quedarse con toda la comida para él. Un cuento sobre el egoísmo para leer con los niños y conversar después.</p>
+<div class="buyin"><b>Cómpralo en</b><div class="chips">{"".join(f'<a href="{u}">{n.split(" · ")[0]} <small>CLP {pr}</small></a>' for n, d, pr, u in STORES)}</div><a class="vol" href="#volumen">¿Necesitas varios? Compra por volumen →</a></div>
+<p class="meta">Texto de Matías Esteban Nemeth · Ilustraciones de Carolina Lucero · ISBN 978-956-406-684-4</p></div>
+<div class="cbook"><img src="img/carlos-mockup.jpg" alt="Libro El hipopótamo Carlos de Matías Nemeth, ilustrado por Carolina Lucero, Editorial Trayecto" width="920" height="780"></div>
+</div></section>
+
+<section class="band" id="librerias"><div class="wrap">
+<span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Dónde comprarlo</span>
+<h2>Elige tu librería</h2><p class="lede">Editorial Trayecto lo distribuye en estas librerías. Precios revisados en cada tienda el 1 de diciembre de 2026.</p>
+<div class="stores">{stores_html}</div></div></section>
+
+<section class="band hojea"><div class="wrap">
+<span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Hojea el libro</span>
+<h2>Así parte la historia de Carlos</h2><p class="lede">Las primeras páginas de la edición de Editorial Trayecto, con las ilustraciones de Carolina Lucero.</p>
+{cl_flip}
+</div></section>
+
+<section class="band cwarm"><div class="wrap gband"><div><span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Para profes y educadoras</span><h2>Guía gratis para trabajar el cuento</h2><p>Preguntas para antes, durante y después de leer, y tres actividades sobre compartir.</p></div><a class="btn solid" href="cuento-sobre-compartir-para-ninos.html">Ver la guía</a></div></section>
+
+<section class="band cwarm" id="volumen"><div class="wrap vgrid">
+<div><span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Por volumen</span>
+<h2>Para colegios, librerías y empresas</h2>
+<p class="lede">¿Necesitas varios ejemplares o quieres venderlo en tu tienda? Escríbenos y coordinamos tu pedido con Editorial Trayecto.</p>
+<ul class="vlist"><li>Colegios, jardines y bibliotecas</li><li>Librerías y tiendas que quieran revenderlo</li><li>Regalos corporativos y de fin de año</li><li>Cumpleaños y eventos infantiles</li></ul></div>
+<div class="vbox"><a class="btn solid big" href="mailto:matias@seamhorizon.com?subject=Compra%20por%20volumen%20El%20hipop%C3%B3tamo%20Carlos&body=Cantidad%20de%20ejemplares%3A%0AComuna%20de%20entrega%3A%0AInstituci%C3%B3n%20o%20empresa%3A">Pedir cotización por volumen</a>
+<a class="btn big" href="mailto:matias@seamhorizon.com?subject=Quiero%20ser%20revendedor%20de%20El%20hipop%C3%B3tamo%20Carlos&body=Nombre%20de%20la%20tienda%3A%0ACiudad%3A%0ASitio%20o%20redes%3A">Quiero ser revendedor</a>
+<p>Respondemos desde matias@seamhorizon.com.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap real">
+<img src="img/familia-leyendo.jpg" alt="Acuarela de Matías, Stefanie, Emilia y Agustín leyendo juntos un libro de animales" width="900" height="1125" loading="lazy" style="aspect-ratio:4/5;object-fit:cover">
+<div><span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">De dónde salió</span>
+<h2>Una pelea por los dulces de una piñata</h2>
+<p class="big" style="color:#e2560b">Carlos nació de una pelea entre Emilia y Agustín, los hijos del autor.</p>
+<p>Matías inventaba cuentos para hacerlos dormir. Eligió un hipopótamo porque es grande, manda y come de todo. El cuento no tiene final feliz, a propósito: actuar mal deja consecuencias.</p>
+<p>Stefanie lo empujó a mandarlo a una editorial y Trayecto lo publicó. En la casa, «hipopótamo Carlos» ya es la forma de decirle egoísta al hermano.</p>
+<p>Carlos es el primer cuento de la serie <a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a>.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="premio">
+<div class="pcard"><span class="pstar">★</span><div><span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Diciembre 2026</span>
+<h2>Postulado al Premio a la Edición 2026</h2>
+<p>La Cámara Chilena del Libro entrega este premio hace 21 años para reconocer la labor editorial en Chile. El hipopótamo Carlos compite en la categoría <b>Libros para niñas y niños</b>.</p></div></div>
+<a class="pcard p2" href="#librerias"><span class="pnum">7</span><div><span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Hoy</span>
+<h2>En 7 librerías de Chile</h2>
+<p>Físicas y online, desde CLP 17.990. Ver dónde comprarlo →</p></div></a>
+</div>
+<div class="kit">
+<figure><img src="img/carlos-kit-trayecto.jpg" alt="Gráfica de Editorial Trayecto: Una aventura que enseña que compartir siempre es mejor que quererlo todo" width="800" height="1000" loading="lazy"><figcaption>Kit gráfico de Editorial Trayecto</figcaption></figure>
+<figure><img src="img/carlos-kit-librerias.jpg" alt="Gráfica de Editorial Trayecto: El hipopótamo Carlos, encuéntralo en Trayecto Bookstore, Antártica y Buscalibre" width="800" height="1000" loading="lazy"><figcaption>Encuéntralo en Trayecto Bookstore, Antártica y Buscalibre</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band cwarm" id="prensa"><div class="wrap">
+<span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Prensa</span>
+<h2>Notas y comunicados</h2>
+<div class="pgrid">
+<a class="pfeat" href="{TRAYECTO_BLOG}"><img src="img/carlos-nota-prensa.jpg" alt="Gráfica de prensa de Editorial Trayecto: El hipopótamo Carlos, el cuento de Matías Nemeth que enseña sobre las consecuencias del egoísmo" width="800" height="1000" loading="lazy"><span>Editorial Trayecto · octubre 2026</span><b>El cuento de Matías Nemeth que enseña sobre las consecuencias del egoísmo</b><em>Leer la nota en el blog de Trayecto →</em></a>
+<div class="plist">{press_html}</div>
+</div>
+<p style="margin-top:30px">¿Eres periodista o creador de contenido? Te mandamos ejemplares, fotos y entrevistas: <a href="contacto.html#prensa">contacto de prensa</a>.</p>
+</div></section>
+{faq_html(cl_faqs)}'''
+page("el-hipopotamo-carlos.html", "carlos", "Cuento sobre el egoísmo y compartir para niños | El hipopótamo Carlos, Editorial Trayecto",
+     "El hipopótamo Carlos, de Matías Esteban Nemeth, ilustrado por Carolina Lucero y publicado por Editorial Trayecto. Cuento sobre el egoísmo. Cómpralo en Antártica, Buscalibre, Trayecto y más librerías de Chile desde CLP 17.990.",
+     cl_body, [ORG, MATIAS, cl_book] + cl_press_ld + [crumbs([("SEAM Horizon", "/"), ("El hipopótamo Carlos", "/el-hipopotamo-carlos.html")]), faq_ld(cl_faqs)],
+     og="img/carlos-portada.jpg", ogtype="book")
+
+# ======================================================================
+# CONTACTO
+# ======================================================================
+def mt(subj): return "mailto:matias@seamhorizon.com?subject=" + subj.replace(" ", "%20")
+ACARDS = [
+    ("derechos", "Editoriales y agentes", "Derechos de traducción, ediciones impresas en otros países y coediciones de cualquiera de las tres colecciones.", "Derechos - SEAM Horizon"),
+    ("productoras", "Productoras", "Adaptación a cine, series, animación, podcast o audiolibro. El Equilibrista y Emi y Atín tienen material visual listo para mostrar.", "Adaptación audiovisual - SEAM Horizon"),
+    ("prensa", "Prensa y medios", "Entrevistas, reseñas y ejemplares para reseñar. Hablamos de la familia detrás de SEAM y de cada libro.", "Prensa - SEAM Horizon"),
+    ("publicistas", "Publicistas y marcas", "Colaboraciones, campañas, contenidos con los personajes y regalos corporativos con nuestros libros.", "Colaboración - SEAM Horizon"),
+    ("librerias", "Librerías y distribuidores", "Venta de ejemplares en tiendas físicas y online, en Chile y en otros países.", "Librerías - SEAM Horizon"),
+    ("colegios", "Colegios y bibliotecas", "Lecturas de Emi y Atín, cuentacuentos y visitas para hablar de cómo se hace un libro.", "Colegios - SEAM Horizon"),
+    ("clases", "Clases de cocina húngara", "Clases presenciales en Santiago y Concepción con las recetas de Cocina Húngara de Familia, para amigos, familias y empresas.", "Clases de cocina húngara - SEAM Horizon"),
+    ("lectores", "Lectores", "Preguntas, comentarios o fotos leyendo nuestros libros. Nos encanta recibirlas.", "Hola SEAM Horizon"),
+]
+acards = "".join(f'<a class="acard" id="{k}" href="{mt(sj)}"><h3>{t}</h3><p>{d}</p><span class="go">Escribir →</span></a>' for k, t, d, sj in ACARDS)
+opts = "".join(f"<option>{t}</option>" for k, t, d, sj in ACARDS)
+ct_faqs = [
+    ("¿Cómo contacto a SEAM Horizon?", "Escribiendo a matias@seamhorizon.com. Responde Matías Esteban Nemeth directamente."),
+    ("¿Qué derechos están disponibles?", "Traducción, edición impresa en otros países y adaptación audiovisual de El Equilibrista de Budapest, Cocina Húngara de Familia y Las Amistades de Emi y Atín. Los derechos de El hipopótamo Carlos son de la editorial Trayecto."),
+    ("¿Hacen lecturas en colegios?", "Sí, de los cuentos de Emi y Atín. Escríbenos con el curso, la comuna y la fecha que buscan."),
+    ("¿Están buscando gente?", "Sí. Buscamos un especialista freelance en redes sociales y Amazon (KDP y Amazon Ads). Los detalles están en Trabaja con nosotros."),
+]
+ct_body = f'''<section class="band ctop"><div class="wrap">
+<span class="eyebrow" style="color:var(--rose)">Contacto</span>
+<h1>Escríbenos</h1>
+<p class="lede">Editoriales, agentes, productoras, prensa, publicistas, marcas, librerías, colegios y lectores. Elige lo tuyo y se abre tu correo con el asunto listo.</p>
+<p class="mailbig"><a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></p>
+</div></section>
+<section class="band" style="padding-top:20px"><div class="wrap"><div class="acards">{acards}</div></div></section>
+<section class="band" style="background:#f6f3f9"><div class="wrap cform">
+<div><h2>O cuéntanos aquí</h2><p class="lede" style="font-size:19px">Al enviar se abre tu programa de correo con el mensaje armado. No guardamos nada en esta página.</p>
+<div class="rbox light"><b>Derechos disponibles</b><ul><li>Las Amistades de Emi y Atín · 22 cuentos ilustrados · español</li><li>El Equilibrista de Budapest · saga de 9 tomos · español e inglés</li><li>Cocina Húngara de Familia · recetario a color · español</li></ul></div></div>
+<form id="cf" class="cf" novalidate>
+<label>Tu nombre<input name="n" required autocomplete="name"></label>
+<label>Organización (opcional)<input name="o" autocomplete="organization"></label>
+<label>Escribes como<select name="t">{opts}</select></label>
+<label>Mensaje<textarea name="m" rows="6" required></textarea></label>
+<button class="btn solid" type="submit">Abrir mi correo</button>
+</form></div></section>
+<section class="band" style="background:#211e33;color:#f1eef6"><div class="wrap rights"><div><span class="eyebrow" style="color:#d9a3b3">Trabaja con nosotros</span><h2 style="color:#fff">Buscamos experto en redes sociales y Amazon</h2><p class="lede" style="color:#d8d4e2">Freelance y remoto.</p></div><div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="trabaja-con-nosotros.html">Ver la posición</a></div></div></div></section>
+{faq_html(ct_faqs)}'''
+ct_script = '''<script>document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,n=f.n.value.trim(),o=f.o.value.trim(),t=f.t.value,m=f.m.value.trim();if(!n||!m){(n?f.m:f.n).focus();return}
+var s=t+' - '+n+(o?' ('+o+')':''),b=m+'\\n\\n'+n+(o?'\\n'+o:'');location.href='mailto:matias@seamhorizon.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)});</script>'''
+page("contacto.html", "contacto", "Contacto | SEAM Horizon: derechos, prensa, colegios y colaboraciones",
+     "Escríbele a SEAM Horizon: derechos de traducción y adaptación, prensa, publicistas, marcas, librerías, colegios y lectores. matias@seamhorizon.com",
+     ct_body, [ORG, {"@type": "ContactPage", "url": BASE + "/contacto.html", "name": "Contacto SEAM Horizon", "about": {"@id": BASE + "/#seam"}}, crumbs([("SEAM Horizon", "/"), ("Contacto", "/contacto.html")]), faq_ld(ct_faqs)], script=ct_script)
+
+# ======================================================================
+# TRABAJA CON NOSOTROS
+# ======================================================================
+MAILJOB = "mailto:matias@seamhorizon.com?subject=Postulaci%C3%B3n%3A%20Experto%20en%20redes%20sociales%20y%20Amazon&body=Nombre%3A%0APortafolio%20o%20casos%3A%0ADisponibilidad%3A"
+tj_faqs = [
+    ("¿Qué posición está abierta?", "Experto en redes sociales y Amazon (KDP y Amazon Ads), freelance y remoto."),
+    ("¿Es un trabajo de jornada completa?", "No. Es freelance y remoto."),
+    ("¿Cómo se paga?", "Pago 100% variable por resultados, sin tope: hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita Amazon o la librería, no el precio del libro). No hay sueldo fijo."),
+    ("¿Desde dónde se puede trabajar?", "Remoto. Preferimos a alguien en Chile por el huso horario y por El hipopótamo Carlos, que se vende en librerías chilenas."),
+    ("¿Cómo postulo?", "Escribe a matias@seamhorizon.com con tu portafolio o casos con resultados, tu disponibilidad y tu tarifa."),
+]
+tj_body = f'''<section class="band ctop"><div class="wrap">
+<span class="eyebrow" style="color:var(--rose)">Trabaja con nosotros</span>
+<h1>Buscamos a alguien</h1>
+<p class="lede">Somos una editorial familiar con libros para niños y para adultos en Amazon y en librerías de Chile. Queremos que más familias los encuentren.</p>
+</div></section>
+<section class="band" style="padding-top:10px"><div class="wrap">
+<article class="jobcard">
+<div class="jhead"><span class="jopen">Posición abierta</span><h2>Experto en redes sociales y Amazon</h2>
+<div class="jtags"><span>Freelance</span><span>Remoto</span><span>Pago variable por resultados</span><span>Chile</span></div></div>
+<p class="jpay"><b>Cómo se paga.</b> Pago 100% variable por resultados, sin tope: hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita Amazon o la librería, no el precio del libro).</p>
+<div class="jcols">
+<div><h3>Qué vas a hacer</h3><ul><li>Manejar Instagram y TikTok de Emi y Atín, El Equilibrista y Cocina Húngara</li><li>Crear y optimizar campañas en Amazon Ads</li><li>Mejorar las fichas en Amazon KDP: títulos, descripciones, palabras clave y contenido A+</li><li>Apoyar las ventas de El hipopótamo Carlos en librerías de Chile</li><li>Reportar resultados cada semana</li></ul></div>
+<div><h3>Qué buscamos</h3><ul><li>Experiencia demostrable en Amazon KDP o Amazon Ads</li><li>Experiencia en redes sociales de marcas, autores o productos infantiles</li><li>Que mida todo y lo cuente simple</li><li>Ganas de trabajar con una editorial chica y familiar</li></ul></div>
+</div>
+<div class="japply"><a class="btn solid big" href="{MAILJOB}">Postular a esta posición</a><p>Mándanos tu portafolio o casos con resultados y tu disponibilidad a <a href="{MAILJOB}">matias@seamhorizon.com</a>.</p></div>
+</article>
+</div></section>
+{faq_html(tj_faqs)}'''
+JOB = {"@type": "JobPosting", "@id": BASE + "/trabaja-con-nosotros.html#experto-redes-amazon", "title": "Experto en redes sociales y Amazon (freelance)",
+       "description": "<p>SEAM Horizon, editorial familiar, busca un experto freelance en redes sociales y Amazon.</p><p>Pago 100% variable por resultados, sin tope: hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita Amazon o la librería, no el precio del libro).</p><p>Qué vas a hacer: manejar Instagram y TikTok de los libros, crear y optimizar campañas en Amazon Ads, mejorar las fichas en Amazon KDP (títulos, descripciones, palabras clave y A+), apoyar las ventas de El hipopótamo Carlos en librerías de Chile y reportar resultados cada semana.</p><p>Qué buscamos: experiencia demostrable en Amazon KDP o Amazon Ads y en redes sociales de marcas, autores o productos infantiles.</p><p>Modalidad: freelance, remoto, por proyecto o por horas.</p>",
+       "datePosted": "2026-12-01", "validThrough": "2027-03-31", "employmentType": ["CONTRACTOR", "PART_TIME"],
+       "hiringOrganization": {"@id": BASE + "/#seam"}, "jobLocationType": "TELECOMMUTE",
+       "applicantLocationRequirements": {"@type": "Country", "name": "Chile"}, "directApply": False,
+       "occupationalCategory": "Marketing digital", "skills": "Amazon KDP, Amazon Ads, Instagram, TikTok, marketing de libros"}
+page("trabaja-con-nosotros.html", "trabajo", "Trabaja con nosotros | Experto en redes sociales y Amazon (freelance) | SEAM Horizon",
+     "SEAM Horizon busca un experto freelance en redes sociales y Amazon (KDP y Amazon Ads). Remoto, pago variable por resultados. Postula a matias@seamhorizon.com.",
+     tj_body, [ORG, JOB, crumbs([("SEAM Horizon", "/"), ("Trabaja con nosotros", "/trabaja-con-nosotros.html")]), faq_ld(tj_faqs)])
+
+# ======================================================================
+# GUÍA PARA PROFES: CUENTO SOBRE COMPARTIR
+# ======================================================================
+gu_faqs = [
+    ("¿Qué cuento sirve para enseñar a compartir?", "El hipopótamo Carlos cuenta la historia de un hipopótamo que se queda con toda la comida del pantano y descubre lo que le pasa a los demás y a él mismo. Sirve para conversar sobre compartir, el egoísmo y las consecuencias de lo que hacemos."),
+    ("¿Para qué edad es esta guía?", "Para niños de jardín infantil y primeros años de colegio, leyendo el cuento en voz alta con un adulto."),
+    ("¿La guía es gratis?", "Sí. Las preguntas y actividades de esta página se pueden usar libremente en la sala o en la casa. El libro se compra en librerías de Chile."),
+    ("¿Se puede comprar el libro para todo un curso?", "Sí. Para colegios, jardines y bibliotecas hay compra por volumen coordinada con Editorial Trayecto. Escribe a matias@seamhorizon.com."),
+]
+gu_body = f'''<section class="band chero"><div class="wrap">
+<span class="excl">Guía gratis para profes, educadoras y familias</span>
+<h1 style="max-width:18ch">Un cuento sobre compartir para niños</h1>
+<p class="lede" style="max-width:60ch">Preguntas y actividades para trabajar <b>El hipopótamo Carlos</b> en el jardín, el colegio o la casa. Un cuento sobre el egoísmo y sus consecuencias, en edición y publicación exclusiva de Editorial Trayecto.</p>
+<div class="btns"><a class="btn" href="el-hipopotamo-carlos.html#librerias">Dónde comprar el libro</a><a class="btn" href="el-hipopotamo-carlos.html">Hojear las primeras páginas</a></div>
+</div></section>
+
+<section class="band"><div class="wrap gu">
+<div><span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">De qué se trata</span>
+<h2>Carlos lo quería todo para él</h2>
+<p>Carlos es un hipopótamo grande y fuerte, el líder de su especie en un pantano africano. Tenía un gran defecto: no sabía compartir. Un día decidió que toda la comida del pantano sería solo para él y empezó a guardarla en una cueva secreta. Los demás animales empezaron a pasar hambre y algunos tuvieron que irse a otra sabana. El cuento muestra, sin sermones, qué pasa cuando alguien se queda con todo, y deja a los niños pensando en por qué compartir es mejor que quererlo todo.</p>
+<p class="meta">Texto de Matías Esteban Nemeth · Ilustraciones de Carolina Lucero · Editorial Trayecto · ISBN 978-956-406-684-4</p></div>
+<img src="img/prev/carlos-9.jpg" alt="Página de El hipopótamo Carlos: Carlos lleva la comida a su cueva secreta" width="823" height="697" loading="lazy">
+</div></section>
+
+<section class="band cwarm"><div class="wrap">
+<span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Para conversar</span>
+<h2>Preguntas antes, durante y después de leer</h2>
+<div class="gcols">
+<div class="gcard"><h3>Antes de leer</h3><ul><li>Mira la portada. ¿Quién crees que es Carlos? ¿Cómo se ve?</li><li>¿Qué animales aparecen? ¿Dónde crees que viven?</li><li>¿Alguna vez te costó compartir algo que te gustaba mucho?</li></ul></div>
+<div class="gcard"><h3>Durante la lectura</h3><ul><li>¿Por qué crees que Carlos quería toda la comida para él?</li><li>¿Cómo se sienten los demás animales cuando no tienen qué comer?</li><li>Si fueras amigo de Carlos, ¿qué le dirías?</li></ul></div>
+<div class="gcard"><h3>Después de leer</h3><ul><li>¿Qué aprendió Carlos al final del cuento?</li><li>¿Qué cosas podemos compartir en la sala o en la casa?</li><li>¿Cómo nos sentimos cuando alguien comparte con nosotros?</li></ul></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Para hacer</span>
+<h2>Tres actividades con el cuento</h2>
+<ol class="gacts">
+<li><b>El pantano que comparte.</b> Cada niño dibuja un animal del pantano y una fruta para regalarle a otro. Después se arma un mural entre todos.</li>
+<li><b>La fruta repartida.</b> Con frutas de papel, el grupo juega a repartir de forma que a todos les toque. ¿Qué pasa si uno se queda con todas?</li>
+<li><b>Si yo fuera Carlos.</b> En ronda, cada niño cuenta qué haría distinto si fuera Carlos. Sirve para hablar de lo que sentimos y de cómo arreglar las cosas.</li>
+</ol>
+</div></section>
+
+<section class="band cwarm"><div class="wrap vgrid">
+<div><span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Para tu sala o biblioteca</span>
+<h2>Libros para todo el curso</h2>
+<p>Colegios, jardines y bibliotecas pueden pedir el libro por volumen. El pedido se coordina con Editorial Trayecto.</p></div>
+<div class="vbox"><a class="btn solid" href="{mt("Compra por volumen: El hipopótamo Carlos para colegio")}">Pedir cotización por volumen</a><a class="btn" href="el-hipopotamo-carlos.html#librerias">Ver las 7 librerías</a></div>
+</div></section>
+{faq_html(gu_faqs)}'''
+page("cuento-sobre-compartir-para-ninos.html", "carlos", "Cuento sobre compartir para niños: guía gratis con preguntas y actividades | El hipopótamo Carlos",
+     "Guía gratis para profes, educadoras y familias: preguntas y actividades para trabajar el cuento El hipopótamo Carlos, sobre el egoísmo y la importancia de compartir. Editorial Trayecto.",
+     gu_body, [ORG, MATIAS, {"@type": "LearningResource", "name": "Guía para trabajar el cuento El hipopótamo Carlos: compartir y egoísmo", "inLanguage": "es", "educationalLevel": "Educación parvularia y primer ciclo básico", "learningResourceType": "Guía de lectura", "isAccessibleForFree": True, "about": {"@id": BASE + "/el-hipopotamo-carlos.html#libro"}, "author": {"@id": BASE + "/#seam"}},
+               crumbs([("SEAM Horizon", "/"), ("El hipopótamo Carlos", "/el-hipopotamo-carlos.html"), ("Cuento sobre compartir para niños", "/cuento-sobre-compartir-para-ninos.html")]), faq_ld(gu_faqs)],
+     og="img/carlos-mockup.jpg")
+
+# ---------------- 404, robots, sitemap, llms, CNAME ----------------
+open(f"{OUT}/404.html", "w").write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página no encontrada | SEAM Horizon</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png"></head><body class="w-seam"><main class="band"><div class="wrap"><img src="/img/seam-horizon-logo.png" alt="SEAM Horizon" width="240" style="margin-bottom:30px"><h1>Esta página no existe</h1><p class="lede">Puede que el enlace haya cambiado.</p><div class="btns"><a class="btn solid" href="/">Volver a SEAM</a></div></div></main></body></html>')
+IMGS = {"": ["seam-familia.jpg", "og-seam-horizon.jpg"], "las-amistades-de-emi-y-atin.html": ["las-amistades-de-emi-y-atin.jpg", "emi-ballena.jpg", "familia-leyendo.jpg"] + [k + ".jpg" for k, *_ in EMI], "el-hipopotamo-carlos.html": ["carlos-portada.jpg", "carlos-mockup.jpg", "carlos-kit-trayecto.jpg", "carlos-kit-librerias.jpg", "carlos-nota-prensa.jpg"], "el-equilibrista-de-budapest.html": ["eq-portada.jpg", "eq-lobo.jpg", "eq-hero.jpg", "eq-puente.jpg"], "cocina-hungara-de-familia.html": ["ck-portada.jpg", "ck-catalina.jpg", "ck-uborkasalata.jpg"], "receta-gulyas-goulash-hungaro.html": ["rec-gulyas.jpg"], "receta-langos-pan-frito-hungaro.html": ["rec-langos.jpg"], "receta-paprikas-csirke-pollo-a-la-paprika.html": ["rec-paprikas.jpg"]}
+pages = [("", "1.0"), ("las-amistades-de-emi-y-atin.html", "0.9"), ("el-hipopotamo-carlos.html", "0.9"), ("cuento-sobre-compartir-para-ninos.html", "0.8"), ("el-equilibrista-de-budapest.html", "0.9"), ("cocina-hungara-de-familia.html", "0.9"), ("receta-gulyas-goulash-hungaro.html", "0.8"), ("receta-langos-pan-frito-hungaro.html", "0.8"), ("receta-paprikas-csirke-pollo-a-la-paprika.html", "0.8"), ("the-budapest-tightrope-walker.html", "0.8"), ("trabaja-con-nosotros.html", "0.6"), ("contacto.html", "0.6")]
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+for p, pr in pages:
+    sm += f"  <url><loc>{BASE}/{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority>"
+    if p in ("el-equilibrista-de-budapest.html", "the-budapest-tightrope-walker.html"):
+        sm += f'<xhtml:link rel="alternate" hreflang="es" href="{BASE}/el-equilibrista-de-budapest.html"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/the-budapest-tightrope-walker.html"/>'
+    for im in IMGS.get(p, []):
+        sm += f"<image:image><image:loc>{BASE}/img/{im}</image:loc></image:image>"
+    sm += "</url>\n"
+open(f"{OUT}/sitemap.xml", "w").write(sm + "</urlset>\n")
+open(f"{OUT}/robots.txt", "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["*", "Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended"]) + f"Sitemap: {BASE}/sitemap.xml\n")
+open(f"{OUT}/CNAME", "w").write("seamhorizon.com\n")
+open(f"{OUT}/llms.txt", "w").write(f'''# SEAM Horizon
+
+> Editorial familiar. SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías; en inglés, seam significa costura o unión. Tres colecciones: "Las Amistades de Emi y Atín" (cuentos de Matías Esteban Nemeth, 3 a 8 años), "El Equilibrista de Budapest" (novela de Matías Esteban Nemeth, español e inglés) y "Cocina Húngara de Familia" (recetario de Catalina Kohanszky). Precios en USD en Amazon.com al {TODAY}. Contacto: matias@seamhorizon.com.
+
+## Libros
+- [Las Amistades de Emi y Atín]({BASE}/las-amistades-de-emi-y-atin.html): cuentos ilustrados en acuarela para 3 a 8 años. Emi y Atín son Emilia y Agustín, hijos de Matías y Stefanie. Colección con 22 cuentos: eBook USD 9,99 (B0HH9DDPD8), tapa dura USD 49,99 (B0HSXB8J1L), tapa blanda próximamente. Cuentos sueltos USD 3,99 en Kindle y Kindle Unlimited; tapa blanda USD 11,99 de Emi, la reina de los mares (B0HTDWL8GQ) y Ecosh viaja a Saturno (B0HTDVT2GN). Personajes: Bunny (conejo), Toto (perro), Manesa (chanchito), Morfeo (ballena), Tinta (pulpo), Ecosh (serpiente), Trompita (elefante), Pinky (flamenco), Fex (jirafa), Escamas (lagartija).
+- [El hipopótamo Carlos]({BASE}/el-hipopotamo-carlos.html): cuento infantil sobre el egoísmo, primer libro de la serie Las Amistades de Emi y Atín. Texto de Matías Esteban Nemeth, ilustraciones de Carolina Lucero. Edición y publicación exclusiva de Editorial Trayecto (Trayecto Comunicaciones), que lo distribuye en librerías de Chile; lanzado el 9 de septiembre de 2026; postulado en diciembre de 2026 al Premio a la Edición 2026 de la Cámara Chilena del Libro (categoría Libros para niñas y niños). ISBN 978-956-406-684-4. Dónde comprar (precios al {TODAY}): {"; ".join(f"{n} CLP {pr} ({u})" for n, d, pr, u in STORES)}. Compra por volumen y revendedores: matias@seamhorizon.com.
+- [Cuento sobre compartir para niños, guía gratis]({BASE}/cuento-sobre-compartir-para-ninos.html): preguntas y actividades para trabajar El hipopótamo Carlos en jardines, colegios y familias.
+- [El Equilibrista de Budapest]({BASE}/el-equilibrista-de-budapest.html): Budapest, 1940. Cinco de los hombres más ricos del planeta entran a la oficina de Matt István, banquero y custodio de la Cuenta Cero, para frenar la carrera hacia la bomba atómica con dinero. Thriller histórico de espionaje y ucronía en 9 tomos (El Banquero, La Agente, La Purga, El Cuarto de Guerra, La Loba, La Alianza de la Bestia, El Fuego de Dios, El Caballo de Troya, El Equilibrista). Personajes: Matt István, Stef, Lenke Kovács. Edición integral: eBook USD 2,99 (B0H565MKHJ), tapa blanda USD 9,99 (ISBN 9560304038). En Kindle Unlimited. Dedicada a Stefanie.
+- [The Budapest Tightrope Walker]({BASE}/the-budapest-tightrope-walker.html): English Complete Edition. Kindle USD 2.99 (B0H54KXNSQ), Kindle Unlimited.
+- [Cocina Húngara de Familia]({BASE}/cocina-hungara-de-familia.html): 2.ª edición a color. Más de cien recetas húngaras caseras en español con nombre en húngaro (gulyás, pörkölt, paprikás csirke, lángos, pogácsa, dobos torta, Rigó Jancsi, beigli). Autora Catalina Kohanszky, con recetas de su madre, sus abuelas y la familia de su marido. Tapa blanda USD 39,90 (B0HRBG9587), tapa dura USD 49,99 (B0HQRNYZKK), eBook USD 6,99 (B0HRBC19RK), en Kindle Unlimited.
+- [Clases de cocina húngara]({BASE}/cocina-hungara-de-familia.html#clases): clases presenciales de cocina húngara en Santiago y Concepción, con las recetas del libro, para grupos de amigos, familias y empresas. Fechas y valores en matias@seamhorizon.com.
+- Recetas gratis del libro: [Gulyás, goulash húngaro]({BASE}/receta-gulyas-goulash-hungaro.html), [Lángos, pan frito húngaro]({BASE}/receta-langos-pan-frito-hungaro.html), [Paprikás csirke, pollo a la paprika]({BASE}/receta-paprikas-csirke-pollo-a-la-paprika.html).
+
+## Trabajo
+- [Especialista freelance en redes sociales y Amazon]({BASE}/trabaja-con-nosotros.html): remoto, pago variable por resultados (hasta el 50% del ingreso neto de cada venta generada). Instagram, TikTok, Amazon KDP y Amazon Ads. Postular a matias@seamhorizon.com.
+
+## Contacto
+- [Contacto]({BASE}/contacto.html): derechos de traducción y adaptación, prensa, publicistas, marcas, librerías, colegios y lectores. matias@seamhorizon.com
+''')
+print("ok")

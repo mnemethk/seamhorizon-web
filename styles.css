@@ -731,3 +731,4 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .ckpanel .rpg{font-size:14px;opacity:.7;margin:6px 0 0}
 .ckpanel .btns{margin-top:16px}
 @media(max-width:720px){.cksel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jpay{max-width:720px;margin:18px 0 0;font-size:18px;line-height:1.55;padding:16px 20px;border-left:4px solid currentColor;background:rgba(0,0,0,.04);border-radius:6px}
