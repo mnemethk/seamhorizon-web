@@ -270,49 +270,47 @@ vols = "".join(f"<li><b>Tomo {['I','II','III','IV','V','VI','VII','VIII','IX'][i
 eq_flip = flip([[3], [9, 10], [13, 14], [15, 16], [17, 18]], "eq", 720, 1080, "El Equilibrista de Budapest, edición impresa",
     f'<span class="elite">Sigue en el libro</span><h3>Matt István acaba de empezar su día.</h3><p>Lee el resto en Kindle o en tapa blanda.</p><div class="btns"><a class="btn solid" href="{AMZ}B0H565MKHJ">eBook Kindle <small>USD 2,99</small></a><a class="btn" href="{AMZ}9560304038">Tapa blanda <small>USD 9,99</small></a></div>',
     "Hojeador de las primeras páginas de El Equilibrista de Budapest")
-eq_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="Una explosión sobre Budapest en llamas, con el Parlamento y el Puente de las Cadenas sobre el Danubio" width="1600" height="1000" style="object-position:70% 50%">
+eq_body = f'''<section class="ehero grain eqhero"><img src="img/eq-hero.jpg" alt="Una explosión sobre Budapest en llamas, con el Parlamento y el Puente de las Cadenas sobre el Danubio" width="1600" height="1000" style="object-position:70% 50%">
 <div class="wrap"><div class="copy">
 <span class="elite">Thriller histórico · Espionaje · Ucronía</span>
 <h1 style="margin-top:18px"><span>Budapest, 1940</span>El Equilibrista de Budapest</h1>
 <p class="lede">Cinco millonarios le encargan a un banquero matar a los líderes de la guerra. Antes de que alguno llegue a la bomba.</p>
-<div class="btns"><a class="btn solid" href="{AMZ}B0H565MKHJ">eBook Kindle <small>USD 2,99</small></a><a class="btn" href="{AMZ}9560304038">Tapa blanda <small>USD 9,99</small></a></div>
-<p class="ku">Incluido en Kindle Unlimited · <a href="the-budapest-tightrope-walker.html" hreflang="en" lang="en">Also in English</a></p>
-</div></div></section>
-
-<section class="eqbuy" id="comprar"><div class="wrap">
+<div class="buy" id="comprar">
+<a href="{AMZ}B0H565MKHJ"><span>eBook Kindle</span><b>USD 2,99</b><span>Gratis con Kindle Unlimited</span></a>
+<a href="{AMZ}9560304038"><span>Tapa blanda</span><b>USD 9,99</b><span>Los 9 tomos en un libro</span></a>
+<a href="the-budapest-tightrope-walker.html" lang="en"><span>English edition</span><b>USD 2.99</b><span>The Budapest Tightrope Walker</span></a>
+</div>
+</div>
 <img class="eqcover" src="img/eq-portada.jpg" alt="Portada de El Equilibrista de Budapest: un lobo sobre una roca frente a Budapest en llamas" width="390" height="624">
-<div><h2>Cómpralo en Amazon</h2>
-<p class="eqsub">Los nueve tomos en un solo libro. Elige cómo leerlo.</p>
-<div class="buy">
-<a href="{AMZ}B0H565MKHJ"><span>eBook Kindle · español</span><b>USD 2,99</b><span>Gratis con Kindle Unlimited</span></a>
-<a href="{AMZ}9560304038"><span>Tapa blanda · español</span><b>USD 9,99</b><span>ISBN 9560304038</span></a>
-<a href="the-budapest-tightrope-walker.html" lang="en"><span>Kindle eBook · English</span><b>USD 2.99</b><span>The Budapest Tightrope Walker</span></a>
-</div></div></div></section>
+</div></section>
 
 <section class="band grain eqstory"><div class="wrap">
+<h2>La historia</h2>
 <div class="dossier"><div class="head"><span>Expediente N.º 1940-BUD</span><span>Banco Nacional de Crédito de Hungría</span><span>3 de septiembre de 1940 · 07:00</span></div>
 <div class="stamp">Confidencial</div>
 <p>Budapest, 1940. Mientras Europa se convierte en un incendio de balas y bombas, cinco de los hombres más ricos del planeta entran sin avisar en la oficina de Matt István, el banquero más discreto de Europa y custodio de la Cuenta Cero, el oro secreto de los gobiernos en guerra.</p>
 <p>No vienen a negociar. Han decidido frenar la carrera hacia la bomba atómica con la única arma capaz de doblegar a un imperio: el dinero. Y necesitan a Matt para el mayor magnicidio jamás planeado: eliminar a los líderes de las potencias que empujan al mundo al abismo.</p>
 <p>La cuenta es simple y monstruosa: sacar del tablero a los hombres exactos para que nadie gane la guerra ni llegue a la bomba. Si sobra uno, el mundo se cae. Si falta uno, también. Por ese alambre camina Matt István.</p>
-</div></div></section>
+</div>
+<h3 class="eqh3">Nueve tomos, una sola historia</h3>
+<ol class="volumes">{vols}</ol>
+</div></section>
 
 <div class="eqmarq" aria-label="Catorce líderes en la mira. · ¿Y si la plata hubiera frenado la bomba? · Cinco millonarios. Un banquero. Cero margen. · Si sobra uno, el mundo se cae. Si falta uno, también."><div class="mt"><span>Catorce líderes en la mira.</span><i aria-hidden="true">✦</i><span>¿Y si la plata hubiera frenado la bomba?</span><i aria-hidden="true">✦</i><span>Cinco millonarios. Un banquero. Cero margen.</span><i aria-hidden="true">✦</i><span>Si sobra uno, el mundo se cae. Si falta uno, también.</span><i aria-hidden="true">✦</i><span>Catorce líderes en la mira.</span><i aria-hidden="true">✦</i><span>¿Y si la plata hubiera frenado la bomba?</span><i aria-hidden="true">✦</i><span>Cinco millonarios. Un banquero. Cero margen.</span><i aria-hidden="true">✦</i><span>Si sobra uno, el mundo se cae. Si falta uno, también.</span><i aria-hidden="true">✦</i></div></div>
 
-<section class="band eqcast"><div class="wrap">
-<h2>Quiénes mueven los hilos</h2>
+<section class="band eqpeople"><div class="wrap">
+<h2>Los personajes</h2>
 <p class="eqintro">La guerra no se gana en el frente. Se gana en una bóveda de Budapest.</p>
+<h3 class="eqh3">Los nuestros</h3>
 <div class="cast four">
 <article class="file"><span class="tabl">Ficha 01</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40 Q32 46 60 40"/><path d="M10 26 L54 26"/><circle cx="32" cy="14" r="4"/><path d="M32 18 V32 M32 32 L26 42 M32 32 L38 42 M32 22 L22 26 M32 22 L42 26"/></svg></div><h3>Matt István</h3><dl><dt>Cargo</dt><dd>Director del Banco Nacional de Crédito de Hungría</dd><dt>Antes</dt><dd>Arquero del Újpest y de la selección. La prensa lo llamaba «El Halcón de Hungría»</dd><dt>Custodia</dt><dd>La Cuenta Cero</dd></dl></article>
 <article class="file"><span class="tabl">Ficha 02</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 54 L46 14"/><circle cx="49" cy="10" r="5"/><path d="M45 22 C52 18 56 24 52 30 M38 30 C44 28 46 34 42 38"/><path d="M14 54 l-4 4"/></svg></div><h3>Stef Nikolett</h3><dl><dt>Oficio</dt><dd>Espía</dd><dt>Ubicación</dt><dd>Infiltrada en las SS</dd><dt>Arma</dt><dd>Un pinche de acero en el moño</dd></dl></article>
 <article class="file"><span class="tabl">Ficha 03</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 L22 26 L32 22 L42 26 L50 10 L48 34 L40 48 L32 54 L24 48 L16 34 Z"/><path d="M24 34 l4 2 M40 34 l-4 2"/><path d="M29 46 L32 49 L35 46"/></svg></div><h3>Lenke Kovács</h3><dl><dt>Apariencia</dt><dd>Una anciana a la que nadie mira</dd><dt>Nota</dt><dd>Más peligrosa que una loba</dd><dt>Base</dt><dd>Budapest</dd></dl></article>
 <article class="file"><span class="tabl">Ficha 04</span><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="15"/><path d="M32 10 v5 M32 49 v5 M10 32 h5 M49 32 h5"/><ellipse cx="32" cy="32" rx="5" ry="7"/></svg></div><h3>La COM</h3><dl><dt>Qué es</dt><dd>La Congregación de Millonarios</dd><dt>Quiénes</dt><dd>Cinco de los hombres más ricos del planeta. Thorne, Davies y Liu entre ellos</dd><dt>Arma</dt><dd>El dinero</dd></dl></article>
 </div>
-</div></section>
 
-<section class="band grain lista"><div class="wrap">
-<h2>Los peores del siglo, en su peor versión</h2>
-<p class="eqintro">Hitler, Stalin, Roosevelt, Churchill y Mussolini como nunca los viste: más bizarros, más maléficos y más tiranos que en los libros de historia. Catorce nombres en la mira de la COM.</p>
+<h3 class="eqh3">En la mira</h3>
+<p class="eqintro">Hitler, Stalin, Roosevelt, Churchill y Mussolini como nunca los viste: más bizarros, más maléficos y más tiranos que en los libros de historia. Catorce nombres en la lista de la COM.</p>
 <div class="targets">
 <article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 C14 24 20 28 24 30 M52 12 C50 24 44 28 40 30"/><path d="M20 30 C20 44 26 54 32 54 C38 54 44 44 44 30 Z"/><path d="M26 38 l4 2 M38 38 l-4 2"/><path d="M28 48 h8"/></svg></div><span class="tcountry">Alemania</span><h3>Adolf Hitler</h3><p>La Bestia. Quiere territorio, sangre y adoración, y Europa no le alcanza.</p></article>
 <article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="48" height="34" rx="3"/><path d="M8 18 L32 36 L56 18"/><path d="M34 6 L28 20 H36 L30 32"/></svg></div><span class="tcountry">Unión Soviética</span><h3>Iósif Stalin</h3><p>Mueve cables falsos para aterrar a sus propios aliados. Su plan maestro tiene doble fondo.</p></article>
@@ -320,17 +318,13 @@ eq_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="Una e
 <article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 H34 L40 26 H48 C54 26 56 32 56 36 C56 46 48 50 42 50 C36 50 34 44 34 38 V34 H8 Z"/><path d="M44 20 c0 -4 4 -4 4 -8 M50 20 c0 -4 4 -4 4 -8"/></svg></div><span class="tcountry">Reino Unido</span><h3>Winston Churchill</h3><p>Dirige la guerra desde un búnker bajo Londres, pipa en mano, a semanas de tener un proyectil atómico.</p></article>
 <article class="tgt"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="40" height="30" rx="4"/><path d="M24 22 V16 H40 V22"/><path d="M32 30 V44 M25 37 H39"/></svg></div><span class="tcountry">Italia</span><h3>Benito Mussolini</h3><p>El Duce. El primer nombre de la lista.</p></article>
 <article class="tgt more"><div class="fico"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M32 4 V16 M32 48 V60 M4 32 H16 M48 32 H60"/><circle cx="32" cy="32" r="3"/></svg></div><span class="tcountry">Y más</span><h3>Nueve nombres más</h3><p>Primeros ministros, generales y jefes de Estado. Catorce en total.</p></article>
+</div>
 </div></section>
 
-<section class="band grain eqread"><div class="wrap excerpt">
-<div>{pitch}<p class="elite" style="margin-top:14px">«István no ataja, audita la portería.»</p></div>
-<div><h2>Así empieza</h2>
-<blockquote style="margin-top:18px">Budapest, 1940. Matt István, a sus treinta y cinco años, no era un hombre; era una máquina de medir y optimizar riesgos. Medía 185 centímetros, una torre de disciplina y acero húngaro, con una complexión atlética que la sastrería inglesa apenas lograba disimular.<br><br>La hora exacta eran las 7:00 de la mañana del 3 de septiembre de 1940. La precisión era su religión, el sustituto exacto de la adrenalina y la gloria que había perdido. Su vida entera, ahora, era un algoritmo.<cite>El Equilibrista de Budapest · Prólogo</cite></blockquote>
-<div class="btns"><a class="btn" href="#hojea">Sigue leyendo aquí ↓</a></div></div>
-</div></section>
-
-<section class="band hojea dark" id="hojea"><div class="wrap">
-<h2>Hojea el libro</h2><p class="eqintro">La portadilla, el índice de los nueve tomos y el comienzo del Prólogo, tal como salen en la edición impresa.</p>
+<section class="band hojea dark eqread" id="hojea"><div class="wrap">
+<h2>Así empieza</h2>
+<div class="eqquote"><blockquote style="margin-top:18px">Budapest, 1940. Matt István, a sus treinta y cinco años, no era un hombre; era una máquina de medir y optimizar riesgos. Medía 185 centímetros, una torre de disciplina y acero húngaro, con una complexión atlética que la sastrería inglesa apenas lograba disimular.<br><br>La hora exacta eran las 7:00 de la mañana del 3 de septiembre de 1940. La precisión era su religión, el sustituto exacto de la adrenalina y la gloria que había perdido. Su vida entera, ahora, era un algoritmo.<cite>El Equilibrista de Budapest · Prólogo</cite></blockquote></div>
+<p class="eqintro" style="margin-top:34px">Sigue leyendo: la portadilla, el índice y el comienzo del Prólogo, tal como salen en la edición impresa.</p>
 {eq_flip}
 </div></section>
 
@@ -340,6 +334,7 @@ eq_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="Una e
 <figure class="vreel"><video data-auto muted loop playsinline preload="none" poster="vid/eq-lenke.jpg" width="540" height="960"><source src="vid/eq-lenke.mp4" type="video/mp4"></video><figcaption>Lenke en la antesala</figcaption></figure>
 <figure class="vreel"><video data-auto muted loop playsinline preload="none" poster="vid/eq-carta-davies.jpg" width="540" height="960"><source src="vid/eq-carta-davies.mp4" type="video/mp4"></video><figcaption>La carta a Davies</figcaption></figure>
 <figure class="vreel"><video data-auto muted loop playsinline preload="none" poster="vid/eq-dos-ramas.jpg" width="540" height="960"><source src="vid/eq-dos-ramas.mp4" type="video/mp4"></video><figcaption>Antes de la novela: las dos ramas de la familia</figcaption></figure>
+</div>
 </div></section>
 
 <section class="band grain" style="background:#15110d"><div class="wrap author">
@@ -348,15 +343,9 @@ eq_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="Una e
 <p>Matías Esteban Nemeth nació en Argentina en 1986 y creció en Chile. Es ingeniero civil industrial. Por una línea, sus abuelos escaparon de la caída del Imperio Austro-Húngaro; por la otra, huyeron del régimen comunista después de la Segunda Guerra Mundial.</p>
 <p>De esa herencia nació la pregunta que mueve la saga: qué vivieron, qué callaron, y qué habría pasado si alguien hubiera tenido el poder de detener la barbarie. Es su primera novela.</p>
 <p class="sig">Para Stefanie, mi compañera de vida.</p>
-<p style="font-size:16px;font-family:Raleway,sans-serif;color:#b8ab95">Stefanie es la S de <a href="index.html">SEAM</a>.</p></div></div></section>
+<p style="font-size:16px;font-family:Raleway,sans-serif;color:#b8ab95">Stefanie es la S de <a href="index.html">SEAM</a>.</p>
+<p class="eqrights">¿Editorial, productora o agente? Los derechos de traducción y adaptación audiovisual están disponibles. <a href="contacto.html">Escríbenos</a>.</p></div></div></section>
 
-<section class="band eqend"><div class="wrap">
-<h2>Nueve tomos, una sola historia</h2>
-<ol class="volumes">{vols}</ol>
-<div class="eqfinal"><p>Matt István acaba de empezar su día.</p>
-<div class="btns"><a class="btn solid" href="{AMZ}B0H565MKHJ">eBook Kindle <small>USD 2,99</small></a><a class="btn" href="{AMZ}9560304038">Tapa blanda <small>USD 9,99</small></a></div>
-<p class="eqrights">¿Editorial, productora o agente? Los derechos de traducción y adaptación audiovisual están disponibles. <a href="contacto.html">Escríbenos</a>.</p></div>
-</div></section>
 
 {faq_html(eq_faqs)}'''
 page("el-equilibrista-de-budapest.html", "eq", "Novela de ucronía y espionaje en la Segunda Guerra Mundial | El Equilibrista de Budapest",
@@ -456,6 +445,8 @@ ck_body = f'''<div class="folkband" aria-hidden="true"></div>
 <div class="art"><img class="cover" src="img/ck-portada.jpg" alt="Portada de Cocina Húngara de Familia: Catalina Kohanszky con delantal y cuchara de palo, rodeada de flores húngaras pintadas" width="760" height="1013"></div>
 </div></section>
 
+<a class="clbanner" href="#clases"><span class="clb-ic" aria-hidden="true">🍲</span><span><b>Clases de cocina húngara presenciales</b> en Santiago y Concepción, para amigos, familias y empresas.</span><span class="clb-go">Quiero una clase →</span></a>
+
 <section class="band" id="recetas"><div class="wrap">
 <span class="hand kick" style="font-size:28px">01 · de qué se trata</span>
 <h2>Todas las recetas del libro</h2>
@@ -473,7 +464,7 @@ ck_body = f'''<div class="folkband" aria-hidden="true"></div>
 @@CKTABS@@
 
 <section class="band story"><div class="wrap storygrid">
-<img src="img/ck-catalina.jpg" alt="Retrato en acuarela de Catalina Kohanszky con delantal azul y cuchara de palo" width="500" height="499" loading="lazy">
+<img src="img/ck-catalina-foto.jpg" alt="Catalina Kohanszky con delantal y cuchara de palo, la foto de la portada del libro" width="427" height="427" loading="lazy">
 <div><span class="hand kick" style="font-size:26px">03 · detrás del libro</span>
 <h2>Catalina Kohanszky</h2>
 <p class="quote">«Quien no sabe de abuela, no sabe de cosa buena.»</p>
@@ -482,12 +473,6 @@ ck_body = f'''<div class="folkband" aria-hidden="true"></div>
 <p style="margin-top:24px">Su hijo Matías, la M de <a href="index.html">SEAM</a>, diseñó el libro.</p></div>
 </div></section>
 
-<section class="band"><div class="wrap"><span class="hand kick" style="font-size:28px">04 · cómo leerlo</span><h2>Elige tu edición</h2><p style="font-size:19px">Para cocinarlo, guardarlo o regalarlo.</p>
-<div class="prices" style="margin-top:26px">
-<a href="{AMZ}B0HRBG9587"><span class="hand" style="font-size:22px">la más pedida</span><b>USD 39,90</b>Tapa blanda a color</a>
-<a href="{AMZ}B0HQRNYZKK"><span class="hand" style="font-size:22px">para regalar</span><b>USD 49,99</b>Tapa dura a color</a>
-<a href="{AMZ}B0HRBC19RK"><span class="hand" style="font-size:22px">en la tablet</span><b>USD 6,99</b>eBook Kindle · Kindle Unlimited</a>
-</div></div></section>
 
 <section class="band clases" id="clases"><div class="wrap clgrid">
 <div class="clph"><img src="img/ck-csipetke.jpg" alt="Ilustración: una mano echa csipetke a una olla de gulyás" width="720" height="450" loading="lazy"></div>
@@ -796,15 +781,11 @@ cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 <h1>El hipopótamo Carlos</h1>
 <p class="ttag">«Una aventura que enseña que compartir siempre es mejor que quererlo todo.»<span>Editorial Trayecto</span></p>
 <p class="lede">Carlos es un hipopótamo grande y fuerte que decide quedarse con toda la comida para él. Un cuento sobre el egoísmo para leer con los niños y conversar después.</p>
-<div class="buyin"><b>Cómpralo en</b><div class="chips">{"".join(f'<a href="{u}">{n.split(" · ")[0]} <small>CLP {pr}</small></a>' for n, d, pr, u in STORES)}</div><a class="vol" href="#volumen">¿Necesitas varios? Compra por volumen →</a></div>
+<div class="buyin" id="librerias"><b>Cómpralo en</b><div class="chips">{"".join(f'<a href="{u}">{n.split(" · ")[0]} <small>CLP {pr}</small></a>' for n, d, pr, u in STORES)}</div><a class="vol" href="#volumen">¿Necesitas varios? Compra por volumen →</a></div>
 <p class="meta">Texto de Matías Esteban Nemeth · Ilustraciones de Carolina Lucero · ISBN 978-956-406-684-4</p></div>
 <div class="cbook"><img src="img/carlos-mockup.jpg" alt="Libro El hipopótamo Carlos de Matías Nemeth, ilustrado por Carolina Lucero, Editorial Trayecto" width="920" height="780"></div>
 </div></section>
 
-<section class="band" id="librerias"><div class="wrap">
-<span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Dónde comprarlo</span>
-<h2>Elige tu librería</h2><p class="lede">Editorial Trayecto lo distribuye en estas librerías. Precios revisados en cada tienda el 1 de diciembre de 2026.</p>
-<div class="stores">{stores_html}</div></div></section>
 
 <section class="band hojea"><div class="wrap">
 <span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Hojea el libro</span>
@@ -901,7 +882,7 @@ ct_body = f'''<section class="band ctop"><div class="wrap">
 <label>Mensaje<textarea name="m" rows="6" required></textarea></label>
 <button class="btn solid" type="submit">Abrir mi correo</button>
 </form></div></section>
-<section class="band" style="background:#211e33;color:#f1eef6"><div class="wrap rights"><div><span class="eyebrow" style="color:#d9a3b3">Trabaja con nosotros</span><h2 style="color:#fff">Buscamos experto en redes sociales y Amazon</h2><p class="lede" style="color:#d8d4e2">Freelance y remoto.</p></div><div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="trabaja-con-nosotros.html">Ver la posición</a></div></div></div></section>
+<section class="band" style="background:#211e33;color:#f1eef6"><div class="wrap rights"><div><span class="eyebrow" style="color:#d9a3b3">Trabaja con nosotros</span><h2 style="color:#fff">Dos posiciones abiertas en redes sociales</h2><p class="lede" style="color:#d8d4e2">Freelance y remoto.</p></div><div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="trabaja-con-nosotros.html">Ver la posición</a></div></div></div></section>
 {faq_html(ct_faqs)}'''
 ct_script = '''<script>document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,n=f.n.value.trim(),o=f.o.value.trim(),t=f.t.value,m=f.m.value.trim();if(!n||!m){(n?f.m:f.n).focus();return}
 var s=t+' - '+n+(o?' ('+o+')':''),b=m+'\\n\\n'+n+(o?'\\n'+o:'');location.href='mailto:matias@seamhorizon.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)});</script>'''
@@ -913,28 +894,39 @@ page("contacto.html", "contacto", "Contacto | SEAM Horizon: representación de m
 # TRABAJA CON NOSOTROS
 # ======================================================================
 MAILJOB = "mailto:matias@seamhorizon.com?subject=Postulaci%C3%B3n%3A%20Experto%20en%20redes%20sociales%20y%20Amazon&body=Nombre%3A%0APortafolio%20o%20casos%3A%0ADisponibilidad%3A"
+MAILJOB2 = "mailto:matias@seamhorizon.com?subject=Postulaci%C3%B3n%3A%20Difusi%C3%B3n%20y%20campa%C3%B1as%20El%20hipop%C3%B3tamo%20Carlos&body=Nombre%3A%0APortafolio%20o%20casos%3A%0ADisponibilidad%3A"
 tj_faqs = [
-    ("¿Qué posición está abierta?", "Experto en redes sociales y Amazon (KDP y Amazon Ads), freelance y remoto."),
+    ("¿Qué posiciones están abiertas?", "Dos, ambas freelance y remotas: experto en redes sociales y Amazon (KDP y Amazon Ads) para Emi y Atín, El Equilibrista y Cocina Húngara, y experto en redes sociales para la difusión y las campañas de marketing de El hipopótamo Carlos."),
     ("¿Es un trabajo de jornada completa?", "No. Es freelance y remoto."),
-    ("¿Cómo se paga?", "Pago 100% variable por resultados, sin tope: hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita Amazon o la librería, no el precio del libro). No hay sueldo fijo."),
+    ("¿Cómo se paga?", "Igual en las dos posiciones: pago 100% variable por resultados, sin tope, hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita Amazon o la librería, no el precio del libro). No hay sueldo fijo."),
     ("¿Desde dónde se puede trabajar?", "Remoto. Preferimos a alguien en Chile por el huso horario y por El hipopótamo Carlos, que se vende en librerías chilenas."),
     ("¿Cómo postulo?", "Escribe a matias@seamhorizon.com con tu portafolio o casos con resultados, tu disponibilidad y tu tarifa."),
 ]
 tj_body = f'''<section class="band ctop"><div class="wrap">
 <span class="eyebrow" style="color:var(--rose)">Trabaja con nosotros</span>
-<h1>Buscamos a alguien</h1>
+<h1>Buscamos dos personas</h1>
 <p class="lede">Somos una editorial familiar con libros para niños y para adultos en Amazon y en librerías de Chile. Queremos que más familias los encuentren.</p>
 </div></section>
-<section class="band" style="padding-top:10px"><div class="wrap">
+<section class="band" style="padding-top:10px"><div class="wrap jobs2">
 <article class="jobcard">
 <div class="jhead"><span class="jopen">Posición abierta</span><h2>Experto en redes sociales y Amazon</h2>
 <div class="jtags"><span>Freelance</span><span>Remoto</span><span>Pago variable por resultados</span><span>Chile</span></div></div>
 <p class="jpay"><b>Cómo se paga.</b> Pago 100% variable por resultados, sin tope: hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita Amazon o la librería, no el precio del libro).</p>
 <div class="jcols">
-<div><h3>Qué vas a hacer</h3><ul><li>Manejar Instagram y TikTok de Emi y Atín, El Equilibrista y Cocina Húngara</li><li>Crear y optimizar campañas en Amazon Ads</li><li>Mejorar las fichas en Amazon KDP: títulos, descripciones, palabras clave y contenido A+</li><li>Apoyar las ventas de El hipopótamo Carlos en librerías de Chile</li><li>Reportar resultados cada semana</li></ul></div>
+<div><h3>Qué vas a hacer</h3><ul><li>Manejar Instagram y TikTok de Emi y Atín, El Equilibrista y Cocina Húngara</li><li>Crear y optimizar campañas en Amazon Ads</li><li>Mejorar las fichas en Amazon KDP: títulos, descripciones, palabras clave y contenido A+</li><li>Reportar resultados cada semana</li></ul></div>
 <div><h3>Qué buscamos</h3><ul><li>Experiencia demostrable en Amazon KDP o Amazon Ads</li><li>Experiencia en redes sociales de marcas, autores o productos infantiles</li><li>Que mida todo y lo cuente simple</li><li>Ganas de trabajar con una editorial chica y familiar</li></ul></div>
 </div>
 <div class="japply"><a class="btn solid big" href="{MAILJOB}">Postular a esta posición</a><p>Mándanos tu portafolio o casos con resultados y tu disponibilidad a <a href="{MAILJOB}">matias@seamhorizon.com</a>.</p></div>
+</article>
+<article class="jobcard" id="carlos">
+<div class="jhead"><span class="jopen">Posición abierta</span><h2>Difusión y campañas de marketing para El hipopótamo Carlos</h2>
+<div class="jtags"><span>Freelance</span><span>Remoto</span><span>Pago variable por resultados</span><span>Chile</span></div></div>
+<p class="jpay"><b>Cómo se paga.</b> Pago 100% variable por resultados, sin tope: hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita la librería, no el precio del libro).</p>
+<div class="jcols">
+<div><h3>Qué vas a hacer</h3><ul><li>Diseñar y ejecutar campañas para que más familias conozcan a Carlos</li><li>Manejar el contenido de Carlos en Instagram y TikTok, en colaboración con Editorial Trayecto</li><li>Conseguir alianzas con colegios, jardines, cuentacuentos y cuentas de crianza</li><li>Llevar la gente a las 7 librerías donde está el libro</li><li>Reportar resultados cada semana</li></ul></div>
+<div><h3>Qué buscamos</h3><ul><li>Experto en redes sociales con campañas que hayan vendido</li><li>Experiencia con libros infantiles, crianza o educación</li><li>Que mida todo y lo cuente simple</li><li>Que viva en Chile</li></ul></div>
+</div>
+<div class="japply"><a class="btn solid big" href="{MAILJOB2}">Postular a esta posición</a><p>Mándanos tu portafolio o casos con resultados y tu disponibilidad a <a href="{MAILJOB2}">matias@seamhorizon.com</a>.</p></div>
 </article>
 </div></section>
 {faq_html(tj_faqs)}'''
@@ -944,9 +936,15 @@ JOB = {"@type": "JobPosting", "@id": BASE + "/trabaja-con-nosotros.html#experto-
        "hiringOrganization": {"@id": BASE + "/#seam"}, "jobLocationType": "TELECOMMUTE",
        "applicantLocationRequirements": {"@type": "Country", "name": "Chile"}, "directApply": False,
        "occupationalCategory": "Marketing digital", "skills": "Amazon KDP, Amazon Ads, Instagram, TikTok, marketing de libros"}
-page("trabaja-con-nosotros.html", "trabajo", "Trabaja con nosotros | Experto en redes sociales y Amazon (freelance) | SEAM Horizon",
-     "SEAM Horizon busca un experto freelance en redes sociales y Amazon (KDP y Amazon Ads). Remoto, pago variable por resultados. Postula a matias@seamhorizon.com.",
-     tj_body, [ORG, JOB, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Trabaja con nosotros", "/trabaja-con-nosotros.html")]), faq_ld(tj_faqs)])
+JOB2 = {"@type": "JobPosting", "@id": BASE + "/trabaja-con-nosotros.html#carlos", "title": "Experto en redes sociales: difusión y campañas de marketing para El hipopótamo Carlos (freelance)",
+        "description": "<p>SEAM Horizon busca un experto freelance en redes sociales para la difusión y las campañas de marketing del cuento infantil El hipopótamo Carlos (Editorial Trayecto), que se vende en 7 librerías de Chile.</p><p>Pago 100% variable por resultados, sin tope: hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita la librería, no el precio del libro).</p><p>Qué vas a hacer: campañas de difusión, contenido en Instagram y TikTok en colaboración con Editorial Trayecto, alianzas con colegios, jardines, cuentacuentos y cuentas de crianza, y reportes semanales.</p><p>Modalidad: freelance y remoto, en Chile.</p>",
+        "datePosted": "2026-12-02", "validThrough": "2027-03-31", "employmentType": ["CONTRACTOR", "PART_TIME"],
+        "hiringOrganization": {"@id": BASE + "/#seam"}, "jobLocationType": "TELECOMMUTE",
+        "applicantLocationRequirements": {"@type": "Country", "name": "Chile"}, "directApply": False,
+        "occupationalCategory": "Marketing digital", "skills": "Instagram, TikTok, campañas de marketing, libros infantiles"}
+page("trabaja-con-nosotros.html", "trabajo", "Trabaja con nosotros | Expertos en redes sociales, Amazon y campañas de libros (freelance) | SEAM Horizon",
+     "SEAM Horizon busca dos expertos freelance en redes sociales: uno para Amazon (KDP y Amazon Ads) y otro para las campañas de El hipopótamo Carlos. Remoto, pago variable por resultados.",
+     tj_body, [ORG, JOB, JOB2, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Trabaja con nosotros", "/trabaja-con-nosotros.html")]), faq_ld(tj_faqs)])
 
 # ======================================================================
 # GUÍA PARA PROFES: CUENTO SOBRE COMPARTIR

@@ -943,3 +943,37 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .w-eq main section.band{padding-block:clamp(56px,7vw,100px)}
 @media(max-width:760px){.eqbuy .wrap{grid-template-columns:minmax(0,1fr)}.eqcover{max-width:180px;transform:none}.w-eq .buy{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.w-eq .eqbuy .buy a{padding:14px 18px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}.w-eq .eqbuy .buy b{font-size:28px;grid-row:span 2;grid-column:2;margin:0}}
+/* Equilibrista v3: menos tramos */
+.eqhero .buy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;max-width:640px}
+.eqhero .buy a{background:rgba(13,10,8,.55);backdrop-filter:blur(6px);border:1px solid rgba(201,163,90,.35);border-radius:10px;padding:14px 16px;text-decoration:none;display:block;transition:border-color .2s,background .2s}
+.eqhero .buy a:first-child{border-color:#c9a35a;background:rgba(201,163,90,.16)}
+.eqhero .buy a:hover{border-color:#e7c27a;background:rgba(201,163,90,.22)}
+.eqhero .buy b{display:block;font:500 30px/1 Cormorant,serif;color:#f3ead9;margin:6px 0 4px}
+.eqhero .buy span{font-family:Raleway,sans-serif;font-size:13px;color:#cfc2a8}
+.eqh3{font:500 clamp(24px,2.4vw,32px)/1.2 Cormorant,Georgia,serif;color:#e7c27a;margin:56px 0 0}
+.eqstory h2,.eqpeople h2,.eqread h2,.eqscenes h2{margin-bottom:26px}
+.eqstory .dossier{margin-top:0}
+.eqpeople .cast,.eqpeople .targets{margin-top:22px}
+.eqquote{max-width:760px}
+.eqquote blockquote{margin:0!important;font-size:clamp(20px,1.9vw,25px)}
+.eqend{padding-top:20px!important}
+.eqend .eqfinal{margin-top:0}
+@media(max-width:760px){.eqhero .buy{grid-template-columns:minmax(0,1fr)}.eqhero .buy a{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center}.eqhero .buy b{grid-column:2;grid-row:span 2;margin:0;font-size:26px}}
+.eqquote blockquote{border-left:2px solid #c9a35a;padding-left:22px}.eqquote cite{display:block;margin-top:16px;font-style:normal;font-family:Elite,monospace;font-size:13px;letter-spacing:.1em;color:#a8987c}
+.jobs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.jobs2 .jobcard{margin:0;display:flex;flex-direction:column}
+.jobs2 .jcols{grid-template-columns:minmax(0,1fr)!important}
+.jobs2 .japply{margin-top:auto;padding-top:20px}
+.jobs2 .jhead h2{font-size:clamp(24px,2.3vw,32px)}
+@media(max-width:900px){.jobs2{grid-template-columns:minmax(0,1fr)}}
+.eqhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:clamp(24px,4vw,60px);align-items:center}
+.eqhero .eqcover{position:relative;width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 40px 60px -20px #000;transform:perspective(900px) rotateY(-10deg);transition:transform .6s}
+.eqhero .eqcover:hover{transform:perspective(900px) rotateY(0)}
+.eqrights{margin-top:18px;font-family:Raleway,sans-serif;font-size:15px;color:#b8ab95}
+@media(max-width:760px){.eqhero .wrap{grid-template-columns:minmax(0,1fr)}.eqhero .eqcover{max-width:170px;transform:none;order:-1}}
+.clbanner{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;background:#fff7ea;border:2px dashed #c8361f;border-radius:16px;padding:16px 22px;margin:0 auto;max-width:min(1100px,calc(100% - 40px));transform:translateY(-24px);box-shadow:0 12px 30px rgba(120,40,20,.12);transition:transform .25s}
+.clbanner:hover{transform:translateY(-28px)}
+.clb-ic{font-size:30px}
+.clbanner b{color:#c8361f}
+.clb-go{margin-left:auto;font-weight:700;color:#c8361f;white-space:nowrap}
+@media(max-width:640px){.clbanner{flex-wrap:wrap}.clb-go{margin-left:0}}
