@@ -1,0 +1,934 @@
+{
+ "semana": "03-12-2026",
+ "borrador": true,
+ "nota_borrador": "Precios de la revisión del 03-12-2026.",
+ "endpoint": "",
+ "despacho": {
+  "precio": 2990,
+  "gratis_desde": 90000,
+  "dias_habiles": 3,
+  "comunas": [
+   "Lo Barnechea",
+   "Vitacura",
+   "Las Condes"
+  ],
+  "feriados": [
+   "2026-12-08",
+   "2026-12-25",
+   "2027-01-01"
+  ]
+ },
+ "cajas": [
+  {
+   "id": "plan-anual",
+   "nombre": "Mommy Box Anual",
+   "tamano": "plan",
+   "entregas": 12,
+   "precio_mes": 250190,
+   "bajada": "La Mensual Full llega cada mes durante 12 meses. Pagas una vez y el precio queda congelado.",
+   "precio": 3002280,
+   "valor_super": 5089572,
+   "valor_super_mes": 424131,
+   "ahorro_pct": 41,
+   "link_pago": "",
+   "productos": [
+    [
+     "Caldo de gallina Maggi Chef 850 g",
+     2
+    ],
+    [
+     "Mostaza Heinz 1 kg",
+     2
+    ],
+    [
+     "Té Supremo en hojas 250 g",
+     4
+    ],
+    [
+     "Salsa BBQ Traverso 1 kg",
+     2
+    ],
+    [
+     "Mostaza JB 1 kg",
+     1
+    ],
+    [
+     "Salsa de tomate Malloa 200 g",
+     12
+    ],
+    [
+     "Mix maní pasas almendras Evercrisp 150 g",
+     4
+    ],
+    [
+     "Ketchup Kraft 850 g",
+     2
+    ],
+    [
+     "Miel Panales del Sur 500 g",
+     2
+    ],
+    [
+     "Mayonesa Hellmann's 800 g",
+     3
+    ],
+    [
+     "Milo 800 g",
+     2
+    ],
+    [
+     "Ají crema Traverso 1 kg",
+     2
+    ],
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     6
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     6
+    ],
+    [
+     "Limpiador desinfectante Igenix 900 ml",
+     3
+    ],
+    [
+     "Limpiador pisos Lysoform 875 ml",
+     5
+    ],
+    [
+     "Detergente Igenix higienizante 3 L",
+     4
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     3
+    ],
+    [
+     "Desodorante ambiental Poett 360 cc",
+     3
+    ],
+    [
+     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
+     5
+    ],
+    [
+     "Toalla de papel Nova doble hoja 70 m",
+     3
+    ],
+    [
+     "Jabón Dove barra 90 g",
+     10
+    ],
+    [
+     "Pasta dental Sensodyne Extra Fresh 90 g",
+     6
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     5
+    ],
+    [
+     "Espuma de afeitar Nivea Men Sensitive 200 ml",
+     4
+    ],
+    [
+     "Pasta dental Colgate Total 150 g",
+     4
+    ],
+    [
+     "Desodorante Rexona aerosol 150 ml",
+     2
+    ],
+    [
+     "Crema Nivea lata 60 ml",
+     2
+    ]
+   ],
+   "respaldo": [
+    "plan-anual-1.jpg",
+    "plan-anual-2.jpg",
+    "plan-anual-3.jpg",
+    "plan-anual-4.jpg",
+    "plan-anual-5.jpg",
+    "plan-anual-6.jpg",
+    "plan-anual-7.jpg",
+    "plan-anual-8.jpg",
+    "plan-anual-9.jpg",
+    "plan-anual-10.jpg",
+    "plan-anual-11.jpg",
+    "plan-anual-12.jpg",
+    "plan-anual-13.jpg",
+    "plan-anual-14.jpg",
+    "plan-anual-15.jpg",
+    "plan-anual-16.jpg",
+    "plan-anual-17.jpg",
+    "plan-anual-18.jpg",
+    "plan-anual-19.jpg",
+    "plan-anual-20.jpg",
+    "plan-anual-21.jpg",
+    "plan-anual-22.jpg",
+    "plan-anual-23.jpg",
+    "plan-anual-24.jpg",
+    "plan-anual-25.jpg",
+    "plan-anual-26.jpg",
+    "plan-anual-27.jpg",
+    "plan-anual-28.jpg"
+   ],
+   "fotos": [
+    "productos/hellmanns-mayo.jpg",
+    "productos/maggi-caldo.jpg",
+    "productos/lysoform.jpg",
+    "productos/elite-ultra.jpg",
+    "productos/dove-jabon-barra.jpg",
+    "productos/colgate-total.jpg"
+   ],
+   "proximamente": true
+  },
+  {
+   "id": "plan-semestral",
+   "nombre": "Mommy Box Semestral",
+   "tamano": "plan",
+   "entregas": 6,
+   "precio_mes": 254390,
+   "bajada": "La Mensual Full llega cada mes durante 6 meses. Pagas una vez y el precio queda congelado.",
+   "precio": 1526340,
+   "valor_super": 2544786,
+   "valor_super_mes": 424131,
+   "ahorro_pct": 40,
+   "link_pago": "",
+   "productos": [
+    [
+     "Caldo de gallina Maggi Chef 850 g",
+     2
+    ],
+    [
+     "Mostaza Heinz 1 kg",
+     2
+    ],
+    [
+     "Té Supremo en hojas 250 g",
+     4
+    ],
+    [
+     "Salsa BBQ Traverso 1 kg",
+     2
+    ],
+    [
+     "Mostaza JB 1 kg",
+     1
+    ],
+    [
+     "Salsa de tomate Malloa 200 g",
+     12
+    ],
+    [
+     "Mix maní pasas almendras Evercrisp 150 g",
+     4
+    ],
+    [
+     "Ketchup Kraft 850 g",
+     2
+    ],
+    [
+     "Miel Panales del Sur 500 g",
+     2
+    ],
+    [
+     "Mayonesa Hellmann's 800 g",
+     3
+    ],
+    [
+     "Milo 800 g",
+     2
+    ],
+    [
+     "Ají crema Traverso 1 kg",
+     2
+    ],
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     6
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     6
+    ],
+    [
+     "Limpiador desinfectante Igenix 900 ml",
+     3
+    ],
+    [
+     "Limpiador pisos Lysoform 875 ml",
+     5
+    ],
+    [
+     "Detergente Igenix higienizante 3 L",
+     4
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     3
+    ],
+    [
+     "Desodorante ambiental Poett 360 cc",
+     3
+    ],
+    [
+     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
+     5
+    ],
+    [
+     "Toalla de papel Nova doble hoja 70 m",
+     3
+    ],
+    [
+     "Jabón Dove barra 90 g",
+     10
+    ],
+    [
+     "Pasta dental Sensodyne Extra Fresh 90 g",
+     6
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     5
+    ],
+    [
+     "Espuma de afeitar Nivea Men Sensitive 200 ml",
+     4
+    ],
+    [
+     "Pasta dental Colgate Total 150 g",
+     4
+    ],
+    [
+     "Desodorante Rexona aerosol 150 ml",
+     2
+    ],
+    [
+     "Crema Nivea lata 60 ml",
+     2
+    ]
+   ],
+   "respaldo": [
+    "plan-semestral-1.jpg",
+    "plan-semestral-2.jpg",
+    "plan-semestral-3.jpg",
+    "plan-semestral-4.jpg",
+    "plan-semestral-5.jpg",
+    "plan-semestral-6.jpg",
+    "plan-semestral-7.jpg",
+    "plan-semestral-8.jpg",
+    "plan-semestral-9.jpg",
+    "plan-semestral-10.jpg",
+    "plan-semestral-11.jpg",
+    "plan-semestral-12.jpg",
+    "plan-semestral-13.jpg",
+    "plan-semestral-14.jpg",
+    "plan-semestral-15.jpg",
+    "plan-semestral-16.jpg",
+    "plan-semestral-17.jpg",
+    "plan-semestral-18.jpg",
+    "plan-semestral-19.jpg",
+    "plan-semestral-20.jpg",
+    "plan-semestral-21.jpg",
+    "plan-semestral-22.jpg",
+    "plan-semestral-23.jpg",
+    "plan-semestral-24.jpg",
+    "plan-semestral-25.jpg",
+    "plan-semestral-26.jpg",
+    "plan-semestral-27.jpg",
+    "plan-semestral-28.jpg"
+   ],
+   "fotos": [
+    "productos/hellmanns-mayo.jpg",
+    "productos/maggi-caldo.jpg",
+    "productos/lysoform.jpg",
+    "productos/elite-ultra.jpg",
+    "productos/dove-jabon-barra.jpg",
+    "productos/colgate-total.jpg"
+   ],
+   "proximamente": true
+  },
+  {
+   "id": "mommy-trimestral",
+   "nombre": "Mommy Box Trimestral",
+   "tamano": "familia",
+   "bajada": "Compra de 2 a 3 meses para una familia grande, solo no perecibles: despensa, limpieza, papel, cuidado personal y pañales.",
+   "precio": 751790,
+   "valor_super": 1251808,
+   "ahorro_pct": 39,
+   "link_pago": "",
+   "productos": [
+    [
+     "Caldo de gallina Maggi Chef 850 g",
+     3
+    ],
+    [
+     "Mostaza Heinz 1 kg",
+     3
+    ],
+    [
+     "Té Supremo en hojas 250 g",
+     7
+    ],
+    [
+     "Salsa BBQ Traverso 1 kg",
+     3
+    ],
+    [
+     "Ají crema Traverso 1 kg",
+     3
+    ],
+    [
+     "Salsa de tomate Malloa 200 g",
+     35
+    ],
+    [
+     "Mix maní pasas almendras Evercrisp 150 g",
+     14
+    ],
+    [
+     "Ketchup Kraft 850 g",
+     5
+    ],
+    [
+     "Miel Panales del Sur 500 g",
+     3
+    ],
+    [
+     "Mayonesa Hellmann's 800 g",
+     7
+    ],
+    [
+     "Milo 800 g",
+     5
+    ],
+    [
+     "Mermelada Watts guinda o damasco 1 kg",
+     5
+    ],
+    [
+     "Arroz Miraflores G2 1 kg",
+     14
+    ],
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     5
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     10
+    ],
+    [
+     "Limpiador desinfectante Igenix 900 ml",
+     7
+    ],
+    [
+     "Limpiador pisos Lysoform 875 ml",
+     10
+    ],
+    [
+     "Detergente Igenix higienizante 3 L",
+     5
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     5
+    ],
+    [
+     "Desodorante ambiental Poett 360 cc",
+     10
+    ],
+    [
+     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
+     19
+    ],
+    [
+     "Toalla de papel Nova doble hoja 70 m",
+     14
+    ],
+    [
+     "Lavalozas Quix concentrado 750 ml",
+     10
+    ],
+    [
+     "Detergente Omo Matic polvo 8,7 kg",
+     3
+    ],
+    [
+     "Jabón Dove barra 90 g",
+     28
+    ],
+    [
+     "Pasta dental Sensodyne Extra Fresh 90 g",
+     10
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     7
+    ],
+    [
+     "Pasta dental Colgate Total 150 g",
+     10
+    ],
+    [
+     "Espuma de afeitar Nivea Men Sensitive 200 ml",
+     5
+    ],
+    [
+     "Desodorante Rexona aerosol 150 ml",
+     10
+    ],
+    [
+     "Desodorante Dove barra 45 g",
+     10
+    ],
+    [
+     "Shampoo Sedal 340 ml",
+     10
+    ],
+    [
+     "Crema Nivea lata 60 ml",
+     5
+    ],
+    [
+     "Pañales Babysec Super Premium XXG 14 un",
+     19
+    ]
+   ],
+   "respaldo": [
+    "mommy-trimestral-1.jpg",
+    "mommy-trimestral-2.jpg",
+    "mommy-trimestral-3.jpg",
+    "mommy-trimestral-4.jpg",
+    "mommy-trimestral-5.jpg",
+    "mommy-trimestral-6.jpg",
+    "mommy-trimestral-7.jpg",
+    "mommy-trimestral-8.jpg",
+    "mommy-trimestral-9.jpg",
+    "mommy-trimestral-10.jpg",
+    "mommy-trimestral-11.jpg",
+    "mommy-trimestral-12.jpg",
+    "mommy-trimestral-13.jpg",
+    "mommy-trimestral-14.jpg",
+    "mommy-trimestral-15.jpg",
+    "mommy-trimestral-16.jpg",
+    "mommy-trimestral-17.jpg",
+    "mommy-trimestral-18.jpg",
+    "mommy-trimestral-19.jpg",
+    "mommy-trimestral-20.jpg",
+    "mommy-trimestral-21.jpg",
+    "mommy-trimestral-22.jpg",
+    "mommy-trimestral-23.jpg",
+    "mommy-trimestral-24.jpg",
+    "mommy-trimestral-25.jpg",
+    "mommy-trimestral-26.jpg",
+    "mommy-trimestral-27.jpg",
+    "mommy-trimestral-28.jpg",
+    "mommy-trimestral-29.jpg",
+    "mommy-trimestral-30.jpg",
+    "mommy-trimestral-31.jpg",
+    "mommy-trimestral-32.jpg",
+    "mommy-trimestral-33.jpg",
+    "mommy-trimestral-34.jpg"
+   ],
+   "fotos": [
+    "productos/hellmanns-mayo.jpg",
+    "productos/maggi-caldo.jpg",
+    "productos/omo.jpg",
+    "productos/elite-ultra.jpg",
+    "productos/dove-jabon-barra.jpg",
+    "productos/colgate-total.jpg"
+   ]
+  },
+  {
+   "id": "mommy-mensual-full",
+   "nombre": "Mommy Box Mensual Full",
+   "tamano": "mes",
+   "bajada": "Las tres cajas del mes juntas: despensa, limpieza y cuidado personal.",
+   "precio": 284090,
+   "valor_super": 424131,
+   "ahorro_pct": 33,
+   "link_pago": "",
+   "productos": [
+    [
+     "Caldo de gallina Maggi Chef 850 g",
+     2
+    ],
+    [
+     "Mostaza Heinz 1 kg",
+     2
+    ],
+    [
+     "Té Supremo en hojas 250 g",
+     4
+    ],
+    [
+     "Salsa BBQ Traverso 1 kg",
+     2
+    ],
+    [
+     "Mostaza JB 1 kg",
+     1
+    ],
+    [
+     "Salsa de tomate Malloa 200 g",
+     12
+    ],
+    [
+     "Mix maní pasas almendras Evercrisp 150 g",
+     4
+    ],
+    [
+     "Ketchup Kraft 850 g",
+     2
+    ],
+    [
+     "Miel Panales del Sur 500 g",
+     2
+    ],
+    [
+     "Mayonesa Hellmann's 800 g",
+     3
+    ],
+    [
+     "Milo 800 g",
+     2
+    ],
+    [
+     "Ají crema Traverso 1 kg",
+     2
+    ],
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     6
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     6
+    ],
+    [
+     "Limpiador desinfectante Igenix 900 ml",
+     3
+    ],
+    [
+     "Limpiador pisos Lysoform 875 ml",
+     5
+    ],
+    [
+     "Detergente Igenix higienizante 3 L",
+     4
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     3
+    ],
+    [
+     "Desodorante ambiental Poett 360 cc",
+     3
+    ],
+    [
+     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
+     5
+    ],
+    [
+     "Toalla de papel Nova doble hoja 70 m",
+     3
+    ],
+    [
+     "Jabón Dove barra 90 g",
+     10
+    ],
+    [
+     "Pasta dental Sensodyne Extra Fresh 90 g",
+     6
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     5
+    ],
+    [
+     "Espuma de afeitar Nivea Men Sensitive 200 ml",
+     4
+    ],
+    [
+     "Pasta dental Colgate Total 150 g",
+     4
+    ],
+    [
+     "Desodorante Rexona aerosol 150 ml",
+     2
+    ],
+    [
+     "Crema Nivea lata 60 ml",
+     2
+    ]
+   ],
+   "respaldo": [
+    "mommy-mensual-full-1.jpg",
+    "mommy-mensual-full-2.jpg",
+    "mommy-mensual-full-3.jpg",
+    "mommy-mensual-full-4.jpg",
+    "mommy-mensual-full-5.jpg",
+    "mommy-mensual-full-6.jpg",
+    "mommy-mensual-full-7.jpg",
+    "mommy-mensual-full-8.jpg",
+    "mommy-mensual-full-9.jpg",
+    "mommy-mensual-full-10.jpg",
+    "mommy-mensual-full-11.jpg",
+    "mommy-mensual-full-12.jpg",
+    "mommy-mensual-full-13.jpg",
+    "mommy-mensual-full-14.jpg",
+    "mommy-mensual-full-15.jpg",
+    "mommy-mensual-full-16.jpg",
+    "mommy-mensual-full-17.jpg",
+    "mommy-mensual-full-18.jpg",
+    "mommy-mensual-full-19.jpg",
+    "mommy-mensual-full-20.jpg",
+    "mommy-mensual-full-21.jpg",
+    "mommy-mensual-full-22.jpg",
+    "mommy-mensual-full-23.jpg",
+    "mommy-mensual-full-24.jpg",
+    "mommy-mensual-full-25.jpg",
+    "mommy-mensual-full-26.jpg",
+    "mommy-mensual-full-27.jpg",
+    "mommy-mensual-full-28.jpg"
+   ],
+   "fotos": [
+    "productos/hellmanns-mayo.jpg",
+    "productos/maggi-caldo.jpg",
+    "productos/lysoform.jpg",
+    "productos/elite-ultra.jpg",
+    "productos/dove-jabon-barra.jpg",
+    "productos/colgate-total.jpg"
+   ]
+  },
+  {
+   "id": "despensa-mes",
+   "nombre": "Despensa del mes",
+   "tamano": "grande",
+   "bajada": "La despensa del mes, de marcas conocidas.",
+   "precio": 91490,
+   "valor_super": 132746,
+   "ahorro_pct": 31,
+   "link_pago": "",
+   "productos": [
+    [
+     "Caldo de gallina Maggi Chef 850 g",
+     2
+    ],
+    [
+     "Mostaza Heinz 1 kg",
+     2
+    ],
+    [
+     "Té Supremo en hojas 250 g",
+     4
+    ],
+    [
+     "Salsa BBQ Traverso 1 kg",
+     2
+    ],
+    [
+     "Mostaza JB 1 kg",
+     1
+    ],
+    [
+     "Salsa de tomate Malloa 200 g",
+     12
+    ],
+    [
+     "Mix maní pasas almendras Evercrisp 150 g",
+     4
+    ],
+    [
+     "Ketchup Kraft 850 g",
+     2
+    ],
+    [
+     "Miel Panales del Sur 500 g",
+     2
+    ],
+    [
+     "Mayonesa Hellmann's 800 g",
+     3
+    ],
+    [
+     "Milo 800 g",
+     2
+    ],
+    [
+     "Ají crema Traverso 1 kg",
+     2
+    ]
+   ],
+   "respaldo": [
+    "despensa-mes-1.jpg",
+    "despensa-mes-2.jpg",
+    "despensa-mes-3.jpg",
+    "despensa-mes-4.jpg",
+    "despensa-mes-5.jpg",
+    "despensa-mes-6.jpg",
+    "despensa-mes-7.jpg",
+    "despensa-mes-8.jpg",
+    "despensa-mes-9.jpg",
+    "despensa-mes-10.jpg",
+    "despensa-mes-11.jpg",
+    "despensa-mes-12.jpg"
+   ],
+   "fotos": [
+    "productos/hellmanns-mayo.jpg",
+    "productos/heinz-mostaza.jpg",
+    "productos/maggi-caldo.jpg",
+    "productos/traverso-bbq.jpg",
+    "productos/traverso-aji.jpg"
+   ]
+  },
+  {
+   "id": "limpieza-mes",
+   "nombre": "Limpieza del mes",
+   "tamano": "grande",
+   "bajada": "Limpieza y papel para el mes, de marcas conocidas.",
+   "precio": 96590,
+   "valor_super": 140045,
+   "ahorro_pct": 31,
+   "link_pago": "",
+   "productos": [
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     6
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     6
+    ],
+    [
+     "Limpiador desinfectante Igenix 900 ml",
+     3
+    ],
+    [
+     "Limpiador pisos Lysoform 875 ml",
+     5
+    ],
+    [
+     "Detergente Igenix higienizante 3 L",
+     4
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     3
+    ],
+    [
+     "Desodorante ambiental Poett 360 cc",
+     3
+    ],
+    [
+     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
+     5
+    ],
+    [
+     "Toalla de papel Nova doble hoja 70 m",
+     3
+    ]
+   ],
+   "respaldo": [
+    "limpieza-mes-1.jpg",
+    "limpieza-mes-2.jpg",
+    "limpieza-mes-3.jpg",
+    "limpieza-mes-4.jpg",
+    "limpieza-mes-5.jpg",
+    "limpieza-mes-6.jpg",
+    "limpieza-mes-7.jpg",
+    "limpieza-mes-8.jpg",
+    "limpieza-mes-9.jpg"
+   ],
+   "fotos": [
+    "productos/lysoform.jpg",
+    "productos/igenix-3l.jpg",
+    "productos/kh7-bano.jpg",
+    "productos/poett.jpg",
+    "productos/elite-ultra.jpg",
+    "productos/excell-porcelanato.jpg"
+   ]
+  },
+  {
+   "id": "cuidado-mes",
+   "nombre": "Cuidado personal del mes",
+   "tamano": "grande",
+   "bajada": "Cuidado personal para el mes, de marcas conocidas.",
+   "precio": 104390,
+   "valor_super": 151340,
+   "ahorro_pct": 31,
+   "link_pago": "",
+   "productos": [
+    [
+     "Jabón Dove barra 90 g",
+     10
+    ],
+    [
+     "Pasta dental Sensodyne Extra Fresh 90 g",
+     6
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     5
+    ],
+    [
+     "Espuma de afeitar Nivea Men Sensitive 200 ml",
+     4
+    ],
+    [
+     "Pasta dental Colgate Total 150 g",
+     4
+    ],
+    [
+     "Desodorante Rexona aerosol 150 ml",
+     2
+    ],
+    [
+     "Crema Nivea lata 60 ml",
+     2
+    ]
+   ],
+   "respaldo": [
+    "cuidado-mes-1.jpg",
+    "cuidado-mes-2.jpg",
+    "cuidado-mes-3.jpg",
+    "cuidado-mes-4.jpg",
+    "cuidado-mes-5.jpg",
+    "cuidado-mes-6.jpg",
+    "cuidado-mes-7.jpg"
+   ],
+   "fotos": [
+    "productos/dove-jabon-barra.jpg",
+    "productos/sensodyne-extra-fresh.jpg",
+    "productos/colgate-total.jpg",
+    "productos/nivea-espuma.jpg",
+    "productos/rexona.jpg",
+    "productos/crema-nivea.jpg"
+   ]
+  }
+ ],
+ "respaldos": "respaldos/2026-12-03/",
+ "fuente_super": "Jumbo",
+ "cuotas_sin_interes": 3,
+ "grupos": {
+  "Anual": [
+   "plan-anual"
+  ],
+  "Semestral": [
+   "plan-semestral"
+  ],
+  "Trimestral": [
+   "mommy-trimestral"
+  ],
+  "Mensual": [
+   "mommy-mensual-full",
+   "despensa-mes",
+   "limpieza-mes",
+   "cuidado-mes"
+  ]
+ }
+}
