@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mommy Box | La distribuidora con precios mayoristas para familias</title>
-<meta name="description" content="Las mismas marcas que compras en el súper, al menos 30% más baratas. Te las llevamos a la casa. Despacho en Lo Barnechea, Vitacura y Las Condes.">
+<title>Mommy Box | Compras mayoristas para cada familia</title>
+<meta name="description" content="Compras mayoristas para cada familia. Las mismas marcas del súper, al menos 30% más baratas, en la puerta de tu casa en Lo Barnechea, Vitacura y Las Condes.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/Fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="cajas.css?v=25">
-<link rel="stylesheet" href="mb.css?v=5">
+<link rel="stylesheet" href="mb.css?v=9">
 </head>
 <body class="mb bg-white text-ink antialiased">
 
@@ -27,11 +27,12 @@
     <a class="mark" href="index.html" aria-label="Mommy Box, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1F3D2E"/><path d="M8 13h16v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z M7 9.5h18v3.5H7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M14 17h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b>Mommy Box</b></a>
     <nav class="hidden md:flex items-center gap-8 text-[15px] text-ink/75" aria-label="Secciones">
       <a class="hover:text-ink transition" href="#ofertas">Cajas</a>
-      <a class="hover:text-ink transition" href="#nace">Quiénes somos</a>
-      <a class="hover:text-ink transition" href="#garantia">Garantía</a>
+      <a class="hover:text-ink transition" href="#metodo">Cómo funciona</a>
+      <a class="hover:text-ink transition" href="#nace">Cómo nace</a>
+      <a class="hover:text-ink transition" href="#sub">Subdistribuidores</a>
     </nav>
     <div class="flex items-center gap-2 sm:gap-3">
-      <a class="hidden sm:inline-flex text-[15px] text-ink/75 hover:text-ink px-3 py-2 transition" href="seguimiento.html">Mi pedido</a>
+      <a class="inline-flex text-[14px] sm:text-[15px] text-ink/75 hover:text-ink px-1 sm:px-3 py-2 whitespace-nowrap transition" href="seguimiento.html">Mi pedido</a>
       <button type="button" id="abrircarro" aria-controls="carro" class="inline-flex items-center gap-2 rounded-full bg-ink text-white pl-4 pr-2 py-2 text-[15px] font-semibold hover:bg-black transition">Carro <span id="ncarro" class="grid place-items-center min-w-6 h-6 px-1.5 rounded-full bg-tomato text-white text-xs">0</span></button>
     </div>
   </div>
@@ -39,22 +40,19 @@
 
 <main id="contenido">
 
-<section class="mb-hero relative overflow-hidden">
-  
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 lg:pt-20 pb-16 lg:pb-24 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-    <div class="lg:col-span-6">
-      
-      <h1 class="font-display text-[40px] leading-[1.04] sm:text-6xl lg:text-[58px] xl:text-[64px] tracking-tight text-ink text-balance">La distribuidora con precios mayoristas para familias.</h1>
-      <p class="mt-6 text-lg sm:text-xl text-ink/75 leading-relaxed max-w-xl">Las mismas marcas que compras en el súper, al menos 30% más baratas. Te las llevamos a la casa.</p>
-      <p class="mt-4 text-[17px] leading-snug max-w-xl text-ink/80">Con Mommy Box te ahorras <span class="rot font-semibold text-tomato" id="rot" aria-live="polite">un mes de dividendo o arriendo al año</span>.</p>
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="#ofertas" class="inline-flex items-center justify-center gap-2 rounded-full bg-tomato px-7 py-3.5 text-white font-semibold shadow-lg shadow-tomato/25 hover:bg-tomato-d hover:-translate-y-0.5 transition">Elige tu caja <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.3 3.3a1 1 0 011.4 0l6 6a1 1 0 010 1.4l-6 6a1 1 0 01-1.4-1.4L14.6 11H3a1 1 0 110-2h11.6l-4.3-4.3a1 1 0 010-1.4z"/></svg></a>
-        
-      </div>
-    </div>
-    <div class="lg:col-span-6 relative">
-      <div class="relative rounded-[28px] overflow-hidden shadow-2xl shadow-ink/20 ring-1 ring-black/5 aspect-[4/3] bg-white">
-        <img src="https://images.pexels.com/photos/5591173/pexels-photo-5591173.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Familia celebrando en la cocina de su casa" class="absolute inset-0 size-full object-cover" width="1400" height="1050">
+<section class="mb-hero relative overflow-hidden bg-ink">
+  <img src="https://images.pexels.com/photos/5591173/pexels-photo-5591173.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" alt="Familia compartiendo en la cocina de su casa" class="absolute inset-0 size-full object-cover object-[70%_center]" width="1800" height="1200">
+  <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/10" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-28 pb-20 sm:pb-28 lg:pb-32 text-white">
+    <div class="max-w-2xl">
+      <p class="text-sm sm:text-base font-semibold tracking-wide text-white/85">Mommy Box</p>
+      <h1 class="mt-3 font-display text-[44px] leading-[1.02] sm:text-7xl lg:text-[80px] tracking-tight text-balance">Compras mayoristas para cada familia.</h1>
+      <p class="mt-5 font-display text-2xl sm:text-3xl text-[#FFB4A3]">La mejor forma de ahorrar.</p>
+      <p class="mt-6 text-lg sm:text-xl text-white/90 leading-relaxed max-w-xl">Juntamos las compras de muchas familias, compramos a precio mayorista y te traspasamos ese descuento. Las mismas marcas del súper, al menos 30% más baratas, en la puerta de tu casa.</p>
+      <p class="mt-5 text-[17px] leading-snug max-w-xl text-white/90">Con el Plan Anual te ahorras <span class="rot font-semibold text-white underline decoration-tomato decoration-4 underline-offset-4" id="rot" aria-live="polite">un mes de dividendo o arriendo al año</span>.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a href="#ofertas" class="inline-flex items-center justify-center gap-2 rounded-full bg-tomato px-8 py-4 text-white text-lg font-semibold shadow-lg shadow-black/30 hover:bg-tomato-d hover:-translate-y-0.5 transition">Ver las cajas <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.3 3.3a1 1 0 011.4 0l6 6a1 1 0 010 1.4l-6 6a1 1 0 01-1.4-1.4L14.6 11H3a1 1 0 110-2h11.6l-4.3-4.3a1 1 0 010-1.4z"/></svg></a>
+        <a href="#metodo" class="inline-flex items-center justify-center rounded-full ring-1 ring-white/60 px-7 py-4 text-white font-semibold hover:bg-white hover:text-ink transition">Cómo funciona</a>
       </div>
     </div>
   </div>
@@ -79,6 +77,18 @@
   </div>
 </section>
 
+<section class="mb-metodo py-20 lg:py-24 bg-white" id="metodo">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 class="font-display text-4xl sm:text-5xl tracking-tight max-w-3xl">Metodología de Ahorro Colectivo</h2>
+    <p class="mt-3 text-lg text-ink/70 max-w-2xl">Solas, las familias compran caro. Juntas, compramos como un mayorista.</p>
+    <ol class="mt-12 grid gap-6 md:grid-cols-3">
+      <li class="rounded-3xl ring-1 ring-black/10 p-7"><span class="font-display text-5xl text-tomato">1</span><h3 class="mt-4 font-display text-2xl">Juntamos las compras</h3><p class="mt-2 text-ink/70">Sumamos los pedidos de muchas familias en una sola compra grande.</p></li>
+      <li class="rounded-3xl ring-1 ring-black/10 p-7"><span class="font-display text-5xl text-tomato">2</span><h3 class="mt-4 font-display text-2xl">Compramos como empresa</h3><p class="mt-2 text-ink/70">Le compramos directo a distribuidoras mayoristas, que solo le venden a empresas.</p></li>
+      <li class="rounded-3xl ring-1 ring-black/10 p-7"><span class="font-display text-5xl text-tomato">3</span><h3 class="mt-4 font-display text-2xl">Te traspasamos el descuento</h3><p class="mt-2 text-ink/70">Armamos tu caja con las marcas de siempre y te la dejamos en la casa, al menos 30% más barata que en el súper.</p></li>
+    </ol>
+  </div>
+</section>
+
 <section class="mb-ofertas py-20 lg:py-28 bg-white" id="ofertas">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="max-w-2xl">
@@ -93,22 +103,27 @@
 <section class="mb-nace py-20 lg:py-28 bg-white border-t border-black/5" id="nace">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
     <div class="lg:col-span-5">
-      
-      <h2 class="font-display text-4xl sm:text-5xl tracking-tight">Por qué nace Mommy Box</h2>
+      <h2 class="font-display text-4xl sm:text-5xl tracking-tight">Cómo nace Mommy Box</h2>
       <figure class="mt-8 rounded-3xl bg-white p-6 sm:p-8 ring-1 ring-black/10">
         <p class="font-display text-6xl sm:text-7xl text-tomato tracking-tight">21,2%</p>
-        <figcaption class="mt-3 text-[15px] leading-relaxed text-ink/75">del presupuesto de los hogares en Chile se va en comida. Es el gasto más grande, más que la vivienda (16%) y el transporte (15%). Y eso sin contar limpieza ni cuidado personal.
+        <figcaption class="mt-3 text-[15px] leading-relaxed text-ink/75">de lo que gasta una familia en Chile se va en comida. Es el gasto más grande de la casa, más que la vivienda (16%) y el transporte (15%). Y eso sin contar la limpieza ni lo del baño.
         <span class="block mt-3 text-xs text-ink/50">Fuente: INE, <a class="underline hover:text-ink" href="https://www.ine.gob.cl/estadisticas/sociales/ingresos-y-gastos/encuesta-de-presupuestos-familiares" target="_blank" rel="noopener">IX Encuesta de Presupuestos Familiares</a>, oct. 2021 a sep. 2022.</span></figcaption>
       </figure>
     </div>
     <div class="lg:col-span-7 lg:pt-14 text-lg sm:text-xl leading-relaxed text-ink/85 space-y-5">
-      <p>Cada mes es lo mismo. Colegio, dividendo, auto, cuentas. Pagos fijos que no se pueden tocar.</p>
-      <p>Donde sí se puede hacer algo es en los gastos variables. Y el más grande de todos es el súper.</p>
-      <p>Empecé comprando para mi propia familia a precio de distribuidora. Funcionó. Ahora quiero que otras familias también puedan.</p>
-      <p class="font-display italic text-ink">Fundador de Mommy Box</p>
-      <div class="mt-10 rounded-3xl border border-black/10 bg-white p-6 sm:p-8">
-        <h3 class="font-display text-2xl">¿Y por qué no compro yo directo ahí?</h3>
-        <p class="mt-3 text-[17px] text-ink/75">Porque compramos 100% en distribuidoras y mayoristas que solo le venden a empresas, con razón social. Nosotros compramos como empresa y te lo llevamos a la casa.</p>
+      <p>Somos Matías y Eduardo. Como cualquier familia, todos los meses pagábamos las mismas cuentas: colegio, dividendo, auto, las cuentas de la casa. Pagos fijos que no hay cómo bajar.</p>
+      <p>Buscando dónde ahorrar en nuestras propias casas llegamos al súper, la cuenta más grande que sí se puede mover. Y la única forma de bajarla de verdad era comprarle a las distribuidoras mayoristas.</p>
+      <p>Conversando nos dimos cuenta de que no era un problema solo nuestro. Les pasaba a muchas familias. Así nació Mommy Box.</p>
+      <p class="font-display italic text-ink">Matías y Eduardo, fundadores de Mommy Box</p>
+      <div class="mt-10 grid gap-5">
+        <div class="rounded-3xl border border-black/10 bg-white p-6 sm:p-8">
+          <h3 class="font-display text-2xl">¿Y por qué no compro yo directo a la distribuidora?</h3>
+          <p class="mt-3 text-[17px] text-ink/75">Porque las distribuidoras le venden a empresas, con factura y en cantidades grandes. Nosotros compramos como empresa, armamos tu caja y te la dejamos en la casa.</p>
+        </div>
+        <div class="rounded-3xl border border-black/10 bg-white p-6 sm:p-8">
+          <h3 class="font-display text-2xl">¿Y por qué no voy yo a un mayorista?</h3>
+          <p class="mt-3 text-[17px] text-ink/75">Porque se te va la mañana, la bencina, el TAG, el estacionamiento y el cuidado de andar cargando todo. En Mommy Box nos preocupamos de cuidarte a ti y a tu bolsillo.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -124,7 +139,21 @@
       </div>
     </div>
     <div id="voces" class="mt-10 -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4" tabindex="0" aria-label="Ejemplos de ahorro"></div>
-    <p class="mt-4 text-[13px] text-ink/50 max-w-3xl" id="vnota">Ejemplos de ahorro calculados con nuestras cajas.</p>
+    <p class="mt-4 text-[13px] text-ink/50 max-w-3xl" id="vnota">Son perfiles de ejemplo calculados con nuestras cajas, no opiniones de clientes.</p>
+  </div>
+</section>
+
+<section class="mb-sub py-16 lg:py-20 bg-white" id="sub">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="rounded-[28px] bg-pine text-white px-7 py-12 sm:px-12 lg:px-16 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8">
+        <h2 class="font-display text-4xl sm:text-5xl tracking-tight">Sé subdistribuidor de Mommy Box</h2>
+        <p class="mt-4 text-lg sm:text-xl text-white/85 max-w-2xl">Compra las cajas y distribúyelas en tu barrio, tu condominio o tu oficina. Escríbenos y te contamos cómo funciona.</p>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <a href="mailto:matias@seamhorizon.com?subject=Quiero%20ser%20subdistribuidor%20Mommy%20Box" class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-pine px-7 py-4 text-lg font-semibold hover:bg-white/90 transition">Quiero ser subdistribuidor <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.3 3.3a1 1 0 011.4 0l6 6a1 1 0 010 1.4l-6 6a1 1 0 01-1.4-1.4L14.6 11H3a1 1 0 110-2h11.6l-4.3-4.3a1 1 0 010-1.4z"/></svg></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -175,7 +204,7 @@
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 grid md:grid-cols-12 gap-10">
     <div class="md:col-span-5">
       <a class="mark" href="index.html" aria-label="Mommy Box, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1F3D2E"/><path d="M8 13h16v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z M7 9.5h18v3.5H7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M14 17h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b>Mommy Box</b></a>
-      <p class="mt-4 text-ink/70 max-w-sm">La distribuidora con precios mayoristas para familias.</p>
+      <p class="mt-4 text-ink/70 max-w-sm">Compras mayoristas para cada familia. La mejor forma de ahorrar.</p>
     </div>
     <div class="md:col-span-7 grid sm:grid-cols-2 gap-8 text-[15px] text-ink/75">
       <div><h3 class="text-ink font-semibold">Ahorro garantizado</h3><p class="mt-2">Al menos 30% menos que el mejor precio publicado <span id="pfuente">entre Jumbo y Líder</span>. Mira la captura en cada caja, en "Ver respaldo".</p></div>
@@ -185,6 +214,6 @@
   </div>
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 border-t border-black/10 text-xs text-ink/50">© 2026 Mommy Box · Precios con IVA · Fotos: Pexels y Unsplash.</div>
 </footer>
-<script src="cajas.js?v=26b"></script>
+<script src="cajas.js?v=31"></script>
 </body>
 </html>

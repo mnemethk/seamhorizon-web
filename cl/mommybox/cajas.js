@@ -41,20 +41,28 @@
     var anualPlan = ah(by("plan-anual")), full12 = ah(by("mommy-mensual-full")) * 12, tri = ah(by("mommy-trimestral")),
       tri4 = tri * 4, desp12 = ah(by("despensa-mes")) * 12;
     var col = function (a) { var m = Math.floor(a / 750000 * 2) / 2; return m >= 2 ? "más de " + Math.floor(m) + " mensualidades del colegio" : m >= 1 ? "más de 1 mensualidad del colegio" : "más de media mensualidad del colegio"; };
+    // Perfiles de ejemplo (no son clientes). Cada uno usa un ahorro distinto, calculado con una caja real y redondeado hacia abajo.
+    var sem = ah(by("plan-semestral")), limp12 = ah(by("limpieza-mes")) * 12, cuid12 = ah(by("cuidado-mes")) * 12;
+    var mill = Math.floor(anualPlan / 1000000);
     var L = [
-      [anualPlan >= 2000000, "Lo Barnechea", "Gracias a Mommy Box me ahorro un mes de dividendo al año.", "1560518883-ce09059eeffa"],
-      [anualPlan >= 2000000, "Vitacura", "Gracias a Mommy Box, ahora que los niños están grandes, los 10 días en la playa en vacaciones nos salen gratis.", "1531129630896-1744cab0cafd"],
-      [full12 >= 800000, "Las Condes", "Gracias a Mommy Box me ahorro las contribuciones de la casa de todo el año.", "1721989520493-dfcaa880ceef"],
-      [anualPlan >= 1500000, "La Reina", "Gracias a Mommy Box me ahorro " + col(anualPlan) + " al año.", "1594608661623-aa0bd3a69d98"],
-      [anualPlan >= 350000, "Providencia", "Gracias a Mommy Box me ahorro " + Math.floor(anualPlan / 350000) + " cuotas del auto al año.", "1772466669620-310c35f9deb2"],
-      [anualPlan >= 1920000, "Ñuñoa", "Gracias a Mommy Box me ahorro el agua, la luz, el gas y el internet de todo el año.", "1757787697646-e84d5490add1"],
-      [full12 >= 1200000, "Chicureo", "Gracias a Mommy Box me ahorro la luz y el gas de todo el año.", "1607324772107-8ad6740ca195"],
-      [tri >= 375000, "Huechuraba", "Gracias a Mommy Box, con una sola caja Trimestral me ahorro " + col(tri) + ".", "1503676260728-1c00da094a0b"],
-      [desp12 >= 400000, "Peñalolén", "Gracias a Mommy Box, comprando solo la despensa del mes me ahorro " + Math.min(4, Math.floor(desp12 / 200000)) + " cuotas de contribuciones al año.", "1588964895597-cfccd6e2dbf9"],
-      [full12 >= 350000, "La Dehesa", "Gracias a Mommy Box me ahorro " + Math.floor(full12 / 350000) + " cuotas del auto al año con la caja del mes.", "1756142008330-87dc106322a4"]
+      [anualPlan >= 2000000, "Profesional de 40, Vitacura", "Gracias a Mommy Box ahorro más de $" + mill + ".000.000 al año, y esa plata ahora la invierto.", "1624224971170-2f84fed5eb5e", "1579621970795-87facc2f976d"],
+      [anualPlan >= 2000000, "Papá de 3, Lo Barnechea", "Gracias a Mommy Box me ahorro un mes de dividendo al año.", "1791806879855-c74030441705", "1560518883-ce09059eeffa"],
+      [anualPlan >= 2000000, "Papá de 50 con hijos grandes, Vitacura", "Gracias a Mommy Box los 10 días en la playa en vacaciones nos salen gratis.", "1639242210298-27861f84eab1", "1531129630896-1744cab0cafd"],
+      [anualPlan >= 1500000, "Mamá de 2, Las Condes", "Gracias a Mommy Box me ahorro " + col(anualPlan) + " al año.", "1758600434473-b8694347de49", "1594608661623-aa0bd3a69d98"],
+      [full12 >= 350000, "Pareja joven, Las Condes", "Gracias a Mommy Box, con la caja del mes nos ahorramos " + Math.floor(full12 / 350000) + " cuotas del auto al año.", "1663579167845-c73285e3805b", "1772466669620-310c35f9deb2"],
+      [full12 >= 1200000, "Mamá que trabaja desde la casa, Lo Barnechea", "Gracias a Mommy Box me ahorro la luz y el gas de todo el año.", "1544725176-7c40e5a71c5e", "1607324772107-8ad6740ca195"],
+      [sem >= 800000, "Jubilada, Vitacura", "Gracias a Mommy Box, con la caja Semestral me ahorro las contribuciones de la casa de todo el año.", "1758691031844-c8c880a9b764", "1721989520493-dfcaa880ceef"],
+      [tri >= 300000, "Papá joven, Lo Barnechea", "Gracias a Mommy Box, con una sola caja Trimestral me ahorro " + Math.floor(tri / 150000) + " meses de bencina.", "1564156280315-1d42b4651629", "1707960190027-817be78594f8"],
+      [desp12 >= 480000, "Mamá de adolescentes, Las Condes", "Gracias a Mommy Box, comprando solo la despensa del mes me ahorro el plan de celulares de toda la familia del año.", "1773899337978-b8d83bd9b783", "1758598737723-01be406c09e7"],
+      [cuid12 >= 400000, "Papá de 40, Vitacura", "Gracias a Mommy Box, con la caja de cuidado personal me ahorro " + Math.floor(cuid12 / 200000) + " meses de isapre al año.", "1758687125950-46cc141dbb82", "1655313719612-8248b2c4d1e7"]
     ];
-        cont.innerHTML = L.filter(function (x) { return x[0]; }).map(function (x, i) {
-      return '<figure class="snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-[31.5%] rounded-3xl bg-white ring-1 ring-black/10 overflow-hidden flex flex-col">' + (x[3] ? '<img src="https://images.unsplash.com/photo-' + x[3] + '?w=640&h=400&fit=crop&auto=format&q=75" alt="" loading="lazy" class="w-full aspect-[16/10] object-cover">' : '') + '<div class="p-6 sm:p-7 flex flex-col justify-between flex-1"><blockquote class="text-[19px] sm:text-xl leading-snug font-medium">' + esc(x[2]) + '</blockquote><figcaption class="mt-5 text-sm text-ink/60">Familia de ' + esc(x[1]) + '</figcaption></div></figure>';
+    var U = function (id, q) { return "https://images.unsplash.com/photo-" + id + "?" + q + "&auto=format&q=75"; };
+    cont.innerHTML = L.filter(function (x) { return x[0]; }).map(function (x) {
+      return '<figure class="snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-[31.5%] rounded-3xl bg-white ring-1 ring-black/10 overflow-hidden flex flex-col">' +
+        '<div class="relative"><img src="' + U(x[4], "w=640&h=400&fit=crop") + '" alt="" loading="lazy" class="w-full aspect-[16/10] object-cover">' +
+        '<img src="' + U(x[3], "w=160&h=160&fit=crop&crop=faces") + '" alt="" loading="lazy" class="absolute -bottom-8 left-6 size-16 rounded-full object-cover ring-4 ring-white shadow-md"></div>' +
+        '<div class="px-6 pt-11 pb-6 sm:px-7 flex flex-col justify-between flex-1"><blockquote class="text-[19px] sm:text-xl leading-snug font-medium">' + esc(x[2]) + '</blockquote>' +
+        '<figcaption class="mt-5 text-sm text-ink/60">Perfil de ejemplo · ' + esc(x[1]) + '</figcaption></div></figure>';
     }).join("");
     var paso = function (d) { var f = cont.firstElementChild; cont.scrollBy({ left: d * (f ? f.offsetWidth + 20 : 300), behavior: "smooth" }); };
     var p = $("#vprev"), n = $("#vnext");
@@ -96,7 +104,7 @@
       frases = frases.slice(0, 4);
       set("#hpie", "Con " + base + ": " + clp(anual) + " al año.");
       voces();
-      set("#vnota", "Ejemplos de ahorro calculados con nuestras cajas y precios de esta semana, siempre redondeados hacia abajo. Referencias: dividendo o arriendo $2.000.000 al mes; contribuciones $200.000 por cuota (4 al año); casa en la playa $200.000 la noche; colegio $750.000 al mes; cuota del auto " + clp(AUTO) + "; agua $30.000, luz $60.000, gas $40.000 e internet $30.000 al mes.");
+      set("#vnota", "Son perfiles de ejemplo, no opiniones de clientes. Los ahorros están calculados con nuestras cajas y precios de esta semana, siempre redondeados hacia abajo. Referencias: dividendo o arriendo $2.000.000 al mes; contribuciones $200.000 por cuota (4 al año); casa en la playa $200.000 la noche; colegio $750.000 al mes; cuota del auto " + clp(AUTO) + "; luz $60.000 y gas $40.000 al mes; bencina $150.000 al mes; plan de celulares de la familia $40.000 al mes; isapre $200.000 al mes.");
       var rot = $("#rot"), k = 0;
       rot.textContent = frases[0];
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(function () {
