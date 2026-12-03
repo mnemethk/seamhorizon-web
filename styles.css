@@ -977,3 +977,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .clbanner b{color:#c8361f}
 .clb-go{margin-left:auto;font-weight:700;color:#c8361f;white-space:nowrap}
 @media(max-width:640px){.clbanner{flex-wrap:wrap}.clb-go{margin-left:0}}
+.buyin .tbuy{background:#e2560b;border-color:#e2560b;color:#fff;margin-top:6px}
+.buyin .tbuy small{opacity:.85;margin-left:6px}
+.buyin .alsoin{font-size:15px;color:#555;margin:12px 0 6px;max-width:52ch}

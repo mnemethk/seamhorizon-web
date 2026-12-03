@@ -784,7 +784,9 @@ cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 <h1>El hipopótamo Carlos</h1>
 <p class="ttag">«Una aventura que enseña que compartir siempre es mejor que quererlo todo.»<span>Editorial Trayecto</span></p>
 <p class="lede">Carlos es un hipopótamo grande y fuerte que decide quedarse con toda la comida para él. Un cuento sobre el egoísmo para leer con los niños y conversar después.</p>
-<div class="buyin" id="librerias"><b>Cómpralo en</b><div class="chips">{"".join(f'<a href="{u}">{n.split(" · ")[0]} <small>CLP {pr}</small></a>' for n, d, pr, u in STORES)}</div><a class="vol" href="#volumen">¿Necesitas varios? Compra por volumen →</a></div>
+<div class="buyin" id="librerias"><a class="btn solid big tbuy" href="{TRAYECTO}">Cómpralo en Trayecto Bookstore <small>CLP 17.990</small></a>
+<p class="alsoin">También lo encuentras en librerías como {", ".join(n.split(" · ")[0] for n, d, pr, u in STORES[2:-1])} y {STORES[-1][0]}.</p>
+<a class="vol" href="#volumen">¿Necesitas varios? Compra por volumen →</a></div>
 <p class="meta">Texto de Matías Esteban Nemeth · Ilustraciones de Carolina Lucero · ISBN 978-956-406-684-4</p></div>
 <div class="cbook"><img src="img/carlos-mockup.jpg" alt="Libro El hipopótamo Carlos de Matías Nemeth, ilustrado por Carolina Lucero, Editorial Trayecto" width="920" height="780"></div>
 </div></section>
