@@ -42,20 +42,19 @@
       tri4 = tri * 4, desp12 = ah(by("despensa-mes")) * 12;
     var col = function (a) { var m = Math.floor(a / 750000 * 2) / 2; return m >= 2 ? "más de " + Math.floor(m) + " mensualidades del colegio" : m >= 1 ? "más de 1 mensualidad del colegio" : "más de media mensualidad del colegio"; };
     var L = [
-      [anualPlan >= 2000000, "Lo Barnechea", "Gracias a Mommy Box me ahorro un mes de dividendo al año."],
-      [anualPlan >= 2000000, "Vitacura", "Gracias a Mommy Box, ahora que los niños están grandes, los 10 días en la playa en vacaciones nos salen gratis."],
-      [full12 >= 800000, "Las Condes", "Gracias a Mommy Box me ahorro las contribuciones de la casa de todo el año."],
-      [anualPlan >= 1500000, "La Reina", "Gracias a Mommy Box me ahorro " + col(anualPlan) + " al año."],
-      [anualPlan >= 350000, "Providencia", "Gracias a Mommy Box me ahorro " + Math.floor(anualPlan / 350000) + " cuotas del auto al año."],
-      [anualPlan >= 1920000, "Ñuñoa", "Gracias a Mommy Box me ahorro el agua, la luz, el gas y el internet de todo el año."],
-      [full12 >= 1200000, "Chicureo", "Gracias a Mommy Box me ahorro la luz y el gas de todo el año."],
-      [tri >= 375000, "Huechuraba", "Gracias a Mommy Box, con una sola caja Trimestral me ahorro " + col(tri) + "."],
-      [desp12 >= 400000, "Peñalolén", "Gracias a Mommy Box, comprando solo la despensa del mes me ahorro " + Math.min(4, Math.floor(desp12 / 200000)) + " cuotas de contribuciones al año."],
-      [full12 >= 350000, "La Dehesa", "Gracias a Mommy Box me ahorro " + Math.floor(full12 / 350000) + " cuotas del auto al año con la caja del mes."]
+      [anualPlan >= 2000000, "Lo Barnechea", "Gracias a Mommy Box me ahorro un mes de dividendo al año.", "1560518883-ce09059eeffa"],
+      [anualPlan >= 2000000, "Vitacura", "Gracias a Mommy Box, ahora que los niños están grandes, los 10 días en la playa en vacaciones nos salen gratis.", "1531129630896-1744cab0cafd"],
+      [full12 >= 800000, "Las Condes", "Gracias a Mommy Box me ahorro las contribuciones de la casa de todo el año.", "1721989520493-dfcaa880ceef"],
+      [anualPlan >= 1500000, "La Reina", "Gracias a Mommy Box me ahorro " + col(anualPlan) + " al año.", "1594608661623-aa0bd3a69d98"],
+      [anualPlan >= 350000, "Providencia", "Gracias a Mommy Box me ahorro " + Math.floor(anualPlan / 350000) + " cuotas del auto al año.", "1772466669620-310c35f9deb2"],
+      [anualPlan >= 1920000, "Ñuñoa", "Gracias a Mommy Box me ahorro el agua, la luz, el gas y el internet de todo el año.", "1757787697646-e84d5490add1"],
+      [full12 >= 1200000, "Chicureo", "Gracias a Mommy Box me ahorro la luz y el gas de todo el año.", "1607324772107-8ad6740ca195"],
+      [tri >= 375000, "Huechuraba", "Gracias a Mommy Box, con una sola caja Trimestral me ahorro " + col(tri) + ".", "1503676260728-1c00da094a0b"],
+      [desp12 >= 400000, "Peñalolén", "Gracias a Mommy Box, comprando solo la despensa del mes me ahorro " + Math.min(4, Math.floor(desp12 / 200000)) + " cuotas de contribuciones al año.", "1545601445-4d6a0a0565f0"],
+      [full12 >= 350000, "La Dehesa", "Gracias a Mommy Box me ahorro " + Math.floor(full12 / 350000) + " cuotas del auto al año con la caja del mes.", "1756142008330-87dc106322a4"]
     ];
-    var BG = ["bg-peach", "bg-sage-l", "bg-sky-l", "bg-cream"];
-    cont.innerHTML = L.filter(function (x) { return x[0]; }).map(function (x, i) {
-      return '<figure class="snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-[31.5%] rounded-3xl ' + BG[i % 4] + ' p-7 sm:p-8 flex flex-col justify-between min-h-[230px]"><blockquote class="font-display text-[22px] sm:text-2xl leading-snug">' + esc(x[2]) + '</blockquote><figcaption class="mt-6 text-sm font-medium text-ink/60">Familia de ' + esc(x[1]) + '</figcaption></figure>';
+        cont.innerHTML = L.filter(function (x) { return x[0]; }).map(function (x, i) {
+      return '<figure class="snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-[31.5%] rounded-3xl bg-white ring-1 ring-black/10 overflow-hidden flex flex-col">' + (x[3] ? '<img src="https://images.unsplash.com/photo-' + x[3] + '?w=640&h=400&fit=crop&auto=format&q=75" alt="" loading="lazy" class="w-full aspect-[16/10] object-cover">' : '') + '<div class="p-6 sm:p-7 flex flex-col justify-between flex-1"><blockquote class="text-[19px] sm:text-xl leading-snug font-medium">' + esc(x[2]) + '</blockquote><figcaption class="mt-5 text-sm text-ink/60">Familia de ' + esc(x[1]) + '</figcaption></div></figure>';
     }).join("");
     var paso = function (d) { var f = cont.firstElementChild; cont.scrollBy({ left: d * (f ? f.offsetWidth + 20 : 300), behavior: "smooth" }); };
     var p = $("#vprev"), n = $("#vnext");
@@ -76,7 +75,7 @@
  set("#pfuente", (CFG.fuente_super || "Jumbo y Líder") === "Jumbo y Líder" ? "entre Jumbo y Líder" : "en " + CFG.fuente_super);
     set("#cdias", "en " + D.dias_habiles + " días hábiles a " + comunas);
     // Resultado anual: 4 cajas del mes, todos los meses, con el ahorro de la caja del mes que menos ahorra. Siempre hacia abajo.
-    var mes = CFG.cajas.filter(function (c) { return c.tamano === "grande" && !/^mix/.test(c.id); });
+    var mes = CFG.cajas.filter(function (c) { return (c.tamano === "grande" || c.tamano === "mes") && c.id !== "mommy-mensual-full" && !/^mix/.test(c.id); });
     var minMes = Math.min.apply(null, mes.map(function (c) { return c.valor_super - c.precio; }));
     var mensual = minMes * 4, anual = mensual * 12, base = "4 cajas del mes";
     // Si existe el plan anual, el resultado se calcula con él (ahorro real de 12 entregas).
@@ -137,7 +136,7 @@
         return '<' + tag + ' class="caja-t group relative flex flex-col rounded-3xl bg-white ring-1 ' + (destacada ? 'ring-2 ring-pine' : 'ring-black/10') + ' shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 overflow-hidden' + (c.proximamente ? '' : ' cursor-pointer') + '">' +
           (c.proximamente ? '' : '<input type="radio" class="sr-only" name="caja" value="' + esc(c.id) + '">') +
           (destacada ? '<span class="absolute top-4 left-4 z-10 rounded-full bg-pine text-white text-xs font-semibold px-3 py-1">Más ahorro</span>' : '') +
-          '<div class="relative bg-cream/70 p-5"><div class="grid grid-cols-3 gap-2">' + (c.fotos || []).slice(0, 6).map(function (f) { return '<div class="aspect-square rounded-xl bg-white overflow-hidden p-2"><img src="' + esc(f) + '" alt="" loading="lazy" class="size-full object-contain group-hover:scale-105 transition duration-500"></div>'; }).join("") + '</div>' +
+          '<div class="relative bg-white border-b border-black/5 p-5"><div class="grid grid-cols-3 gap-2">' + (c.fotos || []).slice(0, 6).map(function (f) { return '<div class="aspect-square rounded-xl bg-white overflow-hidden p-2"><img src="' + esc(f) + '" alt="" loading="lazy" class="size-full object-contain group-hover:scale-105 transition duration-500"></div>'; }).join("") + '</div>' +
           '<span class="absolute top-4 right-4 rounded-full bg-tomato text-white font-display text-lg px-3 py-1 shadow-md">-' + ah + '%</span></div>' +
           '<div class="flex flex-col flex-1 p-6">' +
           (fila.sola ? '<p class="text-xs uppercase tracking-[.16em] font-semibold text-tomato">' + esc(c._grupo) + '</p>' : '') +
@@ -147,7 +146,7 @@
           '<div class="flex justify-between gap-3"><dt class="text-ink/70">Precio Mommy Box</dt><dd class="font-semibold text-lg">' + clp(c.precio) + '</dd></div>' +
           '<div class="flex justify-between items-baseline gap-3 border-t border-black/10 pt-3"><dt class="font-display text-xl text-pine">Ahorras</dt><dd class="font-display text-3xl text-pine tracking-tight">' + clp(aho) + '</dd></div></dl>' +
           (c.precio_mes ? '<p class="mt-3 text-sm font-medium text-ink/80">Equivale a ' + clp(c.precio_mes) + ' al mes, con precio congelado.</p>' : '') +
-          (CFG.cuotas_sin_interes > 1 ? '<p class="mt-3 inline-flex self-start rounded-full bg-sage-l text-pine text-[13px] font-semibold px-3 py-1">Paga en hasta ' + CFG.cuotas_sin_interes + ' cuotas sin interés</p>' : '') +
+          (CFG.cuotas_sin_interes > 1 ? '<p class="mt-3 inline-flex self-start rounded-full border border-black/10 text-ink/80 text-[13px] font-semibold px-3 py-1">Paga en hasta ' + CFG.cuotas_sin_interes + ' cuotas sin interés</p>' : '') +
           '<div class="mt-4 flex items-center gap-5 text-sm"><details class="qt"><summary class="cursor-pointer underline underline-offset-4 decoration-black/20 hover:decoration-black">Qué trae</summary><ul class="mt-3 space-y-1 text-ink/75">' + c.productos.map(function (p) { return "<li><span class=\"text-ink/45\">" + p[1] + " ×</span> " + esc(p[0]) + "</li>"; }).join("") + '</ul></details>' +
           '<button type="button" class="vresp underline underline-offset-4 decoration-black/20 hover:decoration-black" data-id="' + esc(c.id) + '">Ver respaldo</button></div>' +
           '<span class="add mt-6 inline-flex justify-center rounded-full py-3.5 font-semibold transition ' + (c.proximamente ? 'bg-black/5 text-ink/45' : 'bg-ink text-white group-hover:bg-tomato') + '">' + (c.proximamente ? 'Próximamente' : 'Agregar al carro') + '</span></div></' + tag + '>';

@@ -373,3 +373,9 @@ body.con-carro{overflow:hidden}
 @media (max-width:600px){.mark{font-size:24px}}
 .carta .faq{border-top:1px solid rgba(46,36,32,.14);margin:26px 0 18px;padding-top:22px}
 .carta .faq h3{font:800 22px/1.2 Fraunces,Georgia,serif;margin:0 0 8px}
+/* v12: logo serio, monograma caja + nombre */
+.mark{display:inline-flex;align-items:center;gap:.4em;font:700 22px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#2E2420;text-decoration:none}
+.mark svg{width:1.45em;height:1.45em;flex:none;transform:none}
+.mark b{font-weight:700;color:inherit;background:none;padding:0;margin:0;transform:none}
+.foot .mark{color:#fff}
+:root{--cream:#F4F4F2}
