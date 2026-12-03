@@ -24,25 +24,21 @@
    "nombre": "Mommy Box Anual",
    "tamano": "plan",
    "entregas": 12,
-   "precio_mes": 286190,
-   "bajada": "La Mensual Full llega cada mes durante 12 meses. Pagas una vez y el precio queda congelado.",
-   "precio": 3434280,
-   "valor_super": 5725596,
-   "valor_super_mes": 477133,
+   "precio_mes": 281290,
+   "bajada": "Te llega la Mensual Full todos los meses, durante un año. Pagas una vez y te olvidas del súper grande.",
+   "precio": 3375480,
+   "valor_super": 5626764,
+   "valor_super_mes": 468897,
    "ahorro_pct": 40,
    "link_pago": "",
    "productos": [
     [
-     "Café Kimbo en grano Classico 1 kg",
-     1
-    ],
-    [
      "Caldo de gallina Maggi Chef 850 g",
-     2
+     3
     ],
     [
      "Mostaza Heinz 1 kg",
-     2
+     3
     ],
     [
      "Mayonesa Hellmann's 800 g",
@@ -54,19 +50,19 @@
     ],
     [
      "Salsa BBQ Traverso 1 kg",
-     2
+     3
     ],
     [
      "Ají crema Traverso 1 kg",
-     2
+     4
     ],
     [
      "Salsa de tomate Malloa 200 g",
-     12
+     10
     ],
     [
      "Té Supremo en hojas 250 g",
-     4
+     7
     ],
     [
      "Milo 800 g",
@@ -77,24 +73,20 @@
      2
     ],
     [
-     "Mix maní pasas almendras Evercrisp 150 g",
-     4
-    ],
-    [
      "Limpiador porcelanato Excell 900 cc",
-     5
+     10
     ],
     [
      "Limpiador desinfectante Igenix 900 ml",
-     6
+     8
     ],
     [
      "Cloro gel Igenix 900 ml",
-     6
+     9
     ],
     [
-     "Detergente Igenix higienizante 3 L",
-     4
+     "Detergente Omo Matic polvo 8,7 kg",
+     1
     ],
     [
      "KH7 limpiador baño gatillo 750 ml",
@@ -106,39 +98,35 @@
     ],
     [
      "Desodorante ambiental Poett 360 cc",
-     3
-    ],
-    [
-     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
-     5
+     4
     ],
     [
      "Toalla de papel Nova doble hoja 70 m",
-     3
+     4
     ],
     [
      "Jabón Dove barra 90 g",
-     10
+     12
     ],
     [
-     "Pasta dental Sensodyne Extra Fresh 90 g",
-     8
+     "Pasta dental Colgate Total 150 g",
+     6
     ],
     [
      "Cepillo dental Colgate pack 2",
-     5
+     10
     ],
     [
      "Shampoo Sedal 340 ml",
-     4
+     3
     ],
     [
      "Desodorante Rexona aerosol 150 ml",
-     5
+     3
     ],
     [
      "Espuma de afeitar Nivea Men Sensitive 200 ml",
-     4
+     6
     ],
     [
      "Crema Nivea lata 60 ml",
@@ -170,17 +158,14 @@
     "plan-anual-22.jpg",
     "plan-anual-23.jpg",
     "plan-anual-24.jpg",
-    "plan-anual-25.jpg",
-    "plan-anual-26.jpg",
-    "plan-anual-27.jpg",
-    "plan-anual-28.jpg"
+    "plan-anual-25.jpg"
    ],
    "fotos": [
-    "productos/kimbo-cafe.jpg",
     "productos/hellmanns-mayo.jpg",
     "productos/maggi-caldo.jpg",
-    "productos/igenix-3l.jpg",
-    "productos/elite-ultra.jpg",
+    "productos/traverso-bbq.jpg",
+    "productos/omo.jpg",
+    "productos/excell-porcelanato.jpg",
     "productos/dove-jabon-barra.jpg"
    ]
   },
@@ -189,25 +174,21 @@
    "nombre": "Mommy Box Semestral",
    "tamano": "plan",
    "entregas": 6,
-   "precio_mes": 290990,
-   "bajada": "La Mensual Full llega cada mes durante 6 meses. Pagas una vez y el precio queda congelado.",
-   "precio": 1745940,
-   "valor_super": 2862798,
-   "valor_super_mes": 477133,
+   "precio_mes": 283590,
+   "bajada": "Te llega la Mensual Full todos los meses, durante seis meses. Pagas una vez y el precio queda fijo.",
+   "precio": 1701540,
+   "valor_super": 2813382,
+   "valor_super_mes": 468897,
    "ahorro_pct": 39,
    "link_pago": "",
    "productos": [
     [
-     "Café Kimbo en grano Classico 1 kg",
-     1
-    ],
-    [
      "Caldo de gallina Maggi Chef 850 g",
-     2
+     3
     ],
     [
      "Mostaza Heinz 1 kg",
-     2
+     3
     ],
     [
      "Mayonesa Hellmann's 800 g",
@@ -219,19 +200,19 @@
     ],
     [
      "Salsa BBQ Traverso 1 kg",
-     2
+     3
     ],
     [
      "Ají crema Traverso 1 kg",
-     2
+     4
     ],
     [
      "Salsa de tomate Malloa 200 g",
-     12
+     10
     ],
     [
      "Té Supremo en hojas 250 g",
-     4
+     7
     ],
     [
      "Milo 800 g",
@@ -242,24 +223,20 @@
      2
     ],
     [
-     "Mix maní pasas almendras Evercrisp 150 g",
-     4
-    ],
-    [
      "Limpiador porcelanato Excell 900 cc",
-     5
+     10
     ],
     [
      "Limpiador desinfectante Igenix 900 ml",
-     6
+     8
     ],
     [
      "Cloro gel Igenix 900 ml",
-     6
+     9
     ],
     [
-     "Detergente Igenix higienizante 3 L",
-     4
+     "Detergente Omo Matic polvo 8,7 kg",
+     1
     ],
     [
      "KH7 limpiador baño gatillo 750 ml",
@@ -271,39 +248,35 @@
     ],
     [
      "Desodorante ambiental Poett 360 cc",
-     3
-    ],
-    [
-     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
-     5
+     4
     ],
     [
      "Toalla de papel Nova doble hoja 70 m",
-     3
+     4
     ],
     [
      "Jabón Dove barra 90 g",
-     10
+     12
     ],
     [
-     "Pasta dental Sensodyne Extra Fresh 90 g",
-     8
+     "Pasta dental Colgate Total 150 g",
+     6
     ],
     [
      "Cepillo dental Colgate pack 2",
-     5
+     10
     ],
     [
      "Shampoo Sedal 340 ml",
-     4
+     3
     ],
     [
      "Desodorante Rexona aerosol 150 ml",
-     5
+     3
     ],
     [
      "Espuma de afeitar Nivea Men Sensitive 200 ml",
-     4
+     6
     ],
     [
      "Crema Nivea lata 60 ml",
@@ -335,17 +308,14 @@
     "plan-semestral-22.jpg",
     "plan-semestral-23.jpg",
     "plan-semestral-24.jpg",
-    "plan-semestral-25.jpg",
-    "plan-semestral-26.jpg",
-    "plan-semestral-27.jpg",
-    "plan-semestral-28.jpg"
+    "plan-semestral-25.jpg"
    ],
    "fotos": [
-    "productos/kimbo-cafe.jpg",
     "productos/hellmanns-mayo.jpg",
     "productos/maggi-caldo.jpg",
-    "productos/igenix-3l.jpg",
-    "productos/elite-ultra.jpg",
+    "productos/traverso-bbq.jpg",
+    "productos/omo.jpg",
+    "productos/excell-porcelanato.jpg",
     "productos/dove-jabon-barra.jpg"
    ]
   },
@@ -353,51 +323,43 @@
    "id": "mommy-trimestral",
    "nombre": "Mommy Box Trimestral",
    "tamano": "trimestre",
-   "bajada": "Compra de 2 a 3 meses para una familia grande, solo no perecibles: despensa, limpieza, papel, cuidado personal y pañales.",
-   "precio": 822390,
-   "valor_super": 1322439,
-   "ahorro_pct": 37,
+   "bajada": "Para llenar la despensa de una familia grande por dos o tres meses. Despensa, limpieza, cuidado personal y pañales. Nada que se eche a perder.",
+   "precio": 825190,
+   "valor_super": 1352816,
+   "ahorro_pct": 39,
    "link_pago": "",
    "productos": [
     [
-     "Café Kimbo en grano Classico 1 kg",
-     3
-    ],
-    [
      "Caldo de gallina Maggi Chef 850 g",
-     3
+     4
     ],
     [
      "Mostaza Heinz 1 kg",
-     3
+     4
     ],
     [
      "Té Supremo en hojas 250 g",
-     7
+     10
     ],
     [
      "Salsa BBQ Traverso 1 kg",
-     3
+     4
     ],
     [
      "Ají crema Traverso 1 kg",
-     3
+     4
     ],
     [
      "Salsa de tomate Malloa 200 g",
-     35
-    ],
-    [
-     "Mix maní pasas almendras Evercrisp 150 g",
-     14
+     20
     ],
     [
      "Ketchup Kraft 850 g",
-     5
+     7
     ],
     [
      "Miel Panales del Sur 500 g",
-     3
+     4
     ],
     [
      "Mayonesa Hellmann's 800 g",
@@ -405,83 +367,79 @@
     ],
     [
      "Milo 800 g",
-     5
-    ],
-    [
-     "Mermelada Watts guinda o damasco 1 kg",
-     5
-    ],
-    [
-     "Arroz Miraflores G2 1 kg",
-     14
-    ],
-    [
-     "Limpiador porcelanato Excell 900 cc",
-     5
-    ],
-    [
-     "Cloro gel Igenix 900 ml",
-     10
-    ],
-    [
-     "Limpiador desinfectante Igenix 900 ml",
-     17
-    ],
-    [
-     "Detergente Igenix higienizante 3 L",
-     10
-    ],
-    [
-     "KH7 limpiador baño gatillo 750 ml",
-     5
-    ],
-    [
-     "Desodorante ambiental Poett 360 cc",
-     10
-    ],
-    [
-     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
-     19
-    ],
-    [
-     "Toalla de papel Nova doble hoja 70 m",
-     14
-    ],
-    [
-     "Lavalozas Quix concentrado 750 ml",
-     10
-    ],
-    [
-     "Jabón Dove barra 90 g",
-     28
-    ],
-    [
-     "Pasta dental Sensodyne Extra Fresh 90 g",
-     19
-    ],
-    [
-     "Cepillo dental Colgate pack 2",
      7
     ],
     [
+     "Mermelada Watts guinda o damasco 1 kg",
+     7
+    ],
+    [
+     "Arroz Miraflores G2 1 kg",
+     20
+    ],
+    [
+     "Limpiador porcelanato Excell 900 cc",
+     20
+    ],
+    [
+     "Cloro gel Igenix 900 ml",
+     13
+    ],
+    [
+     "Limpiador desinfectante Igenix 900 ml",
+     23
+    ],
+    [
+     "Detergente Omo Matic polvo 8,7 kg",
+     3
+    ],
+    [
+     "KH7 limpiador baño gatillo 750 ml",
+     7
+    ],
+    [
+     "Desodorante ambiental Poett 360 cc",
+     13
+    ],
+    [
+     "Toalla de papel Nova doble hoja 70 m",
+     20
+    ],
+    [
+     "Lavalozas Quix concentrado 750 ml",
+     13
+    ],
+    [
+     "Jabón Dove barra 90 g",
+     39
+    ],
+    [
+     "Pasta dental Colgate Total 150 g",
+     20
+    ],
+    [
+     "Cepillo dental Colgate pack 2",
+     20
+    ],
+    [
      "Espuma de afeitar Nivea Men Sensitive 200 ml",
-     5
+     7
     ],
     [
      "Desodorante Rexona aerosol 150 ml",
-     19
-    ],
-    [
-     "Shampoo Sedal 340 ml",
      10
     ],
     [
+     "Shampoo Sedal 340 ml",
+     7
+    ],
+    [
      "Crema Nivea lata 60 ml",
-     5
+     7
     ],
     [
      "Pañales Babysec Super Premium XXG 14 un",
-     19
+     26
     ]
    ],
    "respaldo": [
@@ -512,41 +470,34 @@
     "mommy-trimestral-25.jpg",
     "mommy-trimestral-26.jpg",
     "mommy-trimestral-27.jpg",
-    "mommy-trimestral-28.jpg",
-    "mommy-trimestral-29.jpg",
-    "mommy-trimestral-30.jpg",
-    "mommy-trimestral-31.jpg"
+    "mommy-trimestral-28.jpg"
    ],
    "fotos": [
-    "productos/kimbo-cafe.jpg",
+    "productos/maggi-caldo.jpg",
     "productos/hellmanns-mayo.jpg",
     "productos/quix.jpg",
-    "productos/elite-ultra.jpg",
+    "productos/omo.jpg",
     "productos/dove-jabon-barra.jpg",
-    "productos/sensodyne-extra-fresh.jpg"
+    "productos/colgate-total.jpg"
    ]
   },
   {
    "id": "mommy-mensual-full",
    "nombre": "Mommy Box Mensual Full",
    "tamano": "mes",
-   "bajada": "Las tres cajas del mes juntas: despensa, limpieza y cuidado personal.",
-   "precio": 319590,
-   "valor_super": 477133,
+   "bajada": "Todo lo del mes en una caja: despensa, limpieza y baño.",
+   "precio": 314090,
+   "valor_super": 468897,
    "ahorro_pct": 33,
    "link_pago": "",
    "productos": [
     [
-     "Café Kimbo en grano Classico 1 kg",
-     1
-    ],
-    [
      "Caldo de gallina Maggi Chef 850 g",
-     2
+     3
     ],
     [
      "Mostaza Heinz 1 kg",
-     2
+     3
     ],
     [
      "Mayonesa Hellmann's 800 g",
@@ -558,19 +509,19 @@
     ],
     [
      "Salsa BBQ Traverso 1 kg",
-     2
+     3
     ],
     [
      "Ají crema Traverso 1 kg",
-     2
+     4
     ],
     [
      "Salsa de tomate Malloa 200 g",
-     12
+     10
     ],
     [
      "Té Supremo en hojas 250 g",
-     4
+     7
     ],
     [
      "Milo 800 g",
@@ -581,24 +532,20 @@
      2
     ],
     [
-     "Mix maní pasas almendras Evercrisp 150 g",
-     4
-    ],
-    [
      "Limpiador porcelanato Excell 900 cc",
-     5
+     10
     ],
     [
      "Limpiador desinfectante Igenix 900 ml",
-     6
+     8
     ],
     [
      "Cloro gel Igenix 900 ml",
-     6
+     9
     ],
     [
-     "Detergente Igenix higienizante 3 L",
-     4
+     "Detergente Omo Matic polvo 8,7 kg",
+     1
     ],
     [
      "KH7 limpiador baño gatillo 750 ml",
@@ -610,39 +557,35 @@
     ],
     [
      "Desodorante ambiental Poett 360 cc",
-     3
-    ],
-    [
-     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
-     5
+     4
     ],
     [
      "Toalla de papel Nova doble hoja 70 m",
-     3
+     4
     ],
     [
      "Jabón Dove barra 90 g",
-     10
+     12
     ],
     [
-     "Pasta dental Sensodyne Extra Fresh 90 g",
-     8
+     "Pasta dental Colgate Total 150 g",
+     6
     ],
     [
      "Cepillo dental Colgate pack 2",
-     5
+     10
     ],
     [
      "Shampoo Sedal 340 ml",
-     4
+     3
     ],
     [
      "Desodorante Rexona aerosol 150 ml",
-     5
+     3
     ],
     [
      "Espuma de afeitar Nivea Men Sensitive 200 ml",
-     4
+     6
     ],
     [
      "Crema Nivea lata 60 ml",
@@ -674,17 +617,14 @@
     "mommy-mensual-full-22.jpg",
     "mommy-mensual-full-23.jpg",
     "mommy-mensual-full-24.jpg",
-    "mommy-mensual-full-25.jpg",
-    "mommy-mensual-full-26.jpg",
-    "mommy-mensual-full-27.jpg",
-    "mommy-mensual-full-28.jpg"
+    "mommy-mensual-full-25.jpg"
    ],
    "fotos": [
-    "productos/kimbo-cafe.jpg",
     "productos/hellmanns-mayo.jpg",
     "productos/maggi-caldo.jpg",
-    "productos/igenix-3l.jpg",
-    "productos/elite-ultra.jpg",
+    "productos/traverso-bbq.jpg",
+    "productos/omo.jpg",
+    "productos/excell-porcelanato.jpg",
     "productos/dove-jabon-barra.jpg"
    ]
   },
@@ -692,23 +632,19 @@
    "id": "despensa-mes",
    "nombre": "Despensa del mes",
    "tamano": "mes",
-   "bajada": "La despensa del mes, de marcas conocidas.",
-   "precio": 122690,
-   "valor_super": 177828,
+   "bajada": "El té, las salsas, el Milo y lo que no puede faltar en la despensa.",
+   "precio": 101190,
+   "valor_super": 146695,
    "ahorro_pct": 31,
    "link_pago": "",
    "productos": [
     [
-     "Café Kimbo en grano Classico 1 kg",
-     1
-    ],
-    [
      "Caldo de gallina Maggi Chef 850 g",
-     2
+     3
     ],
     [
      "Mostaza Heinz 1 kg",
-     2
+     3
     ],
     [
      "Mayonesa Hellmann's 800 g",
@@ -720,19 +656,19 @@
     ],
     [
      "Salsa BBQ Traverso 1 kg",
-     2
+     3
     ],
     [
      "Ají crema Traverso 1 kg",
-     2
+     4
     ],
     [
      "Salsa de tomate Malloa 200 g",
-     12
+     10
     ],
     [
      "Té Supremo en hojas 250 g",
-     4
+     7
     ],
     [
      "Milo 800 g",
@@ -741,10 +677,6 @@
     [
      "Miel Panales del Sur 500 g",
      2
-    ],
-    [
-     "Mix maní pasas almendras Evercrisp 150 g",
-     4
     ]
    ],
    "respaldo": [
@@ -757,12 +689,9 @@
     "despensa-mes-7.jpg",
     "despensa-mes-8.jpg",
     "despensa-mes-9.jpg",
-    "despensa-mes-10.jpg",
-    "despensa-mes-11.jpg",
-    "despensa-mes-12.jpg"
+    "despensa-mes-10.jpg"
    ],
    "fotos": [
-    "productos/kimbo-cafe.jpg",
     "productos/hellmanns-mayo.jpg",
     "productos/heinz-mostaza.jpg",
     "productos/maggi-caldo.jpg",
@@ -774,27 +703,27 @@
    "id": "limpieza-mes",
    "nombre": "Limpieza del mes",
    "tamano": "mes",
-   "bajada": "Limpieza y papel para el mes, de marcas conocidas.",
-   "precio": 97690,
-   "valor_super": 141610,
+   "bajada": "Todo para la casa: pisos, baño, cocina, ropa y toalla de papel.",
+   "precio": 104290,
+   "valor_super": 151278,
    "ahorro_pct": 31,
    "link_pago": "",
    "productos": [
     [
      "Limpiador porcelanato Excell 900 cc",
-     5
+     10
     ],
     [
      "Limpiador desinfectante Igenix 900 ml",
-     6
+     8
     ],
     [
      "Cloro gel Igenix 900 ml",
-     6
+     9
     ],
     [
-     "Detergente Igenix higienizante 3 L",
-     4
+     "Detergente Omo Matic polvo 8,7 kg",
+     1
     ],
     [
      "KH7 limpiador baño gatillo 750 ml",
@@ -806,15 +735,11 @@
     ],
     [
      "Desodorante ambiental Poett 360 cc",
-     3
-    ],
-    [
-     "Papel higiénico Elite Ultra doble hoja 4 x 50 m",
-     5
+     4
     ],
     [
      "Toalla de papel Nova doble hoja 70 m",
-     3
+     4
     ]
    ],
    "respaldo": [
@@ -825,51 +750,50 @@
     "limpieza-mes-5.jpg",
     "limpieza-mes-6.jpg",
     "limpieza-mes-7.jpg",
-    "limpieza-mes-8.jpg",
-    "limpieza-mes-9.jpg"
+    "limpieza-mes-8.jpg"
    ],
    "fotos": [
     "productos/excell-porcelanato.jpg",
     "productos/igenix-limpiador.jpg",
-    "productos/igenix-3l.jpg",
+    "productos/omo.jpg",
     "productos/kh7-bano.jpg",
     "productos/quix.jpg",
-    "productos/elite-ultra.jpg"
+    "productos/poett.jpg"
    ]
   },
   {
    "id": "cuidado-mes",
    "nombre": "Cuidado personal del mes",
    "tamano": "mes",
-   "bajada": "Cuidado personal para el mes, de marcas conocidas.",
-   "precio": 108790,
-   "valor_super": 157695,
+   "bajada": "Lo del baño para toda la familia: jabón, pasta y cepillo de dientes, shampoo y desodorante.",
+   "precio": 117890,
+   "valor_super": 170924,
    "ahorro_pct": 31,
    "link_pago": "",
    "productos": [
     [
      "Jabón Dove barra 90 g",
-     10
+     12
     ],
     [
-     "Pasta dental Sensodyne Extra Fresh 90 g",
-     8
+     "Pasta dental Colgate Total 150 g",
+     6
     ],
     [
      "Cepillo dental Colgate pack 2",
-     5
+     10
     ],
     [
      "Shampoo Sedal 340 ml",
-     4
+     3
     ],
     [
      "Desodorante Rexona aerosol 150 ml",
-     5
+     3
     ],
     [
      "Espuma de afeitar Nivea Men Sensitive 200 ml",
-     4
+     6
     ],
     [
      "Crema Nivea lata 60 ml",
@@ -887,7 +811,7 @@
    ],
    "fotos": [
     "productos/dove-jabon-barra.jpg",
-    "productos/sensodyne-extra-fresh.jpg",
+    "productos/colgate-total.jpg",
     "productos/colgate-cepillo.jpg",
     "productos/sedal.jpg",
     "productos/rexona.jpg",
