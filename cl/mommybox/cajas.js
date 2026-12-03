@@ -50,7 +50,7 @@
       [anualPlan >= 1920000, "Ñuñoa", "Gracias a Mommy Box me ahorro el agua, la luz, el gas y el internet de todo el año.", "1757787697646-e84d5490add1"],
       [full12 >= 1200000, "Chicureo", "Gracias a Mommy Box me ahorro la luz y el gas de todo el año.", "1607324772107-8ad6740ca195"],
       [tri >= 375000, "Huechuraba", "Gracias a Mommy Box, con una sola caja Trimestral me ahorro " + col(tri) + ".", "1503676260728-1c00da094a0b"],
-      [desp12 >= 400000, "Peñalolén", "Gracias a Mommy Box, comprando solo la despensa del mes me ahorro " + Math.min(4, Math.floor(desp12 / 200000)) + " cuotas de contribuciones al año.", "1545601445-4d6a0a0565f0"],
+      [desp12 >= 400000, "Peñalolén", "Gracias a Mommy Box, comprando solo la despensa del mes me ahorro " + Math.min(4, Math.floor(desp12 / 200000)) + " cuotas de contribuciones al año.", "1588964895597-cfccd6e2dbf9"],
       [full12 >= 350000, "La Dehesa", "Gracias a Mommy Box me ahorro " + Math.floor(full12 / 350000) + " cuotas del auto al año con la caja del mes.", "1756142008330-87dc106322a4"]
     ];
         cont.innerHTML = L.filter(function (x) { return x[0]; }).map(function (x, i) {
