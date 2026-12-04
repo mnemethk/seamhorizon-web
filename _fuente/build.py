@@ -193,7 +193,8 @@ fam_svg = f'''<svg class="famsvg" viewBox="0 380 1100 1270" role="img" aria-labe
 <path class="stitch" d="M40 545 C120 470 150 560 190 518 S330 470 440 520 S600 560 680 515 S860 470 935 520 S1040 560 1080 500"/>
 </svg>'''
 
-TRAYECTO = "https://www.trayectobookstore.cl/el-hipopotamo-carlos"
+TRAYECTO = "https://editorial-trayecto.cl/producto/el-hipopotamo-carlos/"
+BOOKSTORE = "https://www.trayectobookstore.cl/el-hipopotamo-carlos"
 LEO = "https://leolibros.cl/products/el-hipopotamo-carlos-9789564066844"
 
 home_faqs = [
@@ -638,7 +639,7 @@ emi_faqs = [
     ("¿Son cuentos de animales?", "Sí. En cada cuento Emi y Atín, dos hermanos, conocen a un animal nuevo: una ballena, un pulpo, un conejo, un chanchito, un flamenco, una jirafa y muchos más."),
     ("¿Sirven como cuentos para dormir?", "Sí. Son cuentos cortos, pensados para leer en voz alta con los niños, y funcionan muy bien antes de dormir."),
     ("¿Dónde comprar los cuentos de Emi y Atín?", "En Amazon: cada cuento en Kindle a USD 3,99 (gratis con Kindle Unlimited) y en tapa blanda a USD 11,99, y el libro con los 22 cuentos. El hipopótamo Carlos también está en librerías de Chile."),
-    ("¿Cuál fue el primer cuento?", "El hipopótamo Carlos, publicado por la editorial Trayecto Comunicaciones. Es el único que está en librerías de Chile: Trayecto Bookstore (CLP 17.990), LeoLibros y otras. Los demás cuentos se compran en Amazon, en Kindle o en papel."),
+    ("¿Cuál fue el primer cuento?", "El hipopótamo Carlos, publicado por la editorial Trayecto Comunicaciones. Es el único que está en librerías de Chile: el sitio de Editorial Trayecto (CLP 17.990), Trayecto Bookstore, LeoLibros y otras. Los demás cuentos se compran en Amazon, en Kindle o en papel."),
     ("¿Para qué edad son?", "Para niños de 3 a 8 años. Los más chicos los disfrutan leídos en voz alta y los más grandes pueden leerlos solos."),
     ("¿Hay que leerlos en orden?", "No. Cada cuento es independiente."),
     ("¿Quiénes son Emi y Atín?", "Emilia y Agustín, los hijos del autor, Matías Esteban Nemeth, y de Stefanie. Los cuentos están dedicados a ellos."),
@@ -718,15 +719,15 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 {faq_html(emi_faqs)}'''
 page("las-amistades-de-emi-y-atin.html", "emi", "Cuentos infantiles de animales para niños de 3 a 8 años en Amazon | Las Amistades de Emi y Atín",
      "Cuentos infantiles ilustrados en acuarela para leer y para dormir: dos hermanos, Emi y Atín, y sus amigos animales. En Amazon: Kindle USD 3,99 cada cuento, gratis en Kindle Unlimited, tapa blanda y libro con 22 cuentos.",
-     emi_body, [ORG, MATIAS, {"@type": "Book", "name": "El hipopótamo Carlos", "isbn": "9789564066844", "author": {"@id": BASE + "/#matias"}, "publisher": {"@type": "Organization", "name": "Trayecto Comunicaciones"}, "inLanguage": "es", "genre": "Cuento infantil", "about": "El egoísmo", "isPartOf": {"@id": BASE + "/las-amistades-de-emi-y-atin.html#serie"}, "bookFormat": "https://schema.org/Paperback", "offers": [{"@type": "Offer", "url": TRAYECTO, "price": "17990", "priceCurrency": "CLP", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Trayecto Bookstore"}}, {"@type": "Offer", "url": LEO, "price": "18000", "priceCurrency": "CLP", "seller": {"@type": "Organization", "name": "LeoLibros"}}]}, emi_series, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Las Amistades de Emi y Atín", "/las-amistades-de-emi-y-atin.html")]), faq_ld(emi_faqs)],
+     emi_body, [ORG, MATIAS, {"@type": "Book", "name": "El hipopótamo Carlos", "isbn": "9789564066844", "author": {"@id": BASE + "/#matias"}, "publisher": {"@type": "Organization", "name": "Trayecto Comunicaciones"}, "inLanguage": "es", "genre": "Cuento infantil", "about": "El egoísmo", "isPartOf": {"@id": BASE + "/las-amistades-de-emi-y-atin.html#serie"}, "bookFormat": "https://schema.org/Paperback", "offers": [{"@type": "Offer", "url": TRAYECTO, "price": "17990", "priceCurrency": "CLP", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Editorial Trayecto"}}, {"@type": "Offer", "url": LEO, "price": "18000", "priceCurrency": "CLP", "seller": {"@type": "Organization", "name": "LeoLibros"}}]}, emi_series, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Las Amistades de Emi y Atín", "/las-amistades-de-emi-y-atin.html")]), faq_ld(emi_faqs)],
      og="img/las-amistades-de-emi-y-atin.jpg", ogtype="book")
 
 # ======================================================================
 # EL HIPOPÓTAMO CARLOS (Trayecto)
 # ======================================================================
 STORES = [
-    ("Trayecto Bookstore", "la librería de la editorial", "17.990", TRAYECTO),
-    ("Editorial Trayecto", "sitio de la editorial", "18.990", "https://editorial-trayecto.cl/producto/el-hipopotamo-carlos/"),
+    ("Editorial Trayecto", "sitio oficial de la editorial", "17.990", TRAYECTO),
+    ("Trayecto Bookstore", "la librería de la editorial", "17.990", BOOKSTORE),
     ("Buscalibre Chile", "despacho a todo Chile", "17.990", "https://www.buscalibre.cl/libro-el-hipopotamo-carlos/9789564066844/p/68527873"),
     ("Antártica", "librerías y tienda online", "17.990", "https://www.antartica.cl/el-hipopotamo-carlos-9789564066844.html"),
     ("LeoLibros · Qué Leo Copiapó", "tienda online", "18.000", LEO),
@@ -752,7 +753,7 @@ PRESS = [
 press_html = "".join(f'<article class="press" id="{k}"><span class="pdate">Comunicado de prensa · {d}</span><h3>{E(t)}</h3>' + "".join(f"<p>{E(x)}</p>" for x in ps) + '<p class="pcontact">Contacto de prensa: <a href="mailto:matias@seamhorizon.com?subject=Prensa%20El%20hipop%C3%B3tamo%20Carlos">matias@seamhorizon.com</a></p></article>' for k, d, t, ps in PRESS)
 cl_faqs = [
     ("¿Sirve para enseñar a compartir?", "Sí. Es un cuento sobre el egoísmo y sus consecuencias: Carlos se queda con toda la comida del pantano y descubre que compartir es mejor que quererlo todo. Sirve para conversar con niños en la casa, el jardín o el colegio."),
-    ("¿Dónde comprar El hipopótamo Carlos?", "En Trayecto Bookstore, en el sitio de Editorial Trayecto, Buscalibre Chile, Antártica, LeoLibros, Librería Lolita y Libra Independent Bookstore. Los precios van de CLP 17.990 a CLP 18.990."),
+    ("¿Dónde comprar El hipopótamo Carlos?", "En el sitio oficial de Editorial Trayecto, en Trayecto Bookstore, Buscalibre Chile, Antártica, LeoLibros, Librería Lolita y Libra Independent Bookstore. Los precios van de CLP 17.990 a CLP 18.990."),
     ("¿Quién publica El hipopótamo Carlos?", "Es una edición y publicación exclusiva de Editorial Trayecto (Trayecto Comunicaciones), de Santiago de Chile, que también lo distribuye en librerías del país."),
     ("¿Está postulado a algún premio?", "Sí. En diciembre de 2026 fue postulado al Premio a la Edición 2026 de la Cámara Chilena del Libro, en la categoría Libros para niñas y niños. El premio se entrega hace 21 años para reconocer la labor editorial en Chile."),
     ("¿Cuándo se lanzó?", "Tuvo preventa en julio de 2026 y su lanzamiento fue el 9 de septiembre de 2026 en el espacio de Trayecto, en Santiago."),
@@ -777,15 +778,15 @@ cl_press_ld = [{"@type": "NewsArticle", "@id": BASE + f"/cl/el-hipopotamo-carlos
                 "author": {"@id": BASE + "/#seam"}, "publisher": {"@id": BASE + "/#seam"}, "about": {"@id": BASE + "/cl/el-hipopotamo-carlos.html#libro"}, "inLanguage": "es",
                 "image": BASE + "/img/carlos-portada.jpg"} for k, d, t, ps in PRESS]
 cl_flip = flip([[1], [6], [7], [8], [9], [10]], "carlos", 823, 697, "El hipopótamo Carlos, edición de Editorial Trayecto",
-    f'<span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">¿Y ahora qué pasa?</span><h3>Llega la sequía y Carlos tiene toda la comida.</h3><p>El final está en el libro impreso, en 7 librerías de Chile.</p><div class="btns"><a class="btn solid" href="{TRAYECTO}">Trayecto Bookstore <small>CLP 17.990</small></a><a class="btn" href="#librerias">Ver todas las librerías</a></div>',
+    f'<span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">¿Y ahora qué pasa?</span><h3>Llega la sequía y Carlos tiene toda la comida.</h3><p>El final está en el libro impreso, en 7 librerías de Chile.</p><div class="btns"><a class="btn solid" href="{TRAYECTO}">Editorial Trayecto <small>CLP 17.990</small></a><a class="btn" href="#librerias">Ver todas las librerías</a></div>',
     "Hojeador de las primeras páginas de El hipopótamo Carlos")
 cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 <div><span class="excl">Edición y publicación exclusiva de Editorial Trayecto</span> <span class="excl prem">Postulado al Premio a la Edición 2026 · Cámara Chilena del Libro</span>
 <h1>El hipopótamo Carlos</h1>
 <p class="ttag">«Una aventura que enseña que compartir siempre es mejor que quererlo todo.»<span>Editorial Trayecto</span></p>
 <p class="lede">Carlos es un hipopótamo grande y fuerte que decide quedarse con toda la comida para él. Un cuento sobre el egoísmo para leer con los niños y conversar después.</p>
-<div class="buyin" id="librerias"><a class="btn solid big tbuy" href="{TRAYECTO}">Cómpralo en Trayecto Bookstore <small>CLP 17.990</small></a>
-<p class="alsoin">También lo encuentras en librerías como {", ".join(n.split(" · ")[0] for n, d, pr, u in STORES[2:-1])} y {STORES[-1][0]}.</p>
+<div class="buyin" id="librerias"><a class="btn solid big tbuy" href="{TRAYECTO}">Cómpralo en Editorial Trayecto <small>CLP 17.990</small></a>
+<p class="alsoin">También lo encuentras en librerías como {", ".join(n.split(" · ")[0] for n, d, pr, u in STORES[1:-1])} y {STORES[-1][0]}.</p>
 <a class="vol" href="#volumen">¿Necesitas varios? Compra por volumen →</a></div>
 <p class="meta">Texto de Matías Esteban Nemeth · Ilustraciones de Carolina Lucero · ISBN 978-956-406-684-4</p></div>
 <div class="cbook"><img src="img/carlos-mockup.jpg" alt="Libro El hipopótamo Carlos de Matías Nemeth, ilustrado por Carolina Lucero, Editorial Trayecto" width="920" height="780"></div>
@@ -957,14 +958,14 @@ page("trabaja-con-nosotros.html", "trabajo", "Trabaja con nosotros | Expertos en
 gu_faqs = [
     ("¿Qué cuento sirve para enseñar a compartir?", "El hipopótamo Carlos cuenta la historia de un hipopótamo que se queda con toda la comida del pantano y descubre lo que le pasa a los demás y a él mismo. Sirve para conversar sobre compartir, el egoísmo y las consecuencias de lo que hacemos."),
     ("¿Para qué edad es esta guía?", "Para niños de jardín infantil y primeros años de colegio, leyendo el cuento en voz alta con un adulto."),
-    ("¿La guía es gratis?", "Sí. Las preguntas y actividades de esta página se pueden usar libremente en la sala o en la casa. El libro se compra en Trayecto Bookstore (CLP 17.990) y en librerías de Chile."),
+    ("¿La guía es gratis?", "Sí. Las preguntas y actividades de esta página se pueden usar libremente en la sala o en la casa. El libro se compra en el sitio de Editorial Trayecto (CLP 17.990) y en librerías de Chile."),
     ("¿Se puede comprar el libro para todo un curso?", "Sí. Para colegios, jardines y bibliotecas hay compra por volumen coordinada con Editorial Trayecto. Escribe a matias@seamhorizon.com."),
 ]
 gu_body = f'''<section class="band chero"><div class="wrap">
 <span class="excl">Guía gratis para profes, educadoras y familias</span>
 <h1 style="max-width:18ch">Un cuento sobre compartir para niños</h1>
 <p class="lede" style="max-width:60ch">Preguntas y actividades para trabajar <b>El hipopótamo Carlos</b> en el jardín, el colegio o la casa. Un cuento sobre el egoísmo y sus consecuencias, en edición y publicación exclusiva de Editorial Trayecto.</p>
-<div class="btns"><a class="btn solid" href="{TRAYECTO}">Cómpralo en Trayecto Bookstore <small>CLP 17.990</small></a><a class="btn" href="cl/el-hipopotamo-carlos.html">Hojear las primeras páginas</a></div>
+<div class="btns"><a class="btn solid" href="{TRAYECTO}">Cómpralo en Editorial Trayecto <small>CLP 17.990</small></a><a class="btn" href="cl/el-hipopotamo-carlos.html">Hojear las primeras páginas</a></div>
 </div></section>
 
 <section class="band"><div class="wrap gu">
@@ -998,7 +999,7 @@ gu_body = f'''<section class="band chero"><div class="wrap">
 <div><span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Para tu sala o biblioteca</span>
 <h2>Libros para todo el curso</h2>
 <p>Colegios, jardines y bibliotecas pueden pedir el libro por volumen. El pedido se coordina con Editorial Trayecto.</p></div>
-<div class="vbox"><a class="btn solid" href="{mt("Compra por volumen: El hipopótamo Carlos para colegio")}">Pedir cotización por volumen</a><a class="btn" href="{TRAYECTO}">Un ejemplar en Trayecto Bookstore</a></div>
+<div class="vbox"><a class="btn solid" href="{mt("Compra por volumen: El hipopótamo Carlos para colegio")}">Pedir cotización por volumen</a><a class="btn" href="{TRAYECTO}">Un ejemplar en Editorial Trayecto</a></div>
 </div></section>
 {faq_html(gu_faqs)}'''
 page("cl/cuento-sobre-compartir-para-ninos.html", "carlos", "Cuento sobre compartir para niños: guía gratis con preguntas y actividades | El hipopótamo Carlos",
