@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/Fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="cajas.css?v=25">
-<link rel="stylesheet" href="mb.css?v=9">
+<link rel="stylesheet" href="mb.css?v=10">
 </head>
 <body class="mb bg-white text-ink antialiased">
 
@@ -99,6 +99,21 @@
   </div>
 </section>
 
+<section class="mb-sub py-16 lg:py-20 bg-white" id="suscripcion">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="rounded-[28px] bg-white ring-1 ring-black/10 px-7 py-12 sm:px-12 lg:px-16 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8">
+        <h2 class="font-display text-4xl sm:text-5xl tracking-tight">Suscripción Mommy Box</h2>
+        <p class="mt-4 font-display text-3xl text-tomato tracking-tight">$9.990 al mes</p>
+        <p class="mt-2 text-lg sm:text-xl text-ink/70">5 despachos gratis al mes.</p>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <a href="mailto:matias@seamhorizon.com?subject=Quiero%20la%20Suscripci%C3%B3n%20Mommy%20Box" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white px-7 py-4 text-lg font-semibold hover:bg-ink transition">Quiero suscribirme <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.3 3.3a1 1 0 011.4 0l6 6a1 1 0 010 1.4l-6 6a1 1 0 01-1.4-1.4L14.6 11H3a1 1 0 110-2h11.6l-4.3-4.3a1 1 0 010-1.4z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="mb-nace py-20 lg:py-28 bg-white border-t border-black/5" id="nace">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
     <div class="lg:col-span-5">
@@ -130,14 +145,14 @@
 <section class="mb-vuelta py-20 lg:py-24 bg-white border-t border-black/5 overflow-hidden">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex items-end justify-between gap-6">
-      <h2 class="font-display text-4xl sm:text-5xl tracking-tight max-w-2xl">Gracias a Mommy Box…</h2>
+      <h2 class="font-display text-4xl sm:text-5xl tracking-tight max-w-2xl">¿Qué haces con lo que ahorras?</h2>
       <div class="hidden sm:flex gap-2">
         <button type="button" id="vprev" aria-label="Anterior" class="grid place-items-center size-12 rounded-full ring-1 ring-black/15 hover:bg-ink hover:text-white transition"><svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.7 16.7a1 1 0 01-1.4 0l-6-6a1 1 0 010-1.4l6-6a1 1 0 011.4 1.4L5.4 9H17a1 1 0 110 2H5.4l4.3 4.3a1 1 0 010 1.4z"/></svg></button>
         <button type="button" id="vnext" aria-label="Siguiente" class="grid place-items-center size-12 rounded-full ring-1 ring-black/15 hover:bg-ink hover:text-white transition"><svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.3 3.3a1 1 0 011.4 0l6 6a1 1 0 010 1.4l-6 6a1 1 0 01-1.4-1.4L14.6 11H3a1 1 0 110-2h11.6l-4.3-4.3a1 1 0 010-1.4z"/></svg></button>
       </div>
     </div>
     <div id="voces" class="mt-10 -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4" tabindex="0" aria-label="Ejemplos de ahorro"></div>
-    <p class="mt-4 text-[13px] text-ink/50 max-w-3xl" id="vnota">Perfiles de ejemplo, no clientes reales.</p>
+    <p class="mt-4 text-[13px] text-ink/50 max-w-3xl" id="vnota">Calculado con nuestras cajas y precios de esta semana.</p>
     <details class="mt-1 text-[12px] text-ink/45 max-w-3xl"><summary class="cursor-pointer">Supuestos</summary><p class="mt-2" id="vref"></p></details>
   </div>
 </section>
@@ -213,6 +228,6 @@
   </div>
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 border-t border-black/10 text-xs text-ink/50">© 2026 Mommy Box · Precios con IVA · Fotos: Pexels y Unsplash.</div>
 </footer>
-<script src="cajas.js?v=32"></script>
+<script src="cajas.js?v=33"></script>
 </body>
 </html>

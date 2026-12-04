@@ -45,24 +45,24 @@
     var sem = ah(by("plan-semestral")), limp12 = ah(by("limpieza-mes")) * 12, cuid12 = ah(by("cuidado-mes")) * 12;
     var mill = Math.floor(anualPlan / 1000000);
     var L = [
-      [anualPlan >= 2000000, "Profesional de 40, Vitacura", "Ahorro más de $" + mill + ".000.000 al año. Ahora lo invierto.", "1624224971170-2f84fed5eb5e", "1579621970795-87facc2f976d"],
-      [anualPlan >= 2000000, "Papá de 3, Lo Barnechea", "Me ahorro un mes de dividendo al año.", "1791806879855-c74030441705", "1560518883-ce09059eeffa"],
-      [anualPlan >= 2000000, "Papá de 50 con hijos grandes, Vitacura", "Las vacaciones en la playa nos salen gratis.", "1639242210298-27861f84eab1", "1531129630896-1744cab0cafd"],
-      [anualPlan >= 1500000, "Mamá de 2, Las Condes", "Me ahorro " + col(anualPlan) + " al año.", "1758600434473-b8694347de49", "1594608661623-aa0bd3a69d98"],
-      [full12 >= 350000, "Pareja joven, Las Condes", "Nos ahorramos " + Math.floor(full12 / 350000) + " cuotas del auto al año.", "1663579167845-c73285e3805b", "1772466669620-310c35f9deb2"],
-      [full12 >= 1200000, "Mamá que trabaja desde la casa, Lo Barnechea", "Me ahorro la luz y el gas del año.", "1544725176-7c40e5a71c5e", "1607324772107-8ad6740ca195"],
-      [sem >= 800000, "Jubilada, Vitacura", "Me ahorro las contribuciones del año.", "1758691031844-c8c880a9b764", "1721989520493-dfcaa880ceef"],
-      [tri >= 300000, "Papá joven, Lo Barnechea", "Una caja Trimestral: " + Math.floor(tri / 150000) + " meses de bencina.", "1564156280315-1d42b4651629", "1707960190027-817be78594f8"],
-      [desp12 >= 480000, "Mamá de adolescentes, Las Condes", "Solo con la despensa pago los celulares del año.", "1773899337978-b8d83bd9b783", "1758598737723-01be406c09e7"],
-      [cuid12 >= 400000, "Papá de 40, Vitacura", "Con cuidado personal: " + Math.floor(cuid12 / 200000) + " meses de isapre al año.", "1758687125950-46cc141dbb82", "1655313719612-8248b2c4d1e7"]
+      [anualPlan >= 2000000, "Profesional de 40, Vitacura", "Más de $" + mill + ".000.000 al año para invertir.", "1624224971170-2f84fed5eb5e", "1579621970795-87facc2f976d"],
+      [anualPlan >= 2000000, "Papá de 3, Lo Barnechea", "Un mes de dividendo al año.", "1791806879855-c74030441705", "1560518883-ce09059eeffa"],
+      [anualPlan >= 2000000, "Papá de 50 con hijos grandes, Vitacura", "Las vacaciones en la playa, gratis.", "1639242210298-27861f84eab1", "1531129630896-1744cab0cafd"],
+      [anualPlan >= 1500000, "Mamá de 2, Las Condes", col(anualPlan).replace(/^m/, "M") + " al año.", "1758600434473-b8694347de49", "1594608661623-aa0bd3a69d98"],
+      [full12 >= 350000, "Pareja joven, Las Condes", Math.floor(full12 / 350000) + " cuotas del auto al año.", "1663579167845-c73285e3805b", "1772466669620-310c35f9deb2"],
+      [full12 >= 1200000, "Mamá que trabaja desde la casa, Lo Barnechea", "La luz y el gas de todo el año.", "1544725176-7c40e5a71c5e", "1607324772107-8ad6740ca195"],
+      [sem >= 800000, "Jubilada, Vitacura", "Las contribuciones de todo el año.", "1758691031844-c8c880a9b764", "1721989520493-dfcaa880ceef"],
+      [tri >= 300000, "Papá joven, Lo Barnechea", Math.floor(tri / 150000) + " meses de bencina con una Trimestral.", "1564156280315-1d42b4651629", "1707960190027-817be78594f8"],
+      [desp12 >= 480000, "Mamá de adolescentes, Las Condes", "Los celulares del año, solo con la despensa.", "1773899337978-b8d83bd9b783", "1758598737723-01be406c09e7"],
+      [cuid12 >= 400000, "Papá de 40, Vitacura", Math.floor(cuid12 / 200000) + " meses de isapre al año.", "1758687125950-46cc141dbb82", "1655313719612-8248b2c4d1e7"]
     ];
     var U = function (id, q) { return "https://images.unsplash.com/photo-" + id + "?" + q + "&auto=format&q=75"; };
     cont.innerHTML = L.filter(function (x) { return x[0]; }).map(function (x) {
       return '<figure class="snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-[31.5%] rounded-3xl bg-white ring-1 ring-black/10 overflow-hidden flex flex-col">' +
         '<div class="relative"><img src="' + U(x[4], "w=640&h=400&fit=crop") + '" alt="" loading="lazy" class="w-full aspect-[16/10] object-cover">' +
-        '<img src="' + U(x[3], "w=160&h=160&fit=crop&crop=faces") + '" alt="" loading="lazy" class="absolute -bottom-8 left-6 size-16 rounded-full object-cover ring-4 ring-white shadow-md"></div>' +
-        '<div class="px-6 pt-11 pb-6 sm:px-7 flex flex-col justify-between flex-1"><blockquote class="text-[19px] sm:text-xl leading-snug font-medium">' + esc(x[2]) + '</blockquote>' +
-        '<figcaption class="mt-5 text-sm text-ink/60">Perfil de ejemplo · ' + esc(x[1]) + '</figcaption></div></figure>';
+        '</div>' +
+        '<div class="px-6 pt-6 pb-6 sm:px-7 flex flex-col justify-between flex-1"><p class="font-display text-2xl leading-snug">' + esc(x[2]) + '</p>' +
+        '<figcaption class="mt-5 text-sm text-ink/60">' + esc(x[1]) + '</figcaption></div></figure>';
     }).join("");
     var paso = function (d) { var f = cont.firstElementChild; cont.scrollBy({ left: d * (f ? f.offsetWidth + 20 : 300), behavior: "smooth" }); };
     var p = $("#vprev"), n = $("#vnext");
@@ -104,7 +104,7 @@
       frases = frases.slice(0, 4);
       set("#hpie", "Con " + base + ": " + clp(anual) + " al año.");
       voces();
-      set("#vnota", "Perfiles de ejemplo, no clientes reales. Calculado con nuestras cajas y precios de esta semana, redondeado hacia abajo.");
+      set("#vnota", "Calculado con nuestras cajas y precios de esta semana, redondeado hacia abajo.");
       set("#vref", "Dividendo o arriendo $2.000.000 al mes; contribuciones $200.000 por cuota (4 al año); casa en la playa $200.000 la noche; colegio $750.000 al mes; cuota del auto " + clp(AUTO) + "; luz $60.000 y gas $40.000 al mes; bencina $150.000 al mes; plan de celulares de la familia $40.000 al mes; isapre $200.000 al mes.");
       var rot = $("#rot"), k = 0;
       rot.textContent = frases[0];
