@@ -957,14 +957,14 @@ page("trabaja-con-nosotros.html", "trabajo", "Trabaja con nosotros | Expertos en
 gu_faqs = [
     ("¿Qué cuento sirve para enseñar a compartir?", "El hipopótamo Carlos cuenta la historia de un hipopótamo que se queda con toda la comida del pantano y descubre lo que le pasa a los demás y a él mismo. Sirve para conversar sobre compartir, el egoísmo y las consecuencias de lo que hacemos."),
     ("¿Para qué edad es esta guía?", "Para niños de jardín infantil y primeros años de colegio, leyendo el cuento en voz alta con un adulto."),
-    ("¿La guía es gratis?", "Sí. Las preguntas y actividades de esta página se pueden usar libremente en la sala o en la casa. El libro se compra en librerías de Chile."),
+    ("¿La guía es gratis?", "Sí. Las preguntas y actividades de esta página se pueden usar libremente en la sala o en la casa. El libro se compra en Trayecto Bookstore (CLP 17.990) y en librerías de Chile."),
     ("¿Se puede comprar el libro para todo un curso?", "Sí. Para colegios, jardines y bibliotecas hay compra por volumen coordinada con Editorial Trayecto. Escribe a matias@seamhorizon.com."),
 ]
 gu_body = f'''<section class="band chero"><div class="wrap">
 <span class="excl">Guía gratis para profes, educadoras y familias</span>
 <h1 style="max-width:18ch">Un cuento sobre compartir para niños</h1>
 <p class="lede" style="max-width:60ch">Preguntas y actividades para trabajar <b>El hipopótamo Carlos</b> en el jardín, el colegio o la casa. Un cuento sobre el egoísmo y sus consecuencias, en edición y publicación exclusiva de Editorial Trayecto.</p>
-<div class="btns"><a class="btn" href="cl/el-hipopotamo-carlos.html#librerias">Dónde comprar el libro</a><a class="btn" href="cl/el-hipopotamo-carlos.html">Hojear las primeras páginas</a></div>
+<div class="btns"><a class="btn solid" href="{TRAYECTO}">Cómpralo en Trayecto Bookstore <small>CLP 17.990</small></a><a class="btn" href="cl/el-hipopotamo-carlos.html">Hojear las primeras páginas</a></div>
 </div></section>
 
 <section class="band"><div class="wrap gu">
@@ -998,7 +998,7 @@ gu_body = f'''<section class="band chero"><div class="wrap">
 <div><span class="eyebrow kick" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Para tu sala o biblioteca</span>
 <h2>Libros para todo el curso</h2>
 <p>Colegios, jardines y bibliotecas pueden pedir el libro por volumen. El pedido se coordina con Editorial Trayecto.</p></div>
-<div class="vbox"><a class="btn solid" href="{mt("Compra por volumen: El hipopótamo Carlos para colegio")}">Pedir cotización por volumen</a><a class="btn" href="cl/el-hipopotamo-carlos.html#librerias">Ver las 7 librerías</a></div>
+<div class="vbox"><a class="btn solid" href="{mt("Compra por volumen: El hipopótamo Carlos para colegio")}">Pedir cotización por volumen</a><a class="btn" href="{TRAYECTO}">Un ejemplar en Trayecto Bookstore</a></div>
 </div></section>
 {faq_html(gu_faqs)}'''
 page("cl/cuento-sobre-compartir-para-ninos.html", "carlos", "Cuento sobre compartir para niños: guía gratis con preguntas y actividades | El hipopótamo Carlos",
