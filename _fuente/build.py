@@ -232,6 +232,7 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
 <link rel="stylesheet" href="styles.css?v={CSSV}">
 {CL_HEAD_CSS if carlos else ""}
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "613945128c9e4caba29ff8b9c3f9b894"}}'></script>
 </head>
 <body class="w-{bodycls}">
 {header_carlos(fname) if carlos else header(world, dark, lang)}
