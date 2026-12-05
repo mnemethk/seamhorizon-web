@@ -1,15 +1,50 @@
 import re
-import json, html, os
+import json, html, os, subprocess, datetime
 OUT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))  # raíz del repo
 BASE = "https://seamhorizon.com"
-TODAY = "2026-11-30"
+TODAY = "2026-11-30"          # fecha de los precios de Amazon.com que muestra el sitio
+PRECIOS_CL = "2026-12-04"     # fecha de los precios de Carlos en librerías (revisados por Kaki el 4-12)
+try:
+    from zoneinfo import ZoneInfo
+    BUILD_DATE = datetime.datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
+except Exception:
+    BUILD_DATE = datetime.date.today().isoformat()
 AMZ = "https://www.amazon.com/dp/"
 
 # Amazon Attribution (campaña "Sitio seamhorizon.com", 1-12-2026): un grupo por libro
 _AA = {"es": "maas_adg_69B5CE66A62126DA976047B203DDC56E_afap_abs", "en": "maas_adg_3ACC82BE7373B4F92D2DFD77DCCC78B4_afap_abs",
        "ck": "maas_adg_E358A44AF0476A55A2863C933EE829FE_afap_abs", "emi": "maas_adg_48F0288A1E67DE7BBF1F65379C2C6FE6_afap_abs"}
+# Cada ASIN con su grupo. Si un botón nuevo de Amazon trae un ASIN que no está aquí, el build avisa
+# y lo deja en el grupo de Emi y Atín: agrégalo a esta tabla con su grupo correcto.
 AATAG = {"B0H565MKHJ": _AA["es"], "9560304038": _AA["es"], "B0H54KXNSQ": _AA["en"],
          "B0HRBG9587": _AA["ck"], "B0HQRNYZKK": _AA["ck"], "B0HRBC19RK": _AA["ck"], "_emi": _AA["emi"]}
+for _a in ["B0HH9DDPD8", "B0HSXB8J1L", "B0HJL3MC4V", "B0HTDWL8GQ", "B0GYQ9ST4P", "B0HJHYGR52", "B0FV6TZ842", "B0FX521YWJ", "B0HTDVT2GN", "B0HSNJSL1K", "B0HHXSCQ4B"]:
+    AATAG[_a] = _AA["emi"]
+AAWARN = set()
+def aatag(asin):
+    if asin not in AATAG:
+        AAWARN.add(asin)
+    return AATAG.get(asin, AATAG["_emi"])
+
+# Fecha real de último cambio de cada página para el sitemap (Google solo usa lastmod si es exacto)
+CHANGED = {}
+def _git_date(path):
+    try:
+        d = subprocess.run(["git", "-C", OUT, "log", "-1", "--format=%cs", "--", path], capture_output=True, text=True).stdout.strip()
+        return d or None
+    except Exception:
+        return None
+def lastmod(fname):
+    if CHANGED.get(fname):
+        return BUILD_DATE
+    return _git_date(fname) or BUILD_DATE
+def _norm(s):
+    return re.sub(r'styles\.css\?v=[0-9a-f]+', 'styles.css', s)
+def write_page(fname, doc):
+    p = os.path.join(OUT, fname)
+    old = open(p).read() if os.path.exists(p) else ""
+    CHANGED[fname] = _norm(old) != _norm(doc)
+    open(p, "w").write(doc)
 E = html.escape
 IG = {"emi": "https://www.instagram.com/lasamistadesdeemiyatin/", "cocina": "https://www.instagram.com/cocinahungara/",
       "eq": "https://www.instagram.com/elequilibristadebudapest/"}
@@ -22,13 +57,16 @@ ORG = {"@type": "Organization", "@id": BASE + "/#seam", "name": "SEAM Horizon", 
        "description": "Editorial familiar. SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías; en inglés, seam significa costura o unión.",
        
        "founder": {"@id": BASE + "/#matias"}, "sameAs": list(IG.values())}
-MATIAS = {"@type": "Person", "@id": BASE + "/#matias", "name": "Matías Esteban Nemeth", "birthDate": "1986",
+MATIAS = {"@type": "Person", "@id": BASE + "/#matias", "name": "Matías Esteban Nemeth", "alternateName": "Matías Nemeth", "birthDate": "1986", "url": BASE + "/editorial.html",
           "description": "Escritor e ingeniero civil industrial, nacido en Argentina y criado en Chile. Autor de El Equilibrista de Budapest y de Las Amistades de Emi y Atín.",
           "spouse": {"@type": "Person", "name": "Stefanie"}, "children": [{"@type": "Person", "name": "Emilia"}, {"@type": "Person", "name": "Agustín"}],
           "parent": {"@id": BASE + "/#catalina"}}
 CATALINA = {"@type": "Person", "@id": BASE + "/#catalina", "name": "Catalina Kohanszky", "alternateName": "Catalina María Kohanszky",
             "birthPlace": {"@type": "Place", "name": "Buenos Aires, Argentina"},
             "description": "Autora de Cocina Húngara de Familia. Hija de los húngaros Eugenio y Juliana; profesora de inglés en Argentina y paisajista en Chile desde 1990."}
+
+# En las páginas de El hipopótamo Carlos (libro de Editorial Trayecto) va la editorial sin logo de SEAM
+ORG_NOLOGO = {"@type": "Organization", "@id": BASE + "/#seam", "name": "SEAM Horizon", "url": BASE + "/editorial.html", "email": "matias@seamhorizon.com"}
 
 def offer(asin, price):
     return {"@type": "Offer", "url": AMZ + asin, "price": price, "priceCurrency": "USD", "availability": "https://schema.org/InStock",
@@ -87,6 +125,41 @@ def footer(lang="es", simple=False):
 <div><h2>Instagram</h2><ul><li><a href="{IG['emi']}" rel="me">@lasamistadesdeemiyatin</a></li><li><a href="{IG['eq']}" rel="me">@elequilibristadebudapest</a></li><li><a href="{IG['cocina']}" rel="me">@cocinahungara</a></li></ul></div>
 </div><div class="wrap legal">© 2026 SEAM Horizon SpA · {"Precios en Amazon.com al 30 de noviembre de 2026." if es else "Prices on Amazon.com as of November 30, 2026."}</div></footer>'''
 
+# ---- Cabecera y pie propios de El hipopótamo Carlos: sin logo de SEAM, con crédito a Editorial Trayecto (Matías, 5-12) ----
+CL_TRAYECTO = "https://editorial-trayecto.cl/producto/el-hipopotamo-carlos/"
+CL_HEAD_CSS = """<style>
+.cbar .wrap{align-items:center}
+.cmark{display:flex;flex-direction:column;text-decoration:none;color:#2b5d7e;padding:6px 0 12px;flex:none}
+.cmark b{font:600 25px/1 Fredoka,sans-serif}
+.cmark small{font:600 11.5px/1.3 Raleway,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c2490a;margin-top:6px}
+.cbar .tabs{align-self:flex-end}
+.cbar .cbuy{margin-left:auto;margin-bottom:10px;background:#e2560b;border-color:#e2560b;color:#fff;font:500 15px/1 Fredoka,sans-serif;padding:11px 18px;white-space:nowrap}
+.cfoot .cft{font:600 24px/1.1 Fredoka,sans-serif;color:#fff;margin-bottom:10px}
+.cfoot .nw{white-space:nowrap}
+@media(max-width:720px){.cmark{flex:1 1 auto;min-width:0}.cmark b{font-size:20px}.cbar .cbuy{order:2;margin:0 0 6px auto;font-size:14px;padding:9px 14px}.cbar .cbuy .cp{display:none}.cbar .tabs{order:3;width:100%}}
+</style>"""
+CL_ICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%9B%3C/text%3E%3C/svg%3E"
+
+def header_carlos(fname):
+    def tab(k, n, u):
+        c = " aria-current=page" if u == fname else ""
+        return f'<a class="tab carlos" href="{u}"{c}><span class="tn"><i></i>{n}</span><small class="ta" aria-hidden="true">&nbsp;</small></a>'
+    tabs = (tab("fo", "Inicio", "index.html") + tab("libro", "El libro", "cl/el-hipopotamo-carlos.html") +
+            tab("guia", "Guía para profes", "cl/cuento-sobre-compartir-para-ninos.html") + tab("vol", "Por volumen", "cl/el-hipopotamo-carlos.html#volumen"))
+    return f'''<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="bar cbar"><div class="wrap"><a class="cmark" href="cl/el-hipopotamo-carlos.html" aria-label="El hipopótamo Carlos, Editorial Trayecto"><b>El hipopótamo Carlos</b><small>Editorial Trayecto</small></a>
+<nav class="tabs" aria-label="Secciones">{tabs}</nav><a class="btn solid cbuy" href="{CL_TRAYECTO}">Comprar<span class="cp"> · CLP 17.990</span></a></div><hr class="thread"></header>'''
+
+def footer_carlos():
+    d = datetime.date.fromisoformat(PRECIOS_CL)
+    mes = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][d.month - 1]
+    return f'''<footer class="foot cfoot"><div class="wrap cols">
+<div><p class="cft">El hipopótamo Carlos</p><p>Edición y publicación exclusiva de Editorial Trayecto. Texto de Matías Esteban Nemeth, ilustraciones de Carolina Lucero. <span class="nw">ISBN 978-956-406-684-4</span>.</p></div>
+<div><h2>Comprar</h2><ul><li><a href="{CL_TRAYECTO}">Editorial Trayecto, sitio oficial</a></li><li><a href="cl/el-hipopotamo-carlos.html#volumen">Compra por volumen</a></li><li><a href="cl/el-hipopotamo-carlos.html#librerias">Otras librerías de Chile</a></li></ul></div>
+<div><h2>El libro</h2><ul><li><a href="cl/el-hipopotamo-carlos.html">Hojea las primeras páginas</a></li><li><a href="cl/cuento-sobre-compartir-para-ninos.html">Guía gratis para profes</a></li><li><a href="cl/el-hipopotamo-carlos.html#prensa">Prensa</a></li></ul></div>
+<div><h2>Contacto</h2><ul><li><a href="mailto:matias@seamhorizon.com?subject=El%20hipop%C3%B3tamo%20Carlos">matias@seamhorizon.com</a></li><li><a href="index.html">Inicio</a></li></ul></div>
+</div><div class="wrap legal">Precios de lista en pesos chilenos, revisados el {d.day} de {mes} de {d.year}.</div></footer>'''
+
 REVEAL = """<script>(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var els=[].slice.call(document.querySelectorAll('main section .wrap > *:not(.famwrap):not(.ihero-art), .friend, .soon, .tale, .vreel, .acard'));
 els.forEach(function(e){var p=e.parentElement,i=[].indexOf.call(p.children,e);e.classList.add('rv');if(/friends|soons|shelf|reels|acards/.test(p.className))e.style.transitionDelay=(i%7)*70+'ms'});
@@ -130,8 +203,11 @@ def backbtn(fname, ld, lang):
 import hashlib
 CSSV = hashlib.md5(open(os.path.join(OUT, "styles.css"), "rb").read()).hexdigest()[:8]
 
-def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="img/og-seam-horizon.jpg", ogtype="website", dark=False, script=""):
+def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="img/og-seam-horizon.jpg", ogtype="website", dark=False, script="", brand=None):
     url = BASE + "/" + ("" if fname == "index.html" else fname)
+    carlos = brand == "carlos"
+    # La imagen principal (la primera del contenido que no es diferida) carga con prioridad: mejora el LCP
+    body = re.sub(r'<img (?![^>]*loading="lazy")(?![^>]*fetchpriority)', '<img fetchpriority="high" ', body, count=1)
     alts = "".join(f'<link rel="alternate" hreflang="{k}" href="{BASE}/{"" if v=="index.html" else v}">\n' for k, v in (alternates or {}).items())
     bodycls = {"en": "eq", "contacto": "seam w-contacto", "trabajo": "seam w-contacto", "carlos": "emi w-carlos", "fo": "seam w-fo", "rep": "seam w-rep", "cables": "seam w-rep w-cables", "edify": "seam w-rep w-edify"}.get(world, world)
     doc = f'''<!DOCTYPE html>
@@ -144,30 +220,31 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
 <link rel="canonical" href="{url}">
 {alts}<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="zEWXPBHauHtJSIRMeeMJytP6P_dpaLmtE9rSgmXxpJw">
-<meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="SEAM Horizon">
+<meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="{"El hipopótamo Carlos" if carlos else "SEAM Horizon"}">
 <meta property="og:locale" content="{"es_LA" if lang=="es" else "en_US"}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/{og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{"#0d0a08" if dark else "#ffffff"}">
-<link rel="icon" type="image/png" href="favicon.png">
+{f'<link rel="icon" type="image/svg+xml" href="{CL_ICON}">' if carlos else '<link rel="icon" type="image/png" href="favicon.png">'}
 <link rel="preload" href="fonts/raleway-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v={CSSV}">
+{CL_HEAD_CSS if carlos else ""}
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>
 </head>
 <body class="w-{bodycls}">
-{header(world, dark, lang)}
+{header_carlos(fname) if carlos else header(world, dark, lang)}
 <main id="contenido">
 {backbtn(fname, ld, lang)}{body}
 </main>
-{footer(lang, simple=(world == "fo"))}
+{footer_carlos() if carlos else footer(lang, simple=(world == "fo"))}
 {REVEAL}
 {FLIPJS if 'class="flip"' in body else ""}
 {script}
 </body>
 </html>
 '''
-    doc = re.sub(r'href="https://www\.amazon\.com/dp/([A-Z0-9]{10})"', lambda m: f'href="https://www.amazon.com/dp/{m.group(1)}?maas={AATAG.get(m.group(1), AATAG["_emi"])}&amp;ref_=aa_maas&amp;tag=maas"', doc)
+    doc = re.sub(r'href="https://www\.amazon\.com/dp/([A-Z0-9]{10})"', lambda m: f'href="https://www.amazon.com/dp/{m.group(1)}?maas={aatag(m.group(1))}&amp;ref_=aa_maas&amp;tag=maas"', doc)
     if "/" in fname:
         up = "../" * fname.count("/")
         def fix(m):
@@ -177,7 +254,7 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
         doc = re.sub(r'(href|src)="([^"]*)"', fix, doc)
         doc = re.sub(r'url\((img/[^)]+)\)', lambda m: f"url({up}{m.group(1)})", doc)
         os.makedirs(os.path.join(OUT, os.path.dirname(fname)), exist_ok=True)
-    open(os.path.join(OUT, fname), "w").write(doc)
+    write_page(fname, doc)
 
 # ======================================================================
 # SEAM (home)
@@ -753,7 +830,7 @@ PRESS = [
 press_html = "".join(f'<article class="press" id="{k}"><span class="pdate">Comunicado de prensa · {d}</span><h3>{E(t)}</h3>' + "".join(f"<p>{E(x)}</p>" for x in ps) + '<p class="pcontact">Contacto de prensa: <a href="mailto:matias@seamhorizon.com?subject=Prensa%20El%20hipop%C3%B3tamo%20Carlos">matias@seamhorizon.com</a></p></article>' for k, d, t, ps in PRESS)
 cl_faqs = [
     ("¿Sirve para enseñar a compartir?", "Sí. Es un cuento sobre el egoísmo y sus consecuencias: Carlos se queda con toda la comida del pantano y descubre que compartir es mejor que quererlo todo. Sirve para conversar con niños en la casa, el jardín o el colegio."),
-    ("¿Dónde comprar El hipopótamo Carlos?", "En el sitio oficial de Editorial Trayecto, en Trayecto Bookstore, Buscalibre Chile, Antártica, LeoLibros, Librería Lolita y Libra Independent Bookstore. Los precios van de CLP 17.990 a CLP 18.990."),
+    ("¿Dónde comprar El hipopótamo Carlos?", f"En el sitio oficial de Editorial Trayecto, a CLP 17.990. También está en Trayecto Bookstore, Buscalibre Chile, Antártica, LeoLibros, Librería Lolita y Libra Independent Bookstore, con precios entre CLP {min(s[2] for s in STORES)} y CLP {max(s[2] for s in STORES)}."),
     ("¿Quién publica El hipopótamo Carlos?", "Es una edición y publicación exclusiva de Editorial Trayecto (Trayecto Comunicaciones), de Santiago de Chile, que también lo distribuye en librerías del país."),
     ("¿Está postulado a algún premio?", "Sí. En diciembre de 2026 fue postulado al Premio a la Edición 2026 de la Cámara Chilena del Libro, en la categoría Libros para niñas y niños. El premio se entrega hace 21 años para reconocer la labor editorial en Chile."),
     ("¿Cuándo se lanzó?", "Tuvo preventa en julio de 2026 y su lanzamiento fue el 9 de septiembre de 2026 en el espacio de Trayecto, en Santiago."),
@@ -764,7 +841,7 @@ cl_faqs = [
     ("¿Se puede comprar por volumen?", "Sí. Colegios, librerías, empresas y revendedores pueden escribir a matias@seamhorizon.com; el pedido se coordina con Editorial Trayecto."),
     ("¿Cuál es el ISBN?", "978-956-406-684-4."),
 ]
-cl_book = {"@type": "Book", "@id": BASE + "/cl/el-hipopotamo-carlos.html#libro", "name": "El hipopótamo Carlos", "isbn": "9789564066844",
+cl_book = {"@type": "Book", "@id": BASE + "/cl/el-hipopotamo-carlos.html#libro", "name": "El hipopótamo Carlos", "isbn": "9789564066844", "url": BASE + "/cl/el-hipopotamo-carlos.html",
            "author": {"@id": BASE + "/#matias"}, "illustrator": {"@type": "Person", "name": "Carolina Lucero"},
            "publisher": {"@type": "Organization", "name": "Trayecto Comunicaciones", "url": "https://www.trayecto.cl"},
            "inLanguage": "es", "bookFormat": "https://schema.org/Hardcover", "genre": ["Cuento infantil", "Libro álbum", "Emociones y valores"],
@@ -772,11 +849,12 @@ cl_book = {"@type": "Book", "@id": BASE + "/cl/el-hipopotamo-carlos.html#libro",
            "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3},
            "isPartOf": {"@id": BASE + "/las-amistades-de-emi-y-atin.html#serie"},
            "description": "Carlos es un hipopótamo grande y fuerte que vive en un pantano y decide quedarse con toda la comida para él. Un cuento sobre el egoísmo y sus consecuencias.",
-           "offers": {"@type": "AggregateOffer", "priceCurrency": "CLP", "lowPrice": "17990", "highPrice": "18990", "offerCount": len(STORES), "availability": "https://schema.org/InStock",
+           "offers": {"@type": "AggregateOffer", "priceCurrency": "CLP", "lowPrice": min(s[2] for s in STORES).replace(".", ""), "highPrice": max(s[2] for s in STORES).replace(".", ""), "offerCount": len(STORES), "availability": "https://schema.org/InStock",
                       "offers": [{"@type": "Offer", "url": u, "price": p.replace(".", ""), "priceCurrency": "CLP", "seller": {"@type": "Organization", "name": n}} for n, d, p, u in STORES]}}
 cl_press_ld = [{"@type": "NewsArticle", "@id": BASE + f"/cl/el-hipopotamo-carlos.html#{k}", "headline": t, "datePublished": "2026-12-01", "articleSection": "Comunicado de prensa",
                 "author": {"@id": BASE + "/#seam"}, "publisher": {"@id": BASE + "/#seam"}, "about": {"@id": BASE + "/cl/el-hipopotamo-carlos.html#libro"}, "inLanguage": "es",
                 "image": BASE + "/img/carlos-portada.jpg"} for k, d, t, ps in PRESS]
+CL_CRUMBS = [("Inicio", "/"), ("El hipopótamo Carlos", "/cl/el-hipopotamo-carlos.html")]
 cl_flip = flip([[1], [6], [7], [8], [9], [10]], "carlos", 823, 697, "El hipopótamo Carlos, edición de Editorial Trayecto",
     f'<span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">¿Y ahora qué pasa?</span><h3>Llega la sequía y Carlos tiene toda la comida.</h3><p>El final está en el libro impreso, en 7 librerías de Chile.</p><div class="btns"><a class="btn solid" href="{TRAYECTO}">Editorial Trayecto <small>CLP 17.990</small></a><a class="btn" href="#librerias">Ver todas las librerías</a></div>',
     "Hojeador de las primeras páginas de El hipopótamo Carlos")
@@ -842,10 +920,10 @@ cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 <p style="margin-top:30px">¿Eres periodista o creador de contenido? Te mandamos ejemplares, fotos y entrevistas: <a href="contacto.html#prensa">contacto de prensa</a>.</p>
 </div></section>
 {faq_html(cl_faqs)}'''
-page("cl/el-hipopotamo-carlos.html", "carlos", "Cuento sobre el egoísmo y compartir para niños | El hipopótamo Carlos, Editorial Trayecto",
-     "El hipopótamo Carlos, de Matías Esteban Nemeth, ilustrado por Carolina Lucero y publicado por Editorial Trayecto. Cuento sobre el egoísmo. Cómpralo en Antártica, Buscalibre, Trayecto y más librerías de Chile desde CLP 17.990.",
-     cl_body, [ORG, MATIAS, cl_book] + cl_press_ld + [crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("El hipopótamo Carlos", "/cl/el-hipopotamo-carlos.html")]), faq_ld(cl_faqs)],
-     og="img/carlos-portada.jpg", ogtype="book")
+page("cl/el-hipopotamo-carlos.html", "carlos", "El hipopótamo Carlos: un cuento sobre el egoísmo y compartir",
+     "Cuento infantil de Matías Esteban Nemeth con ilustraciones de Carolina Lucero. Edición exclusiva de Editorial Trayecto: cómpralo en su sitio a CLP 17.990.",
+     cl_body, [ORG_NOLOGO, MATIAS, cl_book] + cl_press_ld + [crumbs(CL_CRUMBS), faq_ld(cl_faqs)],
+     og="img/carlos-portada.jpg", ogtype="book", brand="carlos")
 
 # ======================================================================
 # CONTACTO
@@ -1002,11 +1080,11 @@ gu_body = f'''<section class="band chero"><div class="wrap">
 <div class="vbox"><a class="btn solid" href="{mt("Compra por volumen: El hipopótamo Carlos para colegio")}">Pedir cotización por volumen</a><a class="btn" href="{TRAYECTO}">Un ejemplar en Editorial Trayecto</a></div>
 </div></section>
 {faq_html(gu_faqs)}'''
-page("cl/cuento-sobre-compartir-para-ninos.html", "carlos", "Cuento sobre compartir para niños: guía gratis con preguntas y actividades | El hipopótamo Carlos",
-     "Guía gratis para profes, educadoras y familias: preguntas y actividades para trabajar el cuento El hipopótamo Carlos, sobre el egoísmo y la importancia de compartir. Editorial Trayecto.",
-     gu_body, [ORG, MATIAS, {"@type": "LearningResource", "name": "Guía para trabajar el cuento El hipopótamo Carlos: compartir y egoísmo", "inLanguage": "es", "educationalLevel": "Educación parvularia y primer ciclo básico", "learningResourceType": "Guía de lectura", "isAccessibleForFree": True, "about": {"@id": BASE + "/cl/el-hipopotamo-carlos.html#libro"}, "author": {"@id": BASE + "/#seam"}},
-               crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("El hipopótamo Carlos", "/cl/el-hipopotamo-carlos.html"), ("Cuento sobre compartir para niños", "/cl/cuento-sobre-compartir-para-ninos.html")]), faq_ld(gu_faqs)],
-     og="img/carlos-mockup.jpg")
+page("cl/cuento-sobre-compartir-para-ninos.html", "carlos", "Cuento sobre compartir para niños: guía gratis para profes",
+     "Preguntas y actividades gratis para trabajar El hipopótamo Carlos, un cuento sobre el egoísmo, en el jardín, el colegio o la casa. Editorial Trayecto.",
+     gu_body, [ORG_NOLOGO, MATIAS, {"@type": "LearningResource", "@id": BASE + "/cl/cuento-sobre-compartir-para-ninos.html#guia", "name": "Guía para trabajar el cuento El hipopótamo Carlos: compartir y egoísmo", "url": BASE + "/cl/cuento-sobre-compartir-para-ninos.html", "inLanguage": "es", "educationalLevel": "Educación parvularia y primer ciclo básico", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "learningResourceType": "Guía de lectura", "isAccessibleForFree": True, "teaches": ["Compartir", "Consecuencias del egoísmo"], "about": {"@id": BASE + "/cl/el-hipopotamo-carlos.html#libro"}, "author": {"@id": BASE + "/#seam"}},
+               crumbs(CL_CRUMBS + [("Guía para profes", "/cl/cuento-sobre-compartir-para-ninos.html")]), faq_ld(gu_faqs)],
+     og="img/carlos-mockup.jpg", brand="carlos")
 
 # ---------------- 404, robots, sitemap, llms, CNAME ----------------
 open(f"{OUT}/404.html", "w").write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página no encontrada | SEAM Horizon</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png"></head><body class="w-seam"><main class="band"><div class="wrap"><img src="/img/seam-horizon-logo.png" alt="SEAM Horizon" width="240" style="margin-bottom:30px"><h1>Esta página no existe</h1><p class="lede">Puede que el enlace haya cambiado.</p><div class="btns"><a class="btn solid" href="/">Volver a SEAM</a></div></div></main></body></html>')
