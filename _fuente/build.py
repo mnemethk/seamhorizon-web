@@ -311,8 +311,8 @@ home_body = f'''<section class="hero"><div class="wrap band" style="padding-bott
 </div></section>
 {faq_html(home_faqs)}'''
 home_ld = [ORG, MATIAS, CATALINA, faq_ld(home_faqs)]
-page("editorial.html", "seam", "Editorial SEAM Horizon | Emi y Atín, El Equilibrista de Budapest y Cocina Húngara",
-     "SEAM son Stefanie, Emilia, Agustín y Matías. Editorial familiar de Chile: los cuentos de Emi y Atín, la saga de espionaje El Equilibrista de Budapest y el recetario Cocina Húngara de Familia.",
+page("editorial.html", "seam", "Editorial SEAM Horizon: cuentos, novela y cocina húngara",
+     "Editorial familiar: los cuentos infantiles de Emi y Atín, la novela de espionaje El Equilibrista de Budapest y el recetario Cocina Húngara de Familia.",
      home_body, home_ld + [crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html")])])
 
 # ======================================================================
@@ -429,8 +429,8 @@ eq_body = f'''<section class="ehero grain eqhero"><img src="img/eq-hero.jpg" alt
 
 
 {faq_html(eq_faqs)}'''
-page("el-equilibrista-de-budapest.html", "eq", "Novela de ucronía y espionaje en la Segunda Guerra Mundial | El Equilibrista de Budapest",
-     "Ucronía de la Segunda Guerra Mundial: Budapest, 1940, cinco millonarios y un banquero intentan frenar la guerra con dinero. Novela histórica de espionaje en 9 tomos. eBook USD 2,99 en Amazon y gratis en Kindle Unlimited.",
+page("el-equilibrista-de-budapest.html", "eq", "El Equilibrista de Budapest: ucronía de la Segunda Guerra",
+     "Budapest, 1940: cinco millonarios y un banquero intentan frenar la Segunda Guerra Mundial con dinero. Espionaje en 9 tomos. Kindle USD 2,99.",
      eq_body, [ORG, MATIAS, eq_book, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("El Equilibrista de Budapest", "/el-equilibrista-de-budapest.html")]), faq_ld(eq_faqs)],
      alternates={"es": "el-equilibrista-de-budapest.html", "en": "the-budapest-tightrope-walker.html"}, og="img/eq-lobo.jpg", ogtype="book", dark=True)
 
@@ -474,9 +474,9 @@ en_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="An ex
 <p class="sig">For Stefanie, my partner in life.</p>
 <p style="font-family:Raleway,sans-serif;font-size:16px;color:#b8ab95;margin-top:20px">Publishers, producers and agents: translation, print and film or TV rights are available. <a href="mailto:matias@seamhorizon.com?subject=Rights%20The%20Budapest%20Tightrope%20Walker">Write to us</a>.</p></div></div></section>
 {faq_html(en_faqs, "Frequently asked questions")}'''
-page("the-budapest-tightrope-walker.html", "en", "The Budapest Tightrope Walker | WWII Spy Thriller & Alternate History (Complete Edition)",
-     "Budapest, 1940. Five millionaires, one banker and a plan to stop World War II. A nine-volume historical spy thriller by Matías Esteban Nemeth. Kindle USD 2.99, on Kindle Unlimited.",
-     en_body, [ORG, MATIAS, en_book, faq_ld(en_faqs)], lang="en",
+page("the-budapest-tightrope-walker.html", "en", "The Budapest Tightrope Walker: WWII alternate history",
+     "Budapest, 1940. Five millionaires, one banker and a plan to stop World War II. A spy thriller in nine volumes. Kindle USD 2.99, on Kindle Unlimited.",
+     en_body, [ORG, MATIAS, en_book, crumbs([("SEAM Horizon", "/"), ("El Equilibrista de Budapest", "/el-equilibrista-de-budapest.html"), ("The Budapest Tightrope Walker", "/the-budapest-tightrope-walker.html")]), faq_ld(en_faqs)], lang="en",
      alternates={"en": "the-budapest-tightrope-walker.html", "es": "el-equilibrista-de-budapest.html"}, og="img/eq-lobo.jpg", ogtype="book", dark=True)
 
 # ======================================================================
@@ -508,6 +508,8 @@ ck_book = {"@type": "Book", "@id": BASE + "/cocina-hungara-de-familia.html#libro
                            {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "offers": offer("B0HQRNYZKK", "49.99")},
                            {"@type": "Book", "bookFormat": "https://schema.org/EBook", "offers": offer("B0HRBC19RK", "6.99")}]}
 recipe_ld = {"@type": "Recipe", "name": "Uborkasaláta, ensalada húngara de pepino", "author": {"@id": BASE + "/#catalina"}, "recipeCuisine": "Húngara",
+             "description": "Ensalada húngara de pepino en rodajas finas, con vinagre, crema o yogur y paprika dulce. Del libro Cocina Húngara de Familia, de Catalina Kohanszky.",
+             "keywords": "uborkasaláta, ensalada de pepino, ensalada húngara, receta húngara, cocina húngara",
              "recipeCategory": "Ensalada", "image": BASE + "/img/ck-uborkasalata.jpg", "isPartOf": {"@id": BASE + "/cocina-hungara-de-familia.html#libro"},
              "recipeIngredient": ["2 a 3 pepinos frescos", "1 cucharadita de sal", "3 cucharadas de vinagre blanco", "½ cucharadita de azúcar", "Pimienta a gusto", "½ taza de crema de leche o yogur natural", "Paprika dulce para terminar"],
              "recipeInstructions": [{"@type": "HowToStep", "name": f"Paso {k}", "text": t, "url": f"{BASE}/cocina-hungara-de-familia.html#pepino-paso-{k}"} for k, t in enumerate(["Pelar los pepinos y cortarlos en rodajas muy finas, casi transparentes.", "Ponerlos en un bol con la sal y dejarlos reposar unos minutos hasta que suelten agua. Escurrir.", "Mezclar el vinagre con el azúcar y la pimienta.", "Incorporar las rodajas escurridas y revolver para que se impregnen.", "Antes de servir, añadir la crema o el yogur.", "Espolvorear paprika dulce y servir frío."], 1)]}
@@ -579,8 +581,8 @@ chips.forEach(function(c){c.addEventListener('click',function(){f=c.dataset.f;ch
 RECIPES = [
  dict(slug="receta-gulyas-goulash-hungaro", img="rec-gulyas.jpg", page=66, name="Gulyás", hu="Gulyás",
       h1="Gulyás, el goulash húngaro original",
-      title="Gulyás: receta del goulash húngaro original | Cocina Húngara de Familia",
-      desc="Receta casera del gulyás, el goulash húngaro original: carne, paprika, verduras y galuska. Del libro Cocina Húngara de Familia de Catalina Kohanszky.",
+      title="Gulyás: receta del goulash húngaro original | Cocina Húngara",
+      desc="Receta casera del gulyás, el goulash húngaro original: carne, paprika, verduras y galuska. Del libro Cocina Húngara de Familia, de Catalina Kohanszky.",
       intro="El guiso húngaro por excelencia. Un plato de pastores que se convirtió en símbolo nacional: carne, paprika, verduras y galuska, servido humeante con crema y picante al gusto. El favorito de mi hija menor Mayu. <i lang=\"hu\">A legkisebb lányom, Mayu kedvence.</i>",
       yld="4 personas", cat="Plato principal",
       groups=[("Ingredientes (para 4 personas)", ["½ kg de carne (posta, cortada en cubos)", "2 cebollas (idealmente moradas)", "Paprika", "Tocino", "Caldo (hecho con carne para sopa y verduras)", "2 zanahorias (en cubos)", "Perejil", "3 papas (en cubos)", "2 morrones (en tiras)"]),
@@ -591,8 +593,8 @@ RECIPES = [
            ("¿Con qué se acompaña el gulyás?", "En esta receta familiar se sirve con galuska cocida dentro de la sopa, crema de leche aparte y un picantito casero.")]),
  dict(slug="receta-langos-pan-frito-hungaro", img="rec-langos.jpg", page=22, name="Lángos", hu="Lángos",
       h1="Lángos, el pan frito húngaro",
-      title="Lángos: receta del pan frito húngaro con ajo | Cocina Húngara de Familia",
-      desc="Receta casera del lángos, el pan frito húngaro crujiente por fuera y suave por dentro, frotado con ajo. Del libro Cocina Húngara de Familia de Catalina Kohanszky.",
+      title="Lángos: receta del pan frito húngaro con ajo | Cocina Húngara",
+      desc="Receta casera del lángos, el pan frito húngaro crujiente por fuera y suave por dentro, frotado con ajo. Del libro Cocina Húngara de Familia.",
       intro="Un pan frito húngaro, crujiente por fuera y suave por dentro. Tradicionalmente se sirve frotado con ajo, aunque hoy también se acompaña con crema agria y queso rallado.",
       yld="", cat="Aperitivo",
       groups=[("Ingredientes", ["20 gramos de levadura (diluir en leche tibia con 1 cucharadita de azúcar y dejar levar)", "½ litro de leche tibia", "Sal", "Harina (cantidad necesaria)"])],
@@ -602,8 +604,8 @@ RECIPES = [
            ("¿Con qué se come el lángos?", "La forma tradicional es frotado con ajo. También con crema agria, queso rallado o, en versión moderna, mermelada.")]),
  dict(slug="receta-paprikas-csirke-pollo-a-la-paprika", img="rec-paprikas.jpg", page=72, name="Pollo a la paprika", hu="Paprikás csirke",
       h1="Paprikás csirke, el pollo a la paprika húngaro",
-      title="Paprikás csirke: receta de pollo a la paprika húngaro con nokedli | Cocina Húngara de Familia",
-      desc="Receta casera de paprikás csirke, el pollo a la paprika húngaro en salsa cremosa, con nokedli hechos a mano. Del libro Cocina Húngara de Familia de Catalina Kohanszky.",
+      title="Paprikás csirke: receta de pollo a la paprika húngaro",
+      desc="Receta casera de paprikás csirke, el pollo a la paprika húngaro en salsa cremosa, con nokedli hechos a mano. Del libro Cocina Húngara de Familia.",
       intro="Un clásico indiscutible de la cocina húngara: pollo tierno en salsa de paprika, acompañado de nokedli caseros. Un plato reconfortante y lleno de tradición.",
       yld="", cat="Plato principal",
       groups=[("Ingredientes (pollo a la paprika)", ["Presas de pollo (con o sin hueso)", "1 cebolla (cortada en cuadraditos)", "1 pimiento rojo grande (cortado en cuadraditos)", "2 tomates (picados)", "1 cucharadita de paprika o pimentón", "Mantequilla (para freír)", "Agua (cantidad necesaria para formar la salsa)", "1 cucharada de maicena (disuelta en crema de leche fresca)", "Sal (a gusto)", "Perejil picado (para espolvorear)"]),
@@ -614,6 +616,9 @@ RECIPES = [
       faq=[("¿Qué es el paprikás csirke?", "El pollo a la paprika húngaro: presas de pollo en una salsa cremosa de paprika, pimiento y tomate, que se sirve con nokedli, unos ñoquis chicos hechos a mano."),
            ("¿Qué son los nokedli?", "Unos trocitos de masa de harina, huevo y leche que se cuecen en agua hirviendo. Son parecidos al spätzle alemán y acompañan el paprikás csirke.")]),
 ]
+# Palabras clave de cada receta (las mismas que usan su título y su texto)
+RKW = {"receta-gulyas-goulash-hungaro": ["goulash", "goulash húngaro", "galuska"], "receta-langos-pan-frito-hungaro": ["pan frito húngaro"],
+       "receta-paprikas-csirke-pollo-a-la-paprika": ["pollo a la paprika", "nokedli"]}
 CK_BUY = f'<div class="btns"><a class="btn solid" href="{AMZ}B0HRBG9587">Tapa blanda <small>USD 39,90</small></a><a class="btn" href="{AMZ}B0HQRNYZKK">Tapa dura <small>USD 49,99</small></a><a class="btn" href="{AMZ}B0HRBC19RK">Kindle <small>USD 6,99</small></a></div>'
 for r in RECIPES:
     url = f"{r['slug']}.html"
@@ -647,7 +652,8 @@ for r in RECIPES:
            "image": BASE + "/img/" + r["img"], "description": r["desc"], "recipeCuisine": "Húngara", "recipeCategory": r["cat"],
            "recipeIngredient": [i for _, items in r["groups"] for i in items],
            "recipeInstructions": [{"@type": "HowToStep", "name": f"Paso {k}", "text": s, "url": f"{BASE}/{url}#paso-{k}"} for k, s in enumerate([x for _, items in r["steps"] for x in items], 1)],
-           "isPartOf": {"@id": BASE + "/cocina-hungara-de-familia.html#libro"}, "inLanguage": "es"}
+           "isPartOf": {"@id": BASE + "/cocina-hungara-de-familia.html#libro"}, "inLanguage": "es", "datePublished": "2026-12-01",
+           "keywords": ", ".join(dict.fromkeys([r["hu"].lower(), r["name"].lower()] + RKW.get(r["slug"], []) + ["receta húngara", "cocina húngara"]))}
     if r["yld"]: rld["recipeYield"] = r["yld"]
     page(url, "ck", r["title"], r["desc"], body, [ORG, CATALINA, rld, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Cocina Húngara de Familia", "/cocina-hungara-de-familia.html"), (r["h1"], "/" + url)]), faq_ld(r["faq"])],
          og="img/" + r["img"], ogtype="article")
@@ -690,13 +696,15 @@ ck_tabs = ('<section class="band" id="recetas-gratis" style="background:#f4e6cf"
         f'<button type="button" role="tab" class="ckt" aria-selected="{"true" if i == 0 else "false"}" aria-controls="ck-{t["key"]}">'
         f'<img src="img/{t["img"]}" alt="" width="{t["w"]}" height="{t["h"]}" loading="lazy"><span>{E(t["tab"])}</span></button>'
         for i, t in enumerate(CKT)) + '</div>\n'
-    + "\n".join(ck_card(t, i) for i, t in enumerate(CKT)) + '\n</div></section>')
+    + "\n".join(ck_card(t, i) for i, t in enumerate(CKT))
+    + '\n<p class="rall" style="margin-top:22px;font-size:18px">Recetas completas, cada una en su página: ' + " · ".join(f'<a href="{r["slug"]}.html">{E(r["h1"])}</a>' for r in RECIPES) + '.</p>'
+    + '\n</div></section>')
 
 CKTJS = """<script>(function(){var bs=[].slice.call(document.querySelectorAll('.ckt'));bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');document.getElementById(x.getAttribute('aria-controls')).hidden=(x!==b)})})})})();</script>"""
 
 ck_body = ck_body.replace("@@CKTABS@@", ck_tabs)
-page("cocina-hungara-de-familia.html", "ck", "Libro de cocina húngara en español: recetas típicas de familia | Cocina Húngara de Familia",
-     "Libro de recetas húngaras en español: más de cien recetas típicas y caseras, del goulash (gulyás) y el paprikás csirke al lángos, la pogácsa y la dobos torta. A color, en Amazon en tapa blanda, tapa dura y Kindle.",
+page("cocina-hungara-de-familia.html", "ck", "Cocina Húngara de Familia: libro de recetas húngaras",
+     "Más de cien recetas húngaras caseras en español: gulyás (goulash), paprikás csirke, lángos, pogácsa y dobos torta. A color, en Amazon en papel y Kindle.",
      ck_body, [ORG, CATALINA, MATIAS, ck_book, recipe_ld, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Cocina Húngara de Familia", "/cocina-hungara-de-familia.html")]), faq_ld(ck_faqs)],
      og="img/ck-portada.jpg", ogtype="book", script=ck_script + CKTJS)
 
@@ -728,7 +736,7 @@ emi_series = {"@type": "BookSeries", "@id": BASE + "/las-amistades-de-emi-y-atin
               "publisher": {"@id": BASE + "/#seam"}, "inLanguage": "es", "genre": ["Cuentos infantiles", "Libros ilustrados"],
               "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 8},
               "character": [{"@type": "Person", "name": "Emi"}, {"@type": "Person", "name": "Atín"}],
-              "hasPart": [{"@type": "Book", "name": t, "url": AMZ + a, "image": BASE + f"/img/{k}.jpg", "description": d, "bookFormat": "https://schema.org/EBook", "inLanguage": "es", "offers": offer(a, "3.99")} for k, t, ag, a, d in EMI] + [{"@type": "Book", "name": t, "description": d, "image": BASE + f"/img/{k}.jpg", "inLanguage": "es", "creativeWorkStatus": "Próximamente"} for k, t, ag, d in SOON] +
+              "hasPart": [{"@id": BASE + "/cl/el-hipopotamo-carlos.html#libro"}] + [{"@type": "Book", "name": t, "url": AMZ + a, "image": BASE + f"/img/{k}.jpg", "description": d, "bookFormat": "https://schema.org/EBook", "inLanguage": "es", "offers": offer(a, "3.99")} for k, t, ag, a, d in EMI] + [{"@type": "Book", "name": t, "description": d, "image": BASE + f"/img/{k}.jpg", "inLanguage": "es", "creativeWorkStatus": "Próximamente"} for k, t, ag, d in SOON] +
                          [{"@type": "Book", "name": "Las Amistades de Emi y Atín: 22 cuentos", "image": BASE + "/img/las-amistades-de-emi-y-atin.jpg",
                            "workExample": [{"@type": "Book", "bookFormat": "https://schema.org/EBook", "offers": offer("B0HH9DDPD8", "9.99")}, {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "offers": offer("B0HSXB8J1L", "49.99")}]}]}
 SOON = [["la-escuela-de-los-animales-amigos", "La escuela de los animales amigos", "4 a 8 años", "Trompita tiene una memoria estupenda para dar clases. Pero cuando una tormenta deja barro por todas partes, su escuela necesita algo que ningún maestro puede hacer solo. Pinky sale a buscar un camino, Toto tiene frío y Manesa descubre que desde lo alto puede ver más lejos. Una aventura para conversar con los niños sobre lo que cada uno puede aportar."], ["el-unicornio-blanco", "El unicornio blanco", "4 a 8 años", "Emi recuerda haber conocido a un unicornio, pero ha olvidado cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo. Allí alguien recuerda una lengua húmeda en el pelo y un animal que no hacía ni guau, ni muu, ni oinc."], ["emi-y-atin-viaje-espacial-a-jupiter", "Emi y Atín: viaje espacial a Júpiter", "5 a 8 años", "Faltan diez segundos para cerrar las alianzas del colegio y Emi y Atín vuelven con una piedra extraordinaria. Para descubrir de dónde salió, hay que subir a un cohete con una serpiente astronauta y dos hermanos que se animaron a pedir un favor inmenso."], ["emi-y-el-dragon-de-komodo", "Emi y el dragón de Komodo", "4 a 8 años", "Una linterna, unas tizas y tres silbidos para volver a casa. Eso llevan Emi y Atín a una isla de Indonesia donde esperan conocer a un dragón de Komodo. Al caer la noche, algo enorme se acerca. Emi saca una tiza y decide empezar por una pregunta."], ["morfeo-la-ballena-perdida", "Morfeo, la ballena perdida", "4 a 8 años", "Desde el avión, Emi ve una isla que se mueve. Mira de nuevo y distingue unas letras. Allá abajo, Morfeo necesita ayuda. Atín llama a los únicos amigos capaces de mandar a un diminuto cangrejo en el viaje más disparatado de su vida."], ["como-manesa-encontro-su-nombre", "Cómo Manesa encontró su nombre", "3 a 7 años", "Toto ha encontrado un chanchito tan pequeño que puede llevarlo sobre el lomo. Tiene hambre, un juguete favorito y ganas de jugar, pero todavía le falta un nombre. Emi y Atín reúnen tres pistas. ¿Podrás juntarlas antes que ellos?"], ["emi-y-atin-en-las-piramides-de-egipto", "Emi y Atín en las pirámides de Egipto", "5 a 8 años", "Cuando llegan a las pirámides, Atín tiene miedo de entrar y Emi le toma la mano. Después es ella quien agradece la linterna de su hermano. Una momia que mueve un brazo y un eco entre pasillos pondrán a prueba la promesa de cuidarse."], ["atin-se-convierte-en-auto", "Atín se convierte en auto", "3 a 7 años", "Atín quiere sorprender a su mamá con su comida favorita. La cocina queda patas arriba y su teléfono de juguete no llama a nadie. Por suerte, se le ocurre decir unas palabras que sí funcionan. ¡Brum! El viaje a buscar la cena está a punto de empezar."], ["manesa-en-el-desierto-de-atacama", "Manesa en el desierto de Atacama", "5 a 8 años", "Manesa vende bayas durante un año para pagarse su primer vuelo. Cuando llega a San Pedro encuentra casas de adobe y cerros donde esperaba una plaza enorme y pizza. Todos le aseguran que llegó al lugar correcto. ¿Cómo puede ser?"], ["la-laguna-de-pinky", "La laguna de Pinky", "4 a 8 años", "Emi recorre la cancha de golf en busca de un destello rosa. Cuando por fin encuentra a Pinky, aparecen una jirafa de dos colores, burbujas gigantes y un contratiempo. Su amiga tendrá que decidir cuándo es hora de dejar el juego y pedir ayuda."], ["el-misterio-de-la-granja-del-gran-amarillo", "El misterio de la Granja del Gran Amarillo", "4 a 8 años", "En la granja se oye un «¡guau!» y Toto contesta. Hasta ahí, todo normal. Pero quien ladró primero fue Manesa, el chanchito. Emi y Atín siguen las pistas de los animales para descubrir qué le pasó a su amigo."], ["la-busqueda-del-tesoro-escondido", "La búsqueda del tesoro escondido", "4 a 8 años", "Emi les pide algo extraño a un conejo, un cangrejo y un perro. Cada uno debe abrir un camino distinto para una sorpresa que espera a Atín. Dos hermanos, tres túneles y un último paquete que da sentido a todo el plan."], ["tun-tun-tun-el-misterio-del-ruido", "Tun, tun, tun: el misterio del ruido", "3 a 7 años", "Fex escucha un «tun, tun, tun» que no la deja dormir. Al día siguiente reúne a sus amigos. ¿Piedras que caen, un avión o un animal desconocido? Cada pista los acerca a una respuesta mucho más graciosa de lo que imaginan."], ["aventura-en-las-islas-galapagos", "Aventura en las islas Galápagos", "5 a 8 años", "Una sandalia que no cabe, un neceser que huele a perro y una maleta con pinzas. Las vacaciones de Emi y Atín empiezan con tres polizones y se vuelven una investigación cuando Escamas, una pequeña lagartija, necesita encontrar a su familia."], ["el-lobo-confundido", "El lobo confundido", "3 a 6 años", "Durante un camping con su papá, Emi y Atín inventan un nombre para un lobo. Cuando lo llaman desde la montaña, una voz les contesta. Un cuento para aullar en familia, equivocarse de nombre y oír qué devuelve el eco."], ["el-poder-secreto-de-emi", "El poder secreto de Emi", "4 a 8 años", "Papá sale al parque con Emi y con Atín, que todavía viaja en coche. Cuando levanta la vista, su hija ha desaparecido y un conejo le habla por su nombre. Así empieza la tarde en que papá conocerá el secreto mejor guardado de Emi."]]
@@ -763,7 +771,8 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <article class="way print" id="carlos"><span class="wtag">En librerías de Chile</span><h3>El hipopótamo Carlos</h3>
 <p>El primer cuento de Emi y Atín y el único que está en librerías, impreso por la editorial Trayecto. Carlos es un hipopótamo grande que quiere toda la comida para él. Nació de una pelea de Emi y Atín por los dulces de una piñata y habla del egoísmo.</p>
 <p class="small">Editorial Trayecto Comunicaciones · ISBN 9789564066844 · despacho en Chile</p>
-<div class="btns"><a class="btn solid" href="cl/el-hipopotamo-carlos.html">Ver las 7 librerías <small>desde CLP 17.990</small></a><a class="btn" href="cl/el-hipopotamo-carlos.html#volumen">Compra por volumen</a></div></article>
+<div class="btns"><a class="btn solid" href="cl/el-hipopotamo-carlos.html">Ver las 7 librerías <small>desde CLP 17.990</small></a><a class="btn" href="cl/el-hipopotamo-carlos.html#volumen">Compra por volumen</a></div>
+<p class="small" style="margin-top:12px"><a href="cl/cuento-sobre-compartir-para-ninos.html">Guía gratis para trabajar Carlos en el jardín o el colegio →</a></p></article>
 </div></div></section>
 
 <section class="band wc"><div class="wrap">
@@ -794,9 +803,9 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <p>Emilia es la E y Agustín la A de <a href="index.html">SEAM</a>.</p></div>
 </div></section>
 {faq_html(emi_faqs)}'''
-page("las-amistades-de-emi-y-atin.html", "emi", "Cuentos infantiles de animales para niños de 3 a 8 años en Amazon | Las Amistades de Emi y Atín",
-     "Cuentos infantiles ilustrados en acuarela para leer y para dormir: dos hermanos, Emi y Atín, y sus amigos animales. En Amazon: Kindle USD 3,99 cada cuento, gratis en Kindle Unlimited, tapa blanda y libro con 22 cuentos.",
-     emi_body, [ORG, MATIAS, {"@type": "Book", "name": "El hipopótamo Carlos", "isbn": "9789564066844", "author": {"@id": BASE + "/#matias"}, "publisher": {"@type": "Organization", "name": "Trayecto Comunicaciones"}, "inLanguage": "es", "genre": "Cuento infantil", "about": "El egoísmo", "isPartOf": {"@id": BASE + "/las-amistades-de-emi-y-atin.html#serie"}, "bookFormat": "https://schema.org/Paperback", "offers": [{"@type": "Offer", "url": TRAYECTO, "price": "17990", "priceCurrency": "CLP", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Editorial Trayecto"}}, {"@type": "Offer", "url": LEO, "price": "18000", "priceCurrency": "CLP", "seller": {"@type": "Organization", "name": "LeoLibros"}}]}, emi_series, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Las Amistades de Emi y Atín", "/las-amistades-de-emi-y-atin.html")]), faq_ld(emi_faqs)],
+page("las-amistades-de-emi-y-atin.html", "emi", "Las Amistades de Emi y Atín: cuentos infantiles de animales",
+     "Cuentos en acuarela para niños de 3 a 8 años: dos hermanos y sus amigos animales. En Amazon, Kindle USD 3,99 cada cuento, gratis con Kindle Unlimited.",
+     emi_body, [ORG, MATIAS, emi_series, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Las Amistades de Emi y Atín", "/las-amistades-de-emi-y-atin.html")]), faq_ld(emi_faqs)],
      og="img/las-amistades-de-emi-y-atin.jpg", ogtype="book")
 
 # ======================================================================
@@ -970,7 +979,7 @@ ct_body = f'''<section class="band ctop"><div class="wrap">
 {faq_html(ct_faqs)}'''
 ct_script = '''<script>document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,n=f.n.value.trim(),o=f.o.value.trim(),t=f.t.value,m=f.m.value.trim();if(!n||!m){(n?f.m:f.n).focus();return}
 var s=t+' - '+n+(o?' ('+o+')':''),b=m+'\\n\\n'+n+(o?'\\n'+o:'');location.href='mailto:matias@seamhorizon.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)});</script>'''
-page("contacto.html", "contacto", "Contacto | SEAM Horizon: representación de marcas, derechos, prensa y colegios",
+page("contacto.html", "contacto", "Contacto SEAM Horizon: marcas, derechos, prensa y colegios",
      "Escríbele a SEAM Horizon: derechos de traducción y adaptación, prensa, publicistas, marcas, librerías, colegios y lectores. matias@seamhorizon.com",
      ct_body, [ORG, {"@type": "ContactPage", "url": BASE + "/contacto.html", "name": "Contacto SEAM Horizon", "about": {"@id": BASE + "/#seam"}}, crumbs([("SEAM Horizon", "/"), ("Contacto", "/contacto.html")]), faq_ld(ct_faqs)], script=ct_script)
 
@@ -1026,8 +1035,8 @@ JOB2 = {"@type": "JobPosting", "@id": BASE + "/trabaja-con-nosotros.html#carlos"
         "hiringOrganization": {"@id": BASE + "/#seam"}, "jobLocationType": "TELECOMMUTE",
         "applicantLocationRequirements": {"@type": "Country", "name": "Chile"}, "directApply": False,
         "occupationalCategory": "Marketing digital", "skills": "Instagram, TikTok, campañas de marketing, libros infantiles"}
-page("trabaja-con-nosotros.html", "trabajo", "Trabaja con nosotros | Expertos en redes sociales, Amazon y campañas de libros (freelance) | SEAM Horizon",
-     "SEAM Horizon busca dos expertos freelance en redes sociales: uno para Amazon (KDP y Amazon Ads) y otro para las campañas de El hipopótamo Carlos. Remoto, pago variable por resultados.",
+page("trabaja-con-nosotros.html", "trabajo", "Trabaja con nosotros: redes sociales y Amazon | SEAM Horizon",
+     "Buscamos dos freelance en redes sociales: uno para Amazon (KDP y Amazon Ads) y otro para El hipopótamo Carlos. Remoto, pago variable por resultados.",
      tj_body, [ORG, JOB, JOB2, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Trabaja con nosotros", "/trabaja-con-nosotros.html")]), faq_ld(tj_faqs)])
 
 # ======================================================================
@@ -1138,7 +1147,7 @@ REP_ORG = {"@type": "Organization", "@id": BASE + "/#representaciones", "name": 
            "description": "Representación comercial de marcas en Chile, sin costo fijo y 100% a resultado. Representa a Todo Cables (cables y materiales eléctricos) y a Edify (energía solar).",
            "employee": {"@id": BASE + "/#matias"}}
 page("index.html", "fo", "SEAM Horizon | Editorial y representaciones comerciales",
-     "SEAM Horizon es el family office de la familia Nemeth: Editorial SEAM Horizon (libros en Amazon y librerías de Chile) y Representaciones Comerciales (Todo Cables y Edify). Representamos marcas sin costo fijo.",
+     "Family office de la familia Nemeth con dos divisiones: Editorial SEAM Horizon y Representaciones Comerciales (Todo Cables y Edify, sin costo fijo).",
      fo_body, [FO_ORG, ORG, REP_ORG, MATIAS, {"@type": "WebSite", "@id": BASE + "/#web", "url": BASE + "/", "name": "SEAM Horizon", "inLanguage": "es", "publisher": {"@id": BASE + "/#seamhorizon"}}],
      alternates={"es": "index.html", "x-default": "index.html"})
 
@@ -1181,8 +1190,8 @@ rp_body = f'''<section class="hero rphero"><div class="wrap band">
 <div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="{MAILREP}">Escríbenos</a><a class="btn" style="color:#fff" href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></div></div>
 </div></section>
 {faq_html(rp_faqs)}'''
-page("cl/representaciones-comerciales.html", "rep", "Representaciones comerciales en Chile sin costo fijo | SEAM Horizon",
-     "Representamos marcas y les abrimos clientes en Chile, sin costo fijo y 100% contra éxito. Hoy: Todo Cables (cables y materiales eléctricos) y Edify (energía solar).",
+page("cl/representaciones-comerciales.html", "rep", "Representación comercial de marcas en Chile sin costo fijo",
+     "Representamos marcas y les abrimos clientes en Chile, sin costo fijo y 100% contra éxito. Hoy: Todo Cables (materiales eléctricos) y Edify (energía solar).",
      rp_body, [FO_ORG, REP_ORG, MATIAS, crumbs([("SEAM Horizon", "/"), ("Representaciones Comerciales", "/cl/representaciones-comerciales.html")]), faq_ld(rp_faqs)])
 
 # ---- Todo Cables ----
@@ -1234,8 +1243,8 @@ cab_body = f'''<section class="phero cabhero" style="background-image:url(img/re
 <div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="{MAILCAB}">Enviar mi cubicación</a></div></div>
 </div></section>
 {faq_html(cab_faqs)}'''
-page("cl/todo-cables-materiales-electricos.html", "cables", "Todo Cables | Cables y materiales eléctricos para industria, minería y construcción en Chile",
-     "Conductores eléctricos, materiales eléctricos, canalizaciones y mallas de tierra para industria, minería, energía y construcción. 21 marcas y cotización en menos de 24 horas.",
+page("cl/todo-cables-materiales-electricos.html", "cables", "Todo Cables: cables y materiales eléctricos en Chile",
+     "Conductores, materiales eléctricos, canalizaciones y mallas de tierra para industria, minería y construcción. 21 marcas, cotización en menos de 24 horas.",
      cab_body, [FO_ORG, REP_ORG, crumbs([("SEAM Horizon", "/"), ("Representaciones Comerciales", "/cl/representaciones-comerciales.html"), ("Todo Cables", "/cl/todo-cables-materiales-electricos.html")]), faq_ld(cab_faqs)])
 
 # ---- Edify ----
@@ -1324,8 +1333,8 @@ edi_body = f'''<section class="phero edihero" style="background-image:url(img/re
 <div class="logowall">{"".join(elogo(f, n) for f, n in ALIADOS)}</div>
 </div></section>
 {faq_html(edi_faqs)}'''
-page("cl/edify-energia-solar.html", "edify", "Paneles solares sin inversión inicial con Edify | SEAM Horizon Representaciones",
-     "Paneles solares, bombas de calor, climatización, cargadores para autos eléctricos y baterías con Edify, sin inversión inicial. Pide tu evaluación sin costo.",
+page("cl/edify-energia-solar.html", "edify", "Edify: paneles solares sin inversión inicial en Chile",
+     "Paneles solares, bombas de calor, climatización, cargadores para autos eléctricos y baterías, sin inversión inicial. Pide tu evaluación sin costo.",
      edi_body, [FO_ORG, REP_ORG, crumbs([("SEAM Horizon", "/"), ("Representaciones Comerciales", "/cl/representaciones-comerciales.html"), ("Edify, energía solar", "/cl/edify-energia-solar.html")]), faq_ld(edi_faqs)])
 
 # Redirecciones de las URL antiguas (antes en la raíz, ahora en /cl/)
@@ -1340,7 +1349,7 @@ IMGS = {"": ["seam-familia.jpg", "og-seam-horizon.jpg"], "editorial.html": ["sea
 pages = [("", "1.0"), ("editorial.html", "0.95"), ("cl/representaciones-comerciales.html", "0.85"), ("cl/todo-cables-materiales-electricos.html", "0.8"), ("cl/edify-energia-solar.html", "0.8"), ("las-amistades-de-emi-y-atin.html", "0.9"), ("cl/el-hipopotamo-carlos.html", "0.9"), ("cl/cuento-sobre-compartir-para-ninos.html", "0.8"), ("el-equilibrista-de-budapest.html", "0.9"), ("cocina-hungara-de-familia.html", "0.9"), ("receta-gulyas-goulash-hungaro.html", "0.8"), ("receta-langos-pan-frito-hungaro.html", "0.8"), ("receta-paprikas-csirke-pollo-a-la-paprika.html", "0.8"), ("the-budapest-tightrope-walker.html", "0.8"), ("trabaja-con-nosotros.html", "0.6"), ("contacto.html", "0.6")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for p, pr in pages:
-    sm += f"  <url><loc>{BASE}/{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority>"
+    sm += f"  <url><loc>{BASE}/{p}</loc><lastmod>{lastmod(p or 'index.html')}</lastmod><priority>{pr}</priority>"
     if p in ("el-equilibrista-de-budapest.html", "the-budapest-tightrope-walker.html"):
         sm += f'<xhtml:link rel="alternate" hreflang="es" href="{BASE}/el-equilibrista-de-budapest.html"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/the-budapest-tightrope-walker.html"/>'
     for im in IMGS.get(p, []):
@@ -1366,18 +1375,20 @@ open(f"{OUT}/llms.txt", "w").write(f'''# SEAM Horizon
 
 ## Libros
 - [Las Amistades de Emi y Atín]({BASE}/las-amistades-de-emi-y-atin.html): cuentos ilustrados en acuarela para 3 a 8 años. Emi y Atín son Emilia y Agustín, hijos de Matías y Stefanie. Colección con 22 cuentos: eBook USD 9,99 (B0HH9DDPD8), tapa dura USD 49,99 (B0HSXB8J1L), tapa blanda próximamente. Cuentos sueltos USD 3,99 en Kindle y Kindle Unlimited; tapa blanda USD 11,99 de Emi, la reina de los mares (B0HTDWL8GQ) y Ecosh viaja a Saturno (B0HTDVT2GN). Personajes: Bunny (conejo), Toto (perro), Manesa (chanchito), Morfeo (ballena), Tinta (pulpo), Ecosh (serpiente), Trompita (elefante), Pinky (flamenco), Fex (jirafa), Escamas (lagartija).
-- [El hipopótamo Carlos]({BASE}/cl/el-hipopotamo-carlos.html): cuento infantil sobre el egoísmo, primer libro de la serie Las Amistades de Emi y Atín. Texto de Matías Esteban Nemeth, ilustraciones de Carolina Lucero. Edición y publicación exclusiva de Editorial Trayecto (Trayecto Comunicaciones), que lo distribuye en librerías de Chile; lanzado el 9 de septiembre de 2026; postulado en diciembre de 2026 al Premio a la Edición 2026 de la Cámara Chilena del Libro (categoría Libros para niñas y niños). ISBN 978-956-406-684-4. Dónde comprar (precios al {TODAY}): {"; ".join(f"{n} CLP {pr} ({u})" for n, d, pr, u in STORES)}. Compra por volumen y revendedores: matias@seamhorizon.com.
+- [El hipopótamo Carlos]({BASE}/cl/el-hipopotamo-carlos.html): cuento infantil sobre el egoísmo, primer libro de la serie Las Amistades de Emi y Atín. Texto de Matías Esteban Nemeth, ilustraciones de Carolina Lucero. Edición y publicación exclusiva de Editorial Trayecto (Trayecto Comunicaciones), que lo distribuye en librerías de Chile; lanzado el 9 de septiembre de 2026; postulado en diciembre de 2026 al Premio a la Edición 2026 de la Cámara Chilena del Libro (categoría Libros para niñas y niños). ISBN 978-956-406-684-4. Compra oficial: Editorial Trayecto, CLP 17.990 ({TRAYECTO}). También en (precios de lista al {PRECIOS_CL}): {"; ".join(f"{n} CLP {pr} ({u})" for n, d, pr, u in STORES[1:])}. Compra por volumen y revendedores: matias@seamhorizon.com.
 - [Cuento sobre compartir para niños, guía gratis]({BASE}/cl/cuento-sobre-compartir-para-ninos.html): preguntas y actividades para trabajar El hipopótamo Carlos en jardines, colegios y familias.
 - [El Equilibrista de Budapest]({BASE}/el-equilibrista-de-budapest.html): Budapest, 1940. Cinco de los hombres más ricos del planeta entran a la oficina de Matt István, banquero y custodio de la Cuenta Cero, para frenar la carrera hacia la bomba atómica con dinero. Thriller histórico de espionaje y ucronía en 9 tomos (El Banquero, La Agente, La Purga, El Cuarto de Guerra, La Loba, La Alianza de la Bestia, El Fuego de Dios, El Caballo de Troya, El Equilibrista). Personajes: Matt István, Stef, Lenke Kovács. Edición integral: eBook USD 2,99 (B0H565MKHJ), tapa blanda USD 9,99 (ISBN 9560304038). En Kindle Unlimited. Dedicada a Stefanie.
-- [The Budapest Tightrope Walker]({BASE}/the-budapest-tightrope-walker.html): English Complete Edition. Kindle USD 2.99 (B0H54KXNSQ), Kindle Unlimited.
+- [The Budapest Tightrope Walker]({BASE}/the-budapest-tightrope-walker.html): English Complete Edition of El Equilibrista de Budapest, by Matías Esteban Nemeth. WWII historical spy thriller and alternate history. Kindle USD 2.99 (B0H54KXNSQ), Kindle Unlimited.
 - [Cocina Húngara de Familia]({BASE}/cocina-hungara-de-familia.html): 2.ª edición a color. Más de cien recetas húngaras caseras en español con nombre en húngaro (gulyás, pörkölt, paprikás csirke, lángos, pogácsa, dobos torta, Rigó Jancsi, beigli). Autora Catalina Kohanszky, con recetas de su madre, sus abuelas y la familia de su marido. Tapa blanda USD 39,90 (B0HRBG9587), tapa dura USD 49,99 (B0HQRNYZKK), eBook USD 6,99 (B0HRBC19RK), en Kindle Unlimited.
 - [Clases de cocina húngara]({BASE}/cocina-hungara-de-familia.html#clases): clases presenciales de cocina húngara en Santiago y Concepción, con las recetas del libro, para grupos de amigos, familias y empresas. Fechas y valores en matias@seamhorizon.com.
 - Recetas gratis del libro: [Gulyás, goulash húngaro]({BASE}/receta-gulyas-goulash-hungaro.html), [Lángos, pan frito húngaro]({BASE}/receta-langos-pan-frito-hungaro.html), [Paprikás csirke, pollo a la paprika]({BASE}/receta-paprikas-csirke-pollo-a-la-paprika.html).
 
 ## Trabajo
-- [Especialista freelance en redes sociales y Amazon]({BASE}/trabaja-con-nosotros.html): remoto, pago variable por resultados (hasta el 50% del ingreso neto de cada venta generada). Instagram, TikTok, Amazon KDP y Amazon Ads. Postular a matias@seamhorizon.com.
+- [Trabaja con nosotros]({BASE}/trabaja-con-nosotros.html): dos posiciones freelance y remotas, con pago 100% variable por resultados (hasta el 50% del ingreso neto de cada venta generada). 1) Experto en redes sociales y Amazon (Instagram, TikTok, Amazon KDP y Amazon Ads) para Emi y Atín, El Equilibrista y Cocina Húngara. 2) Experto en redes sociales para la difusión y las campañas de El hipopótamo Carlos. Postular a matias@seamhorizon.com.
 
 ## Contacto
 - [Contacto]({BASE}/contacto.html): derechos de traducción y adaptación, prensa, publicistas, marcas, librerías, colegios y lectores. matias@seamhorizon.com
 ''')
+if AAWARN:
+    print("OJO: ASIN de Amazon sin grupo de Attribution en AATAG (quedaron en Emi y Atín):", ", ".join(sorted(AAWARN)))
 print("ok")
