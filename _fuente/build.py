@@ -220,6 +220,7 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
 <link rel="canonical" href="{url}">
 {alts}<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="zEWXPBHauHtJSIRMeeMJytP6P_dpaLmtE9rSgmXxpJw">
+<meta name="msvalidate.01" content="59EA06694E40116AE5458A96D0A45271">
 <meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="{"El hipopótamo Carlos" if carlos else "SEAM Horizon"}">
 <meta property="og:locale" content="{"es_LA" if lang=="es" else "en_US"}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
