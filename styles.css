@@ -980,3 +980,31 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .buyin .tbuy{background:#e2560b;border-color:#e2560b;color:#fff;margin-top:6px}
 .buyin .tbuy small{opacity:.85;margin-left:6px}
 .buyin .alsoin{font-size:15px;color:#555;margin:12px 0 6px;max-width:52ch}
+/* Fichas de cada cuento de Emi y Atín (6-12) */
+.cf{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:start}
+.cfcover{margin:0}
+.cfcover img{width:100%;height:auto;border-radius:8px 16px 16px 8px;box-shadow:-4px 0 0 rgba(0,0,0,.12) inset,0 22px 36px -18px rgba(31,54,80,.6)}
+.cftxt .bc{font-size:14px;margin-bottom:12px}
+.cftxt h1{margin:8px 0 6px}
+.cfby{font-size:15.5px;color:#5b7088;margin:0 0 16px}
+.cfbuy{margin-top:26px}
+.cfbuy h2{font:600 22px Fredoka,sans-serif;margin:0 0 4px}
+.cfbtns{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cfbtns>*{text-align:left}
+.cfbtns .off{background:#f4f7fa;border:2px dashed #c9d6e2;opacity:1;color:#5b7088}
+.cfbtns .off b{font-size:19px}
+.cfdet dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:18px 0 0}
+.cfdet dl>div{background:var(--sky,#eaf4fb);border-radius:18px;padding:16px 18px}
+.cfdet dt{font:600 13px Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.cfdet dd{margin:4px 0 0;font-size:17px;color:#1f3650}
+.cforig{margin-top:22px;font-size:17px;max-width:62ch}
+.cfmore{display:grid;grid-auto-flow:column;grid-auto-columns:140px;gap:16px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory}
+.cfo{scroll-snap-align:start;text-decoration:none;color:#1f3650;font:500 14px/1.25 Fredoka,sans-serif}
+.cfo img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 10px 18px -12px rgba(31,54,80,.6);margin-bottom:6px;display:block}
+.promo{display:inline-block;background:#fff0c2;color:#7a5200;border:1px solid #f0cf73;border-radius:12px;padding:6px 12px;font:600 14px Nunito,sans-serif;margin:4px 0 8px}
+.tale h3 a{color:inherit;text-decoration:none}
+.tale h3 a:hover{text-decoration:underline}
+.tale .age.nuevo{background:var(--pink);color:#fff;margin-left:6px}
+.fmt a.ficha{background:transparent;color:var(--blue);border:1px solid currentColor}
+@media(max-width:900px){.cf{grid-template-columns:minmax(0,1fr);gap:26px}.cfcover{max-width:240px}.cfbtns{grid-template-columns:minmax(0,1fr)}.cfdet dl{grid-template-columns:minmax(0,1fr)}}
+.cfbuy .small{font-size:14px;margin-top:12px;line-height:1.45}
