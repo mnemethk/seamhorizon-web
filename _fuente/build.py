@@ -641,10 +641,99 @@ RECIPES = [
       secrets=["El equilibrio está en la salsa: cremosa, con el aroma del pimentón y el frescor del perejil.", "El nokedli hecho a mano, aunque rústico, tiene un encanto único.", "Servir todo junto, bien caliente, para sentir el espíritu de la mesa húngara."],
       faq=[("¿Qué es el paprikás csirke?", "El pollo a la paprika húngaro: presas de pollo en una salsa cremosa de paprika, pimiento y tomate, que se sirve con nokedli, unos ñoquis chicos hechos a mano."),
            ("¿Qué son los nokedli?", "Unos trocitos de masa de harina, huevo y leche que se cuecen en agua hirviendo. Son parecidos al spätzle alemán y acompañan el paprikás csirke.")]),
+ dict(slug="receta-porkolt-guiso-hungaro", img="rec-porkolt.jpg", page=60, name="Carne guisada en cuadraditos", hu="Pörkölt",
+      h1="Pörkölt, el guiso húngaro de carne y paprika",
+      title="Pörkölt: receta del guiso húngaro de carne y paprika",
+      desc="Receta casera del pörkölt, el guiso húngaro de carne con paprika, cebolla y pimiento, cocinado lento. Del libro Cocina Húngara de Familia, de Catalina Kohanszky.",
+      intro="El pörkölt es uno de los guisos más representativos de Hungría. Preparado con carne, paprika y una cocción lenta que concentra todos los sabores, es un plato de reunión familiar y de orgullo nacional. Suele confundirse con el gulyás, pero mientras este es una sopa espesa, el pörkölt es un guiso robusto y lleno de carácter. Es el plato favorito de mi esposo Alex, y también el mío. <i lang=\"hu\">Ez a férjem, Alex kedvenc étele, és az enyém is.</i>",
+      yld="", cat="Plato principal",
+      groups=[("Ingredientes", ["2 kilos de carne (½ posta de vaca y ½ lomo de cerdo, lo más sabroso)", "2 a 3 cebollas (cortadas en cuadraditos)", "Aceite o grasa de cerdo (para dorar)", "Paprika (generosamente)", "1 a 2 tomates (frescos en cuadrados o de lata)", "2 pimientos o morrones frescos (en cuadraditos)", "Agua (solo si hiciera falta)", "Crema de leche (opcional, al final)", "Sal y pimienta (a gusto)"])],
+      steps=[("Preparación", ["Cortar la carne en cubos de 3 x 3 cm.", "En una cacerola, calentar el aceite o la grasa de cerdo.", "Dorar las cebollas hasta transparentar.", "Agregar la carne y dorar bien.", "Incorporar la paprika con generosidad, los tomates y los pimientos.", "Cocinar a fuego lento, sin prisa, hasta que la carne esté tierna y la salsa haya espesado por sí sola. Agregar agua únicamente si es necesario: lo ideal es que se concentre con sus propios jugos.", "Al final, si se desea, suavizar con crema de leche."])],
+      secrets=["La mezcla de carnes (mitad vaca, mitad cerdo) da una textura y sabor incomparables.", "No apurar la cocción: el secreto está en la lentitud, que deja que la salsa se espese de manera natural.", "La paprika no es un condimento, es el alma del plato: debe sentirse en aroma y color.", "Se sirve con nokedli (ñoquicitos de harina, parecidos al spaetzli alemán), fideos, papas hervidas o tarhonya (fideítos tipo granizo, muy húngaros)."],
+      faq=[("¿Cuál es la diferencia entre pörkölt y gulyás?", "El gulyás es una sopa espesa; el pörkölt es un guiso robusto, de salsa concentrada, que se cocina lento con carne, cebolla y paprika."),
+           ("¿Con qué se acompaña el pörkölt?", "Con nokedli, fideos, papas hervidas o tarhonya, unos fideítos tipo granizo muy húngaros.")]),
+ dict(slug="receta-toltott-kaposzta-repollo-relleno-hungaro", img="rec-toltott-kaposzta.jpg", page=82, name="Repollo relleno", hu="Töltött káposzta",
+      h1="Töltött káposzta, el repollo relleno húngaro",
+      title="Töltött káposzta: receta del repollo relleno húngaro",
+      desc="Receta casera del töltött káposzta: hojas de repollo fermentado rellenas de carne, arroz y panceta, cocidas con chucrut. Del libro Cocina Húngara de Familia.",
+      intro="Un plato festivo y contundente de la cocina húngara: hojas de repollo fermentado rellenas con carne, arroz y panceta, cocidas en capas con chucrut y costillas ahumadas. Una preparación que siempre reúne a la familia en torno a la mesa.",
+      yld="", cat="Plato principal",
+      groups=[("Ingredientes", ["2 paquetes de chucrut", "1 repollo fermentado (hojas pasadas por agua hirviendo)", "600 gramos de carne picada o molida", "1 paquete de panceta o tocino ahumado (pasado por procesadora)", "Sal, pimienta y paprika (a gusto)", "2 yemas", "1 taza grande de arroz crudo", "Costillas de cerdo ahumadas", "Maicena (para espesar)", "Crema de leche (para terminar)", "Paprika extra (para la salsa)", "Salchichas (opcional, para acompañar)"])],
+      steps=[("Preparación", ["Pasar las hojas de repollo fermentado por agua hirviendo para suavizarlas.", "Mezclar la carne molida con la panceta, sal, pimienta, paprika, yemas y arroz crudo.", "Rellenar cada hoja de repollo con la mezcla y formar paquetitos.", "En una cacerola grande apta para fuego directo, colocar capas de chucrut y repollo fermentado.", "Acomodar los paquetitos de repollo relleno en el interior y cubrir con más chucrut.", "Aparte, dar un hervor a las costillas de cerdo ahumadas, enfriar y desgrasar el caldo.", "Verter el caldo sobre el chucrut hasta cubrir la preparación.", "Cocinar la cacerola sobre un difusor, lentamente.", "Espesar el jugo de cocción con maicena, paprika y crema de leche.", "Agitar suavemente la cacerola tapada para emparejar la mezcla.", "Incorporar las costillitas y, si se desea, salchichas."])],
+      secrets=["El repollo fermentado casero intensifica el sabor, aunque también puede usarse comprado.", "El arroz crudo en el relleno se cocina dentro del paquetito, absorbiendo los jugos y especias.", "Reposar la preparación mejora aún más su sabor: ideal recalentarla al día siguiente."],
+      faq=[("¿Qué es el töltött káposzta?", "El repollo relleno húngaro: hojas de repollo fermentado rellenas de carne molida, panceta y arroz, cocidas lento en capas de chucrut con costillas ahumadas."),
+           ("¿Se puede preparar el día antes?", "Sí. Reposar la preparación mejora su sabor y es ideal recalentarla al día siguiente.")]),
+ dict(slug="receta-beigli-arrollado-de-nuez-y-amapola", img="rec-beigli.jpg", page=90, name="Arrollado de nuez y amapola", hu="Mákos és diós bejgli",
+      h1="Beigli, el arrollado de nuez y amapola de Navidad",
+      title="Beigli: receta del arrollado húngaro de nuez y amapola",
+      desc="Receta casera del beigli, el arrollado de nuez y de amapola que no falta en la Navidad húngara. Masa, relleno y horneado. Del libro Cocina Húngara de Familia.",
+      intro="El postre de Navidad por excelencia en Hungría. Ninguna mesa festiva estaba completa sin estos arrollados, que las abuelas preparaban con paciencia, aunque siempre apareciera la «mala jugada»: que se quiebren al hornearse. Tradición pura.",
+      yld="4 rollos", cat="Postre",
+      groups=[("Ingredientes de la masa (para 4 rollos)", ["500 gramos de harina", "200 gramos de mantequilla", "60 gramos de azúcar", "3 yemas", "1 huevo", "Pizca de sal", "30 gramos de levadura levada en leche tibia con poca azúcar"]),
+              ("Ingredientes del relleno", ["250 gramos de nuez o amapola (según el relleno elegido)", "250 gramos de azúcar", "150 cc de agua", "Pasas", "Ron (solo para el de nuez)", "Trocito de cáscara de limón (se retira luego)", "2 cucharadas de pan rallado"])],
+      steps=[("Preparación de la masa", ["Amasar los ingredientes y formar 4 bollitos.", "Dejar descansar 10 minutos."]),
+             ("Preparación del relleno", ["Hacer un almíbar con el agua y el azúcar, a punto de pelo.", "Agregar las nueces, pasas, ron y cáscara de limón. Cocinar unos instantes.", "Para el relleno de amapola, seguir el mismo procedimiento pero sin ron.", "A ambos rellenos se les agrega el pan rallado."]),
+             ("Armado y cocción", ["Estirar cada bollito y rellenar con la preparación elegida.", "Enrollar, pintar con huevo y pinchar varias veces con un tenedor.", "Hornear hasta dorar."])],
+      secrets=["La tradición dice que siempre se quiebran un poco: no hay que desmotivarse, el sabor lo compensa.", "Se comen fríos o a temperatura ambiente, en tajadas finas.", "Con esta misma receta se pueden preparar Pozsonyi kifli (48 medialunas)."],
+      faq=[("¿Qué es el beigli?", "El arrollado húngaro de Navidad: una masa con levadura enrollada con relleno de nuez o de amapola. En Hungría no falta en la mesa de fiestas."),
+           ("¿Es normal que el beigli se quiebre?", "Sí. La tradición dice que siempre se quiebra un poco al hornearse; el sabor lo compensa.")]),
+ dict(slug="receta-pogacsa-pancitos-hungaros", img="rec-pogacsa.jpg", page=42, name="Pancitos húngaros", hu="Pogácsa",
+      h1="Pogácsa, los pancitos húngaros de papa y queso",
+      title="Pogácsa: receta de los pancitos húngaros de papa y queso",
+      desc="Receta casera de pogácsa, los pancitos húngaros con papa y queso rallado, suaves y fáciles. Receta de la abuela Márta, del libro Cocina Húngara de Familia.",
+      intro="Receta de Nagymama para los clásicos pogácsa húngaros. Con papa en la masa y un toque de queso, resultan suaves, sabrosos y muy versátiles.",
+      yld="", cat="Aperitivo",
+      groups=[("Ingredientes", ["Igual cantidad de mantequilla, papa cocida pasada por cedazo y harina", "La mitad de esa cantidad de queso rallado", "1 huevo (para pintar, opcional)", "Queso rallado, comino o paprika (para espolvorear, opcional)"])],
+      steps=[("Preparación", ["Amasar la mantequilla, la papa y la harina hasta obtener una masa homogénea.", "Incorporar el queso rallado.", "Estirar y cortar círculos con cortapastas, o bien formar palitos.", "Opcional: pintar con huevo batido y espolvorear con queso rallado, comino o paprika.", "Hornear hasta dorar."])],
+      secrets=["Pueden hornearse el mismo día o reposar tapados en el refrigerador hasta el siguiente.", "La papa aporta suavidad y hace que se conserven tiernos por más tiempo."],
+      faq=[("¿Qué son los pogácsa?", "Unos pancitos salados típicos de Hungría, que se sirven como aperitivo o para acompañar. Esta versión lleva papa en la masa y queso rallado."),
+           ("¿Se pueden dejar listos el día antes?", "Sí. Pueden reposar tapados en el refrigerador y hornearse al día siguiente.")]),
+ dict(slug="receta-turos-palacsinta-panqueques-de-ricota", img="rec-turos-palacsinta.jpg", page=188, name="Panqueques de ricota", hu="Túrós palacsinta",
+      h1="Túrós palacsinta, los panqueques húngaros de ricota",
+      title="Túrós palacsinta: receta de panqueques húngaros de ricota",
+      desc="Receta casera de túrós palacsinta: panqueques rellenos de ricota con pasas y limón, gratinados con crema. Receta de la abuela, del libro Cocina Húngara de Familia.",
+      intro="Un clásico de la abuela: panqueques suaves rellenos de ricota cremosa con pasas y ralladura de limón. Se terminan en el horno bañados en crema de leche, irresistibles.",
+      yld="", cat="Postre",
+      groups=[("Ingredientes de los panqueques", ["1 cucharada de azúcar", "2 tazas de harina", "2 yemas", "Pizca de sal", "Leche y agua con gas (cantidad necesaria para la mezcla)"]),
+              ("Ingredientes del relleno", ["300 a 400 gramos de ricota", "3 yemas", "3 cucharadas de azúcar", "100 gramos de pasas remojadas", "Ralladura de limón", "3 claras batidas a nieve", "Crema de leche (si la ricota está seca)"])],
+      steps=[("Preparación", ["Preparar los panqueques con los ingredientes de la primera mezcla.", "Para el relleno, deshacer la ricota con un tenedor.", "Agregar las yemas, el azúcar, las pasas y la ralladura de limón.", "Incorporar suavemente las claras batidas a nieve.", "Rellenar los panqueques con esta mezcla.", "Disponerlos en una fuente para horno, tipo pyrex.", "Bañar con crema de leche y hornear 15 a 20 minutos. Servir calientes."])],
+      secrets=["El agua con gas en la mezcla de panqueques les da ligereza.", "El horneado con crema los vuelve aún más cremosos y dorados."],
+      faq=[("¿Qué es la túrós palacsinta?", "Panqueques húngaros rellenos de ricota (túró) con pasas y limón, que se terminan en el horno con crema de leche."),
+           ("¿Por qué lleva agua con gas?", "El agua con gas en la mezcla les da ligereza a los panqueques.")]),
+ dict(slug="receta-torta-dobos-hungara", img="rec-dobos-torta.jpg", page=228, name="Torta Dobos", hu="Dobos torta",
+      h1="Torta Dobos, la reina de la pastelería húngara",
+      title="Torta Dobos: receta casera de la dobos torta húngara",
+      desc="Receta casera de la torta Dobos: finas capas de bizcochuelo, crema de chocolate y cubierta de caramelo, en la versión rectangular de la abuela. Del libro Cocina Húngara de Familia.",
+      intro="La reina de la pastelería húngara, con sus finas capas de bizcochuelo, crema de chocolate y la clásica cubierta de caramelo brillante. Aunque en Hungría suele hacerse redonda, en casa siempre se preparó rectangular, como la hacía Nagymama. Es la torta favorita de mi marido Alex. <i lang=\"hu\">Kedvenc sütije az én férjemnek, Alexnek.</i>",
+      yld="", cat="Postre",
+      groups=[("Ingredientes de la masa", ["7 huevos", "130 gramos de azúcar", "1 copita chica de agua", "170 gramos de harina"]),
+              ("Ingredientes de la crema", ["80 gramos de chocolate cobertura", "350 gramos de azúcar", "400 gramos de mantequilla sin sal", "2 yemas pasteurizadas", "Esencia de vainilla", "Un chorrito de café (para fundir el chocolate)", "Azúcar extra (para el caramelo)"])],
+      steps=[("Masa", ["Batir las claras a nieve con 100 gramos de azúcar.", "Batir aparte las yemas con 30 gramos de azúcar y el agua.", "Integrar ambas preparaciones suavemente y añadir la harina tamizada.", "Extender capas finas (1 cucharón) en placas rectangulares enmantequilladas y enharinadas.", "Hornear de a una, hasta que queden doradas. Reservar 6 a 8 capas separadas con papel mantequilla."]),
+             ("Crema de chocolate", ["Derretir el chocolate con un poco de café.", "Hacer un almíbar a punto de hilo con el azúcar y un poco de agua.", "Batir las yemas con el almíbar en hilo hasta enfriar; añadir la mantequilla blanda y el chocolate tibio.", "Aromatizar con esencia de vainilla.", "Llevar al refrigerador y batir cada tanto hasta que la crema aclare y tome cuerpo."]),
+             ("Armado", ["Reservar una capa y rellenar las demás con crema.", "Fundir el azúcar extra hasta que tome color ámbar y cubrir la capa reservada.", "Marcar las porciones con un cuchillo aceitado antes de que endurezca y montar."])],
+      secrets=["Si bien la forma tradicional es circular, la versión rectangular mantiene intacto su sabor y es más práctica para cortar porciones.", "El batido intermitente de la crema en frío es clave para lograr su textura aterciopelada."],
+      faq=[("¿Qué es la torta Dobos?", "Una torta húngara de finas capas de bizcochuelo con crema de chocolate y una cubierta de caramelo. Se la llama la reina de la pastelería húngara."),
+           ("¿Por qué rectangular?", "En Hungría suele hacerse redonda, pero en esta familia siempre se preparó rectangular, como la hacía Nagymama: es más práctica para cortar porciones.")]),
+ dict(slug="receta-tiroli-retes-strudel-de-avellanas", img="rec-tiroli-retes.jpg", page=212, name="Strudel tirolés", hu="Tiroli rétes",
+      h1="Tiroli rétes, el strudel tirolés de avellanas",
+      title="Tiroli rétes: receta de strudel tirolés de avellanas",
+      desc="Receta casera del tiroli rétes, un strudel de masa mantecosa con relleno de avellanas, pasas y limón. Del libro Cocina Húngara de Familia, de Catalina Kohanszky.",
+      intro="Un pastel de influencia centroeuropea que llegó también a las mesas húngaras. Masa mantecosa que envuelve un relleno de avellanas, pasas y ralladura de limón, con ese aire casero que recuerda a la pastelería de las abuelas.",
+      yld="", cat="Postre",
+      groups=[("Ingredientes de la masa", ["160 gramos de mantequilla", "200 gramos de harina", "2 huevos", "1 cucharadita de polvo de hornear", "1 pizca de sal", "2 cucharadas de vino"]),
+              ("Ingredientes del relleno", ["3 huevos", "150 gramos de azúcar", "50 gramos de pasas", "100 gramos de avellanas molidas", "Ralladura de 1 limón"])],
+      steps=[("Preparación", ["Hacer una masa con los ingredientes y dividirla en dos partes.", "Con la primera mitad, forrar un molde enmantequillado, acomodando la masa con las manos.", "Batir los huevos con el azúcar; luego agregar las pasas, las avellanas molidas y la ralladura de limón.", "Verter la mezcla sobre la base de masa.", "Cubrir con la otra mitad de la masa, pintar con huevo batido y pinchar con tenedor.", "Hornear a fuego bajo hasta que esté cocido y dorado.", "Espolvorear con azúcar flor al desmoldar."])],
+      secrets=["El vino en la masa le da un sabor sutil y la vuelve más elástica.", "Mejor servir frío, cuando los sabores se asientan."],
+      faq=[("¿Qué es el tiroli rétes?", "Un strudel de influencia centroeuropea que también se hace en Hungría: masa mantecosa con un relleno de avellanas, pasas y ralladura de limón."),
+           ("¿Se sirve frío o caliente?", "Mejor frío, cuando los sabores se asientan.")]),
 ]
 # Palabras clave de cada receta (las mismas que usan su título y su texto)
 RKW = {"receta-gulyas-goulash-hungaro": ["goulash", "goulash húngaro", "galuska"], "receta-langos-pan-frito-hungaro": ["pan frito húngaro"],
-       "receta-paprikas-csirke-pollo-a-la-paprika": ["pollo a la paprika", "nokedli"]}
+       "receta-paprikas-csirke-pollo-a-la-paprika": ["pollo a la paprika", "nokedli"],
+       "receta-porkolt-guiso-hungaro": ["guiso húngaro", "pörkölt de carne"], "receta-toltott-kaposzta-repollo-relleno-hungaro": ["repollo relleno", "repollo relleno húngaro"],
+       "receta-beigli-arrollado-de-nuez-y-amapola": ["beigli", "bejgli", "arrollado de nuez", "postre de navidad húngaro"], "receta-pogacsa-pancitos-hungaros": ["pancitos húngaros", "pogacsa"],
+       "receta-turos-palacsinta-panqueques-de-ricota": ["panqueques húngaros", "palacsinta"], "receta-torta-dobos-hungara": ["dobos torta", "torta dobos"],
+       "receta-tiroli-retes-strudel-de-avellanas": ["strudel", "rétes"]}
 CK_BUY = f'<div class="btns"><a class="btn solid" href="{AMZ}B0HRBG9587">Tapa blanda <small>USD 39,90</small></a><a class="btn" href="{AMZ}B0HQRNYZKK">Tapa dura <small>USD 49,99</small></a><a class="btn" href="{AMZ}B0HRBC19RK">Kindle <small>USD 6,99</small></a></div>'
 for r in RECIPES:
     url = f"{r['slug']}.html"
@@ -729,7 +818,7 @@ ck_tabs = ('<section class="band" id="recetas-gratis" style="background:#f4e6cf"
 CKTJS = """<script>(function(){var bs=[].slice.call(document.querySelectorAll('.ckt'));bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');document.getElementById(x.getAttribute('aria-controls')).hidden=(x!==b)})})})})();</script>"""
 
 ck_body = ck_body.replace("@@CKTABS@@", ck_tabs)
-ck_body = ck_body.replace("@@CKRLINKS@@", '<h3 style="margin-top:40px">Tres recetas del libro, completas y gratis</h3><p style="font-size:17px">Cada una con su página, ingredientes y paso a paso, tal como las escribió Catalina.</p><div class="rlinks">' + "".join(
+ck_body = ck_body.replace("@@CKRLINKS@@", '<h3 style="margin-top:40px">' + str(len(RECIPES)) + ' recetas del libro, completas y gratis</h3><p style="font-size:17px">Cada una con su página, ingredientes y paso a paso, tal como las escribió Catalina.</p><div class="rlinks">' + "".join(
     f'<a class="rlink" href="{r["slug"]}.html"><img src="img/{r["img"]}" alt="{E(r["h1"])}, foto del libro" width="794" height="1185" loading="lazy"><span>{E(r["h1"])}</span></a>' for r in RECIPES) + '</div>')
 ck_book["hasPart"] = [{"@id": f'{BASE}/{r["slug"]}.html#receta'} for r in RECIPES]
 page("cocina-hungara-de-familia.html", "ck", "Cocina Húngara de Familia: libro de recetas húngaras",
@@ -1499,8 +1588,8 @@ for _old in ["representaciones-comerciales.html", "todo-cables-materiales-electr
 <body><p><a href="cl/{_old}">Esta página se movió aquí.</a></p></body></html>
 ''')
 
-IMGS = {**{c["slug"] + ".html": [c["slug"] + ".jpg"] for c in CUENTOS}, "": ["seam-familia.jpg", "og-seam-horizon.jpg"], "editorial.html": ["seam-familia.jpg", "emi-ballena.jpg", "eq-lobo.jpg", "ck-portada.jpg"], "las-amistades-de-emi-y-atin.html": ["las-amistades-de-emi-y-atin.jpg", "emi-ballena.jpg", "familia-leyendo.jpg"] + [c["slug"] + ".jpg" for c in CUENTOS], "cl/el-hipopotamo-carlos.html": ["carlos-portada.jpg", "carlos-mockup.jpg", "carlos-nota-prensa.jpg"], "el-equilibrista-de-budapest.html": ["eq-portada.jpg", "eq-lobo.jpg", "eq-hero.jpg", "eq-puente.jpg"], "cocina-hungara-de-familia.html": ["ck-portada.jpg", "ck-catalina.jpg", "ck-uborkasalata.jpg"], "receta-gulyas-goulash-hungaro.html": ["rec-gulyas.jpg"], "receta-langos-pan-frito-hungaro.html": ["rec-langos.jpg"], "receta-paprikas-csirke-pollo-a-la-paprika.html": ["rec-paprikas.jpg"]}
-pages = [("", "1.0"), ("editorial.html", "0.95"), ("cl/representaciones-comerciales.html", "0.85"), ("cl/todo-cables-materiales-electricos.html", "0.8"), ("cl/edify-energia-solar.html", "0.8"), ("las-amistades-de-emi-y-atin.html", "0.9"), ] + [(c["slug"] + ".html", "0.8") for c in CUENTOS] + [("cl/el-hipopotamo-carlos.html", "0.9"), ("cl/cuento-sobre-compartir-para-ninos.html", "0.8"), ("el-equilibrista-de-budapest.html", "0.9"), ("cocina-hungara-de-familia.html", "0.9"), ("receta-gulyas-goulash-hungaro.html", "0.8"), ("receta-langos-pan-frito-hungaro.html", "0.8"), ("receta-paprikas-csirke-pollo-a-la-paprika.html", "0.8"), ("the-budapest-tightrope-walker.html", "0.8"), ("trabaja-con-nosotros.html", "0.6"), ("contacto.html", "0.6")]
+IMGS = {**{c["slug"] + ".html": [c["slug"] + ".jpg"] for c in CUENTOS}, **{r["slug"] + ".html": [r["img"]] for r in RECIPES}, "": ["seam-familia.jpg", "og-seam-horizon.jpg"], "editorial.html": ["seam-familia.jpg", "emi-ballena.jpg", "eq-lobo.jpg", "ck-portada.jpg"], "las-amistades-de-emi-y-atin.html": ["las-amistades-de-emi-y-atin.jpg", "emi-ballena.jpg", "familia-leyendo.jpg"] + [c["slug"] + ".jpg" for c in CUENTOS], "cl/el-hipopotamo-carlos.html": ["carlos-portada.jpg", "carlos-mockup.jpg", "carlos-nota-prensa.jpg"], "el-equilibrista-de-budapest.html": ["eq-portada.jpg", "eq-lobo.jpg", "eq-hero.jpg", "eq-puente.jpg"], "cocina-hungara-de-familia.html": ["ck-portada.jpg", "ck-catalina.jpg", "ck-uborkasalata.jpg"], "receta-gulyas-goulash-hungaro.html": ["rec-gulyas.jpg"], "receta-langos-pan-frito-hungaro.html": ["rec-langos.jpg"], "receta-paprikas-csirke-pollo-a-la-paprika.html": ["rec-paprikas.jpg"]}
+pages = [("", "1.0"), ("editorial.html", "0.95"), ("cl/representaciones-comerciales.html", "0.85"), ("cl/todo-cables-materiales-electricos.html", "0.8"), ("cl/edify-energia-solar.html", "0.8"), ("las-amistades-de-emi-y-atin.html", "0.9"), ] + [(c["slug"] + ".html", "0.8") for c in CUENTOS] + [("cl/el-hipopotamo-carlos.html", "0.9"), ("cl/cuento-sobre-compartir-para-ninos.html", "0.8"), ("el-equilibrista-de-budapest.html", "0.9"), ("cocina-hungara-de-familia.html", "0.9"), ] + [(r["slug"] + ".html", "0.8") for r in RECIPES] + [("the-budapest-tightrope-walker.html", "0.8"), ("trabaja-con-nosotros.html", "0.6"), ("contacto.html", "0.6")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for p, pr in pages:
     sm += f"  <url><loc>{BASE}/{p}</loc><lastmod>{lastmod(p or 'index.html')}</lastmod><priority>{pr}</priority>"
@@ -1536,7 +1625,7 @@ open(f"{OUT}/llms.txt", "w").write(f'''# SEAM Horizon
 - [The Budapest Tightrope Walker]({BASE}/the-budapest-tightrope-walker.html): English Complete Edition of El Equilibrista de Budapest, by Matías Esteban Nemeth. WWII historical spy thriller and alternate history. Kindle USD 2.99 (B0H54KXNSQ), Kindle Unlimited.
 - [Cocina Húngara de Familia]({BASE}/cocina-hungara-de-familia.html): 2.ª edición a color. Más de cien recetas húngaras caseras en español con nombre en húngaro (gulyás, pörkölt, paprikás csirke, lángos, pogácsa, dobos torta, Rigó Jancsi, beigli). Autora Catalina Kohanszky, con recetas de su madre, sus abuelas y la familia de su marido. Tapa blanda USD 39,90 (B0HRBG9587), tapa dura USD 49,99 (B0HQRNYZKK), eBook USD 6,99 (B0HRBC19RK), en Kindle Unlimited.
 - [Clases de cocina húngara]({BASE}/cocina-hungara-de-familia.html#clases): clases presenciales de cocina húngara en Santiago y Concepción, con las recetas del libro, para grupos de amigos, familias y empresas. Fechas y valores en matias@seamhorizon.com.
-- Recetas gratis del libro: [Gulyás, goulash húngaro]({BASE}/receta-gulyas-goulash-hungaro.html), [Lángos, pan frito húngaro]({BASE}/receta-langos-pan-frito-hungaro.html), [Paprikás csirke, pollo a la paprika]({BASE}/receta-paprikas-csirke-pollo-a-la-paprika.html).
+- Recetas gratis del libro, de Catalina Kohanszky, cada una con su página: {", ".join(f"[{r['h1']}]({BASE}/{r['slug']}.html) (página {r['page']})" for r in RECIPES)}.
 
 ## Trabajo
 - [Trabaja con nosotros]({BASE}/trabaja-con-nosotros.html): dos posiciones freelance y remotas, con pago 100% variable por resultados (hasta el 50% del ingreso neto de cada venta generada). 1) Experto en redes sociales y Amazon (Instagram, TikTok, Amazon KDP y Amazon Ads) para Emi y Atín, El Equilibrista y Cocina Húngara. 2) Experto en redes sociales para la difusión y las campañas de El hipopótamo Carlos. Postular a matias@seamhorizon.com.
