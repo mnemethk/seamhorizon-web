@@ -13,3 +13,12 @@ Esta carpeta no se publica (GitHub Pages ignora las carpetas que parten con guio
 4. `git commit` y `git push` a main. GitHub Pages publica en uno o dos minutos.
 
 Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
+
+## Emi y Atín: un registro por cuento (desde el 6-12)
+- La lista `CUENTOS` de `build.py` manda: cada cuento publicado por separado tiene ahí su slug, título, edad, sinopsis, quiénes aparecen, dónde pasa, `ebook` (ASIN del Kindle) y `pb` (ASIN de la tapa blanda). Con eso se arman el catálogo, la ficha de cada cuento (`<slug>.html` en la raíz), el sitemap, llms.txt y los datos estructurados.
+- `ebook=None` o `pb=None` significa que esa edición no tiene botón. Solo se pone un ASIN visto en KDP o en un correo de KDP; nunca uno supuesto.
+- Cuando sale un cuento nuevo: agregarlo a `CUENTOS` (sale solo de `SOON`) y poner su ASIN. Su número en el libro de los 22 lo calcula `COMP_IDX`, el índice real del compilado.
+- Promos gratis: `PROMO` (slugs, inicio, fin y texto). El aviso se escribe solo hasta el último día y un script lo borra fuera de fechas.
+- Cada botón de Amazon sale con `data-clic`, `data-libro`, `data-formato` y `data-tienda`. Un ASIN nuevo va también en `AATAG` y en `ASINFMT`; si falta, el build avisa.
+- El selector de idioma (EN/ES) va solo en las dos páginas de la novela (`langsw`). En el resto, un enlace descriptivo.
+- Respaldo del sitio antes de este cambio: rama `respaldo-2026-12-06`.
