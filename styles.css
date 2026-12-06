@@ -1008,3 +1008,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .fmt a.ficha{background:transparent;color:var(--blue);border:1px solid currentColor}
 @media(max-width:900px){.cf{grid-template-columns:minmax(0,1fr);gap:26px}.cfcover{max-width:240px}.cfbtns{grid-template-columns:minmax(0,1fr)}.cfdet dl{grid-template-columns:minmax(0,1fr)}}
 .cfbuy .small{font-size:14px;margin-top:12px;line-height:1.45}
+/* Recetas: más de 3 tarjetas (6-12) */
+.rlinks{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+@media(max-width:900px){.rlinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rlink span{font-size:15px;margin-top:6px}}
