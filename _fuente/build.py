@@ -799,7 +799,7 @@ for r in RECIPES:
 <span class="hand kick" style="font-size:26px">receta de familia</span>
 <h1>{E(r['h1'])}</h1>
 <p class="rintro"><em>{r['intro']}</em></p>
-<p class="rmeta">De <b>Cocina Húngara de Familia</b>, de Catalina Kohanszky, página {r['page']}.</p>
+<p class="rmeta">De <b>Cocina Húngara de Familia</b>, de Catalina Kohanszky, página {r['page']}. <a class="rbuy-top" href="{AMZ}B0HRBG9587">Ver el libro en Amazon →</a></p>
 <div class="rcols"><div>{ing}</div><div>{stp}<h3>Secretos</h3>{sec}</div></div>
 </div></div></section>
 <section class="band" style="background:#f4e6cf"><div class="wrap rbuy">
@@ -924,13 +924,19 @@ for c in CUENTOS:
     c["n"] = COMP_IDX.index(c["t"]) + 1
     for a, f in ((c["ebook"], "ebook"), (c["pb"], "tapa-blanda")):
         if a: ASINFMT[a] = (c["t"], f)
-# Promoción gratis de KDP confirmada: del 6 al 9 de diciembre de 2026, hora del Pacífico. Se muestra solo dentro de esas fechas.
-PROMO = {"slugs": {"el-dia-que-conocimos-a-bunny", "emi-la-reina-de-los-mares", "ecosh-viaja-a-saturno"},
-         "ini": "2026-12-06T08:00:00Z", "fin": "2026-12-10T08:00:00Z", "ultimo": "2026-12-09", "texto": "Gratis en Kindle hasta el 9 de diciembre (Amazon.com, hora del Pacífico)"}
+# Promociones gratis de KDP confirmadas por Kaki (REPORTES 7-12), hora del Pacífico. Cada aviso se muestra solo dentro de sus fechas.
+# ini y fin en UTC: 00:00 del Pacífico (UTC-8) del primer día y del día siguiente al último. "ultimo" es el último día gratis.
+PROMOS = [
+    {"slugs": {"el-dia-que-conocimos-a-bunny", "emi-la-reina-de-los-mares", "ecosh-viaja-a-saturno"},
+     "ini": "2026-12-06T08:00:00Z", "fin": "2026-12-11T08:00:00Z", "ultimo": "2026-12-10", "texto": "Gratis en Kindle hasta el 10 de diciembre (Amazon.com, hora del Pacífico)"},
+    {"slugs": {"la-escuela-de-los-animales-amigos"},
+     "ini": "2026-12-07T08:00:00Z", "fin": "2026-12-12T08:00:00Z", "ultimo": "2026-12-11", "texto": "Gratis en Kindle hasta el 11 de diciembre (Amazon.com, hora del Pacífico)"},
+    {"slugs": {"el-unicornio-blanco"},
+     "ini": "2026-12-12T08:00:00Z", "fin": "2026-12-17T08:00:00Z", "ultimo": "2026-12-16", "texto": "Gratis en Kindle hasta el 16 de diciembre (Amazon.com, hora del Pacífico)"},
+]
 def promo_html(slug):
-    if slug not in PROMO["slugs"] or BUILD_DATE > PROMO["ultimo"]:
-        return ""
-    return f'<p class="promo" data-ini="{PROMO["ini"]}" data-fin="{PROMO["fin"]}">{PROMO["texto"]}</p>'
+    return "".join(f'<p class="promo" data-ini="{p["ini"]}" data-fin="{p["fin"]}">{p["texto"]}</p>'
+                   for p in PROMOS if slug in p["slugs"] and BUILD_DATE <= p["ultimo"])
 PROMOJS = """<script>(function(){var n=Date.now();[].forEach.call(document.querySelectorAll('.promo[data-fin]'),function(p){if(n<Date.parse(p.dataset.ini)||n>=Date.parse(p.dataset.fin))p.remove()})})();</script>"""
 
 def cuento_btns(c, comp=True):
