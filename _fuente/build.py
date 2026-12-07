@@ -18,7 +18,7 @@ _AA = {"es": "maas_adg_69B5CE66A62126DA976047B203DDC56E_afap_abs", "en": "maas_a
 # y lo deja en el grupo de Emi y Atín: agrégalo a esta tabla con su grupo correcto.
 AATAG = {"B0H565MKHJ": _AA["es"], "9560304038": _AA["es"], "B0H54KXNSQ": _AA["en"],
          "B0HRBG9587": _AA["ck"], "B0HQRNYZKK": _AA["ck"], "B0HRBC19RK": _AA["ck"], "_emi": _AA["emi"]}
-for _a in ["B0HH9DDPD8", "B0HSXB8J1L", "B0HJL3MC4V", "B0HTDWL8GQ", "B0GYQ9ST4P", "B0HJHYGR52", "B0FV6TZ842", "B0FX521YWJ", "B0HTDVT2GN", "B0HSNJSL1K", "B0HHXSCQ4B", "B0HV2BXQPY", "B0HV28QJ4S", "B0HTRWV9NT"]:
+for _a in ["B0HH9DDPD8", "B0HSXB8J1L", "B0HJL3MC4V", "B0HTDWL8GQ", "B0GYQ9ST4P", "B0HJHYGR52", "B0FV6TZ842", "B0FX521YWJ", "B0HTDVT2GN", "B0HSNJSL1K", "B0HHXSCQ4B", "B0HV2BXQPY", "B0HV28QJ4S", "B0HTRWV9NT", "B0HTK9T337"]:
     AATAG[_a] = _AA["emi"]
 AAWARN = set()
 # Libro y formato de cada ASIN: van como data-* en cada botón de Amazon para medir clics por libro, formato y tienda
@@ -884,7 +884,7 @@ CUENTOS = [
          corto="Emi recuerda haber conocido a un unicornio, pero olvidó cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo.",
          sinopsis="Emi recuerda haber conocido a un unicornio, pero ha olvidado cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo. Allí alguien recuerda una lengua húmeda en el pelo y un animal que no hacía ni guau, ni muu, ni oinc.",
          quienes="Emi, Atín, Toto el perro y el unicornio blanco", donde="El campo, siguiendo las pistas del cuaderno de Emi"),
-    dict(slug="la-escuela-de-los-animales-amigos", t="La escuela de los animales amigos", age="4 a 8 años", amin=4, amax=8, ebook=None, pb="B0HV28QJ4S", nuevo=True,
+    dict(slug="la-escuela-de-los-animales-amigos", t="La escuela de los animales amigos", age="4 a 8 años", amin=4, amax=8, ebook="B0HTK9T337", pb="B0HV28QJ4S", nuevo=True,
          corto="Una tormenta deja la escuela de Trompita llena de barro y cada amigo descubre lo que puede aportar.",
          sinopsis="Trompita tiene una memoria estupenda para dar clases. Pero cuando una tormenta deja barro por todas partes, su escuela necesita algo que ningún maestro puede hacer solo. Pinky sale a buscar un camino, Toto tiene frío y Manesa descubre que desde lo alto puede ver más lejos. Una aventura para conversar con los niños sobre lo que cada uno puede aportar.",
          quienes="Trompita el elefante, Pinky el flamenco, Toto el perro y Manesa el chanchito", donde="La escuela de los animales, después de una tormenta"),
