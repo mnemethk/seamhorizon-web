@@ -78,7 +78,7 @@ els.forEach(function(e){io.observe(e)});
 document.querySelectorAll('video[data-auto]').forEach(function(v){var o=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.35});o.observe(v)});
 })();</script>
 
-<script>(function(){var EP='https://formsubmit.co/ajax/seamhorizon@gmail.com';
+<script>(function(){var EP='https://script.google.com/macros/s/AKfycbzss-Z6ALA73MVhw1mLKxVy8nQPUS2a6Uw1dkkB4-RfUfkV3elrQUPMZ3mN2FSGf-Sh/exec';
 var q=new URLSearchParams(location.search);
 [].forEach.call(document.querySelectorAll('form.lead'),function(f){
 var sel=f.querySelector('select[data-key],select[name=Motivo]');
@@ -94,10 +94,10 @@ if(i.required&&!v)t='Este dato falta.';else if(i.type==='email'&&v&&!/^[^@\s]+@[
 if(bad){msg.className='lmsg bad';msg.textContent='Falta completar o corregir algunos datos.';bad.focus();return}
 if(f._honey&&f._honey.value)return;
 var d={};[].forEach.call(f.querySelectorAll('input,select,textarea'),function(i){if(!i.disabled&&i.name&&i.name!=='_honey'&&i.value.trim())d[i.name]=i.value.trim()});
-var mot=sel?sel.options[sel.selectedIndex].text:'';d._subject=f.dataset.subject+(mot?' · '+mot:'')+(d.Empresa||d.Marca||d.Nombre?' · '+(d.Empresa||d.Marca||d.Nombre):'');d._template='table';d._captcha='false';d['Página']=location.href.split('?')[0];
+var mot=sel?sel.options[sel.selectedIndex].text:'';d._subject=f.dataset.subject+(mot?' · '+mot:'')+(d.Empresa||d.Marca||d.Nombre?' · '+(d.Empresa||d.Marca||d.Nombre):'');d['Página']=location.href.split('?')[0];
 btn.disabled=true;btn.textContent='Enviando…';msg.className='lmsg';msg.textContent='';
 var ac=window.AbortController?new AbortController():null;var to=setTimeout(function(){ac&&ac.abort()},20000);
-fetch(EP,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d),signal:ac?ac.signal:undefined}).then(function(r){return r.json().then(function(j){return r.ok&&(j.success===true||j.success==='true')})}).catch(function(){return false}).then(function(ok){clearTimeout(to);
+fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:ac?ac.signal:undefined}).then(function(r){return r.json().then(function(j){return r.ok&&j.success===true})}).catch(function(){return false}).then(function(ok){clearTimeout(to);
 btn.disabled=false;btn.textContent=btnt;
 if(ok){msg.className='lmsg ok';msg.textContent='Recibimos tu mensaje. Te respondemos'+(d.email?' a '+d.email:'')+' desde matias@seamhorizon.com.';f.reset();if(sel)vis();msg.focus&&msg.setAttribute('tabindex','-1');msg.focus()}
 else{msg.className='lmsg bad';msg.innerHTML='No pudimos enviarlo. Tus datos siguen aquí: vuelve a intentarlo o escríbenos a <a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a>.'}})})})})();</script>
