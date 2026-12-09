@@ -1012,3 +1012,71 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 /* Recetas: más de 3 tarjetas (6-12) */
 .rlinks{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 @media(max-width:900px){.rlinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rlink span{font-size:15px;margin-top:6px}}
+
+/* ===== Formularios que envían (9-12) ===== */
+.lead{display:grid;gap:14px;background:#fff;color:var(--ink);padding:clamp(22px,3vw,36px);border-radius:22px;box-shadow:0 30px 60px -40px rgba(21,21,31,.5);text-align:left}
+.lead .fg{display:grid;gap:6px}
+.lead .fg[hidden]{display:none}
+.lead label{font-size:15px;font-weight:600;color:var(--ink)}
+.lead .req{color:#b9506a}.lead .opt{font-weight:400;color:#6b6780;font-size:13px}
+.lead input,.lead select,.lead textarea{font:400 17px Raleway,sans-serif;padding:12px 14px;border:1px solid #bdb6cc;border-radius:12px;background:#fbfaf8;width:100%;color:var(--ink);min-height:48px}
+.lead input:focus,.lead select:focus,.lead textarea:focus{outline:3px solid #f2b705;outline-offset:1px}
+.lead [aria-invalid=true]{border-color:#b3261e;background:#fff6f5}
+.lead .ferr{color:#b3261e;font-size:14px;font-weight:600;min-height:0}
+.lead .ferr:empty{display:none}
+.lead .fhelp{color:#6b6780;font-size:13px}
+.lead .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lead .lsend{justify-self:start;cursor:pointer;background:var(--ink);color:#fff;border-color:var(--ink);font-family:Raleway,sans-serif;min-height:48px}
+.lead .lsend[disabled]{opacity:.6;cursor:wait}
+.lead .lmsg{margin:0;font-size:16px;font-weight:600;border-radius:12px}
+.lead .lmsg:empty{display:none}
+.lead .lmsg.ok{background:#e7f5ec;color:#145c2e;padding:14px 16px}
+.lead .lmsg.bad{background:#fdecea;color:#8a1c14;padding:14px 16px}
+.lead .lmsg a{color:inherit}
+.lead .lalt{margin:0;font-size:14px;color:#5c586f}
+.lead .lalt a{color:var(--ink)}
+.repcta .cform{align-items:start}
+.repcta .rbox{margin-top:18px;color:#d8d4e2}.repcta .rbox p{margin:6px 0 0;font-size:15px}
+.w-carlos .lead .lsend{background:#e2560b;border-color:#e2560b}
+.vform{margin-top:4px}
+/* Representaciones: elegir marca */
+.choose2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.choice{display:grid;grid-template-columns:72px 1fr;gap:18px;padding:26px;border-radius:22px;background:#fff;border:1px solid #e9e5ee;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+.choice:hover,.choice:focus-visible{transform:translateY(-3px);box-shadow:0 24px 40px -26px rgba(87,74,142,.6)}
+.choice .lico{width:72px;height:72px;padding:14px;border-radius:18px;background:#f4f1fa}
+.choice h3{font-weight:500;font-size:24px;margin:0 0 6px}.choice p{font-size:16px;margin:0 0 10px;color:#4a4760}
+.choice .go{font-weight:600;color:var(--rose)}
+.phero .whois{font-size:15px;max-width:60ch;margin-top:14px;color:inherit;opacity:.92}
+/* Contacto agrupado */
+.cgroup+.cgroup{margin-top:38px}
+.cgroup .cgh{font-size:clamp(22px,2.4vw,28px);margin:0 0 14px}
+.jvig{font-weight:600;color:var(--rose);margin:4px 0 10px}
+/* Carlos: otras librerías con ficha */
+.buyin .alsoin p{margin:0 0 6px}
+.stl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.stl li{display:inline-flex;gap:6px;align-items:baseline;background:#fff5ee;border:1px solid #f3cdb5;border-radius:999px;padding:7px 12px;font-size:14px}
+.stl a{color:#c2490a;font-weight:600}
+.stl span{color:#6b5a50;font-size:13px}
+/* Hojeador: flechas deshabilitadas */
+.fb[disabled]{opacity:.35;cursor:default;transform:none}
+.fb:focus-visible,.ftrack:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
+/* Equilibrista: leer el comienzo */
+.readfirst{margin-top:10px}.readfirst a{color:#e9d7a6;font-weight:600}
+/* Cocina */
+.cknav{font-size:16px;margin:14px 0 8px}.cknav a{font-weight:600}
+.c2row.one{grid-template-columns:1fr}
+/* Inicio en celular: las dos entradas visibles en la primera pantalla */
+@media(max-width:760px){
+ .fohero{min-height:0}
+ .fohero .band{padding-top:22px}
+ .fohero .divs{gap:12px;margin-top:16px}
+ .fohero .div{min-height:clamp(190px,31svh,300px)}
+ .fohero .div .txt{padding:18px 20px 20px}
+ .fohero .div h3{font-size:26px}
+ .fohero .div p{display:none}
+ .choose2{grid-template-columns:minmax(0,1fr)}
+ .choice{grid-template-columns:56px 1fr;padding:20px}.choice .lico{width:56px;height:56px;padding:10px}
+}
+/* Menú con Representaciones: que entre completo en escritorio (9-12) */
+@media(min-width:1000px){.tabs{gap:2px}.tab{padding-left:11px;padding-right:11px}.tab .tn{font-size:14.5px;gap:7px}}
+@media(min-width:1000px) and (max-width:1420px){.tabs{gap:0}.tab{padding-left:6px;padding-right:6px}.tab .tn{font-size:13.5px}.tab i{width:7px;height:7px}}
