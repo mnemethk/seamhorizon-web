@@ -20,6 +20,33 @@ AATAG = {"B0H565MKHJ": _AA["es"], "9560304038": _AA["es"], "B0H54KXNSQ": _AA["en
          "B0HRBG9587": _AA["ck"], "B0HQRNYZKK": _AA["ck"], "B0HRBC19RK": _AA["ck"], "_emi": _AA["emi"]}
 for _a in ["B0HH9DDPD8", "B0HSXB8J1L", "B0HJL3MC4V", "B0HTDWL8GQ", "B0GYQ9ST4P", "B0HJHYGR52", "B0FV6TZ842", "B0FX521YWJ", "B0HTDVT2GN", "B0HSNJSL1K", "B0HHXSCQ4B", "B0HV2BXQPY", "B0HV28QJ4S", "B0HTRWV9NT", "B0HTK9T337"]:
     AATAG[_a] = _AA["emi"]
+# Etiquetas por edición (12-12-2026, CSV de Matías "SEAM_Attribution_20"): 20 destinos de Amazon.com con su propia
+# etiqueta de Attribution. Solo se usan en las 4 páginas de libros (PAG_ED). Las demás páginas (fichas de cuentos,
+# recetas, editorial, portada) siguen con la etiqueta del grupo (AATAG). No reutilizar estas etiquetas en redes sociales.
+AATAG_ED = {
+    "B0HTK9T337": "maas_adg_FB6657CCE0435C5ECB9C5B7B82492F4B_afap_abs",  # Escuela · Kindle
+    "B0GYQ9ST4P": "maas_adg_A44FE65631CFD778C8FBFD74CEBD2CF6_afap_abs",  # Bunny · Kindle
+    "B0H54KXNSQ": "maas_adg_FAB9E448F01D8916BECFA3DE0971BC70_afap_abs",  # Budapest EN · Kindle
+    "B0HTRWV9NT": "maas_adg_59D162BB59EA0179653AA323FA205546_afap_abs",  # Unicornio · Kindle
+    "B0H565MKHJ": "maas_adg_4E793357A593C479E3B665AFDE814D34_afap_abs",  # Budapest ES · Kindle
+    "B0HQRNYZKK": "maas_adg_D2B6BE5FE092CB8125770FBE5A683224_afap_abs",  # Cocina · Tapa dura
+    "B0HTDWL8GQ": "maas_adg_1F10BC3BF7F5D75E7702F58FD22F063C_afap_abs",  # Reina de los mares · Tapa blanda
+    "B0HJHYGR52": "maas_adg_00EE9C56645C111FB4FE153C24815378_afap_abs",  # Futuro · Kindle
+    "B0HRBG9587": "maas_adg_F3859C1D30E92E8096DE578261072DD7_afap_abs",  # Cocina · Tapa blanda
+    "B0HV2BXQPY": "maas_adg_25E444341D6094C1CB9A85BDE5E13B6A_afap_abs",  # Unicornio · Tapa blanda
+    "B0FX521YWJ": "maas_adg_8F087B69AAD9775C021163A9188DA830_afap_abs",  # Saturno · Kindle
+    "B0FV6TZ842": "maas_adg_3DCD012ED2AC67D92DBEDA2ABF8FDC2D_afap_abs",  # Crucero · Kindle
+    "B0HTDVT2GN": "maas_adg_F28A8055FB20336BD69A1C3BC3765A4B_afap_abs",  # Saturno · Tapa blanda
+    "B0HV28QJ4S": "maas_adg_9E63EAA92971DACDED43517E242C7451_afap_abs",  # Escuela · Tapa blanda
+    "B0HSNJSL1K": "maas_adg_C5DAFEB199AB9F828243CF8B3499E077_afap_abs",  # Atín se convirtió en Ecosh · Kindle
+    "B0HRBC19RK": "maas_adg_111F23FF628381FD9A7B9443BCB0F3C2_afap_abs",  # Cocina · Kindle
+    "B0HJL3MC4V": "maas_adg_42716716CDD5E16E1F556CF3075EA805_afap_abs",  # Reina de los mares · Kindle
+    "B0HSXB8J1L": "maas_adg_BA30009452FD02047569BDDC9207E864_afap_abs",  # 22 cuentos · Tapa dura
+    "9560304038": "maas_adg_E7E6CB35ECB84C61D28B71D5CDC94723_afap_abs",  # Budapest ES · Tapa blanda
+    "B0HH9DDPD8": "maas_adg_6D9BA3E4948EB6CC427176FE61AC147A_afap_abs",  # 22 cuentos · Kindle
+}
+PAG_ED = {"las-amistades-de-emi-y-atin.html", "cocina-hungara-de-familia.html", "el-equilibrista-de-budapest.html",
+          "the-budapest-tightrope-walker.html"}
 AAWARN = set()
 # Libro y formato de cada ASIN: van como data-* en cada botón de Amazon para medir clics por libro, formato y tienda
 ASINFMT = {"B0H565MKHJ": ("El Equilibrista de Budapest", "ebook"), "9560304038": ("El Equilibrista de Budapest", "tapa-blanda"),
@@ -341,7 +368,8 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
         a = m.group(1)
         lib, fm = ASINFMT.get(a, ("", ""))
         if not lib: AAWARN.add(a + " (sin libro en ASINFMT)")
-        return (f'href="https://www.amazon.com/dp/{a}?maas={aatag(a)}&amp;ref_=aa_maas&amp;tag=maas" data-clic="amazon" '
+        tg = AATAG_ED[a] if (fname in PAG_ED and a in AATAG_ED) else aatag(a)
+        return (f'href="https://www.amazon.com/dp/{a}?maas={tg}&amp;ref_=aa_maas&amp;tag=maas" data-clic="amazon" '
                 f'data-libro="{E(lib)}" data-formato="{fm}" data-tienda="amazon.com"')
     doc = re.sub(r'href="https://www\.amazon\.com/dp/([A-Z0-9]{10})"', _amz, doc)
     if "/" in fname:
@@ -961,7 +989,7 @@ page("cocina-hungara-de-familia.html", "ck", "Cocina Húngara de Familia: libro 
 # Solo llevan botón las ediciones verificadas (ASIN visto en KDP o en un correo de KDP).
 # ebook=None: el eBook está publicado pero su ASIN todavía no está verificado.  pb=None: la tapa blanda no está a la venta.
 CUENTOS = [
-    dict(slug="el-unicornio-blanco", t="El unicornio blanco", age="4 a 8 años", amin=4, amax=8, ebook="B0HTRWV9NT", pb="B0HV2BXQPY", nuevo=True,
+    dict(slug="el-unicornio-blanco", pv=True, t="El unicornio blanco", age="4 a 8 años", amin=4, amax=8, ebook="B0HTRWV9NT", pb="B0HV2BXQPY", nuevo=True,
          corto="Emi recuerda haber conocido a un unicornio, pero olvidó cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo.",
          sinopsis="Emi recuerda haber conocido a un unicornio, pero ha olvidado cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo. Allí alguien recuerda una lengua húmeda en el pelo y un animal que no hacía ni guau, ni muu, ni oinc.",
          quienes="Emi, Atín, Toto el perro y el unicornio blanco", donde="El campo, siguiendo las pistas del cuaderno de Emi"),
@@ -977,7 +1005,7 @@ CUENTOS = [
          corto="Emi mete los pies en el agua y le aparece una cola de sirena. Sobre el lomo de la ballena Morfeo parte hacia un mar sin luz.",
          sinopsis="Emi mete los pies en el agua y le aparece una cola de sirena. Sobre el lomo de la ballena Morfeo, y con Tinta el pulpo, parte hacia un mar sin luz.",
          quienes="Emi, Morfeo la ballena y Tinta el pulpo", donde="El mar, rumbo a un mar sin luz"),
-    dict(slug="emi-viaja-al-futuro", t="Emi viaja al futuro", age="5 a 8 años", amin=5, amax=8, ebook="B0HJHYGR52", pb=None,
+    dict(slug="emi-viaja-al-futuro", pv=True, t="Emi viaja al futuro", age="5 a 8 años", amin=5, amax=8, ebook="B0HJHYGR52", pb=None,
          corto="Emi quiere ser astronauta y también veterinaria. Una cápsula del tiempo la lleva a 2110, cuando los animales ya viven en la Luna.",
          sinopsis="Emi quería ser astronauta a los tres años. A los seis también quiere ser veterinaria. ¿Tendrá que elegir? Una cápsula del tiempo la lleva hasta 2110, cuando los animales ya viven en la Luna. Allí la esperan una patita lastimada, un pez de lo más extraño y un chichón que su hermano insiste en llamar «de meteorito».",
          quienes="Emi, su hermano Atín y los animales que viven en la Luna", donde="La Luna, en el año 2110"),
@@ -1035,7 +1063,7 @@ def cuento_btns(c, comp=True):
     return '<div class="fmtbig cfbtns">' + "".join(b) + '</div>'
 
 def cuento_pills(c):
-    e = f'<a href="{AMZ}{c["ebook"]}"><b>eBook Kindle</b> USD 3,99</a>' if c["ebook"] else '<span><b>eBook Kindle</b> enlace pronto</span>'
+    e = (f'<a href="{AMZ}{c["ebook"]}"><b>eBook Kindle</b> {"Ver precio en Amazon" if c.get("pv") else "USD 3,99"}</a>') if c["ebook"] else '<span><b>eBook Kindle</b> enlace pronto</span>'
     p = f'<a href="{AMZ}{c["pb"]}"><b>Tapa blanda</b> USD 11,99</a>' if c["pb"] else '<span><b>Tapa blanda</b> pronto</span>'
     return f'<div class="fmt">{e}{p}<a class="ficha" href="{c["slug"]}.html">Ver el cuento →</a></div>'
 
