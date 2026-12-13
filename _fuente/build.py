@@ -420,6 +420,9 @@ home_body = f'''<section class="hero"><div class="wrap band" style="padding-bott
 <section class="band" id="libros" style="padding-top:50px"><div class="wrap">
 <span class="eyebrow" style="color:var(--violet)">Nuestros libros</span>
 <h2>Tres colecciones, tres dedicatorias</h2>
+<ul class="intent"><li><b>Para leer con niños esta noche</b> <a href="las-amistades-de-emi-y-atin.html#esta-noche">Elegir un cuento de Emi y Atín</a></li>
+<li><b>Para regalar</b> <a href="las-amistades-de-emi-y-atin.html#22-cuentos">El libro de los 22 cuentos</a> · <a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a></li>
+<li><b>Para leer tú</b> <a href="el-equilibrista-de-budapest.html">El Equilibrista de Budapest</a> · <a href="the-budapest-tightrope-walker.html">en inglés</a></li></ul>
 <div class="doors">
 <a class="door emi" href="las-amistades-de-emi-y-atin.html"><div class="pic"><img src="img/emi-ballena.jpg" alt="Emi con cola de sirena sobre la ballena Morfeo" width="900" height="1350" style="object-position:center 35%"></div>
 <div class="txt"><span class="tag">Para Emilia y Agustín</span><h3>Las Amistades de Emi y Atín</h3><p>22 cuentos en acuarela para 3 a 8 años. Los protagonistas son nuestros hijos.</p><span class="go">Entrar a los cuentos →</span></div></a>
@@ -994,6 +997,8 @@ CUENTOS = [
          sinopsis="Emi recuerda haber conocido a un unicornio, pero ha olvidado cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo. Allí alguien recuerda una lengua húmeda en el pelo y un animal que no hacía ni guau, ni muu, ni oinc.",
          quienes="Emi, Atín, Toto el perro y el unicornio blanco", donde="El campo, siguiendo las pistas del cuaderno de Emi"),
     dict(slug="la-escuela-de-los-animales-amigos", t="La escuela de los animales amigos", age="4 a 8 años", amin=4, amax=8, ebook="B0HTK9T337", pb="B0HV28QJ4S", nuevo=True,
+         desc="Una tormenta llena de barro la escuela de Trompita y cada amigo descubre qué puede aportar. Cuento en acuarela para leer en voz alta, de 4 a 8 años.",
+         pregunta="¿qué sabes hacer tú que podría ayudar a tus amigos?", sigue="el-dia-que-conocimos-a-bunny",
          corto="Una tormenta deja la escuela de Trompita llena de barro y cada amigo descubre lo que puede aportar.",
          sinopsis="Trompita tiene una memoria estupenda para dar clases. Pero cuando una tormenta deja barro por todas partes, su escuela necesita algo que ningún maestro puede hacer solo. Pinky sale a buscar un camino, Toto tiene frío y Manesa descubre que desde lo alto puede ver más lejos. Una aventura para conversar con los niños sobre lo que cada uno puede aportar.",
          quienes="Trompita el elefante, Pinky el flamenco, Toto el perro y Manesa el chanchito", donde="La escuela de los animales, después de una tormenta"),
@@ -1014,6 +1019,8 @@ CUENTOS = [
          sinopsis="Emi solo puede llevar a un amigo en el crucero, así que elige a Toto. Lo que ella ignora es que los demás han encontrado su propia manera de viajar. Cuando el barco se detiene en pleno mar, cada uno tendrá algo que aportar.",
          quienes="Emi, Toto el perro y la pandilla de amigos", donde="Un crucero que se detiene en pleno mar"),
     dict(slug="ecosh-viaja-a-saturno", t="Ecosh viaja a Saturno", age="4 a 8 años", amin=4, amax=8, ebook="B0FX521YWJ", pb="B0HTDVT2GN",
+         desc="Con cartones, tubos y una rueda de bicicleta, la pandilla arma una nave rumbo a los anillos de Saturno. Cuento en acuarela para leer en voz alta, 4 a 8.",
+         pregunta="si armaras una nave con cosas de la casa, ¿qué usarías y a dónde irías?", sigue="el-dia-que-atin-se-convirtio-en-ecosh",
          corto="Con cartones, tubos y una rueda de bicicleta, la pandilla arma una nave y despega rumbo a los anillos de Saturno.",
          sinopsis="Ecosh echa de menos a sus amigos los ratones. ¿Y si se hubieran ido de vacaciones tan lejos que hiciera falta una nave para visitarlos? Emi junta cartones, tubos y una rueda de bicicleta. Con Toto a bordo y la ayuda de toda la pandilla, despegan rumbo a Saturno, donde unas lucecitas corren y juegan entre los anillos.",
          quienes="Ecosh la serpiente, Emi, Toto y la pandilla", donde="Una nave de cartón, rumbo a los anillos de Saturno"),
@@ -1051,28 +1058,28 @@ PROMOJS = """<script>(function(){var n=Date.now();[].forEach.call(document.query
 def cuento_btns(c, comp=True):
     b = []
     if c["ebook"]:
-        b.append(f'<a href="{AMZ}{c["ebook"]}"><span>eBook Kindle</span><b>USD 3,99</b><i>Amazon.com · incluido en Kindle Unlimited (suscripción)</i></a>')
+        b.append(f'<a href="{AMZ}{c["ebook"]}"><span>eBook Kindle</span><b>Ver precio</b><i>Amazon.com, en español · incluido en Kindle Unlimited (suscripción)</i></a>')
     else:
         b.append('<span class="off"><span>eBook Kindle</span><b>Ya publicado</b><i>Enlace directo en camino: búscalo en «Otros formatos» de la tapa blanda</i></span>')
     if c["pb"]:
-        b.append(f'<a href="{AMZ}{c["pb"]}"><span>Tapa blanda</span><b>USD 11,99</b><i>Amazon.com · libro impreso a color</i></a>')
+        b.append(f'<a href="{AMZ}{c["pb"]}"><span>Tapa blanda</span><b>Ver precio</b><i>Amazon.com, en español · libro impreso a color</i></a>')
     else:
         b.append('<span class="off"><span>Tapa blanda</span><b>Pronto</b><i>Todavía no está a la venta</i></span>')
     if comp:
-        b.append(f'<a href="{AMZ}B0HH9DDPD8"><span>Con los 22 cuentos</span><b>USD 9,99</b><i>eBook Kindle · Amazon.com · es el cuento N.º {c["n"]}</i></a>')
+        b.append(f'<a href="{AMZ}B0HH9DDPD8"><span>El libro de los 22</span><b>Ver precio</b><i>eBook Kindle · Amazon.com · trae este cuento, es el N.º {c["n"]}</i></a>')
     return '<div class="fmtbig cfbtns">' + "".join(b) + '</div>'
 
 def cuento_pills(c):
-    e = (f'<a href="{AMZ}{c["ebook"]}"><b>eBook Kindle</b> {"Ver precio en Amazon" if c.get("pv") else "USD 3,99"}</a>') if c["ebook"] else '<span><b>eBook Kindle</b> enlace pronto</span>'
-    p = f'<a href="{AMZ}{c["pb"]}"><b>Tapa blanda</b> USD 11,99</a>' if c["pb"] else '<span><b>Tapa blanda</b> pronto</span>'
+    e = (f'<a href="{AMZ}{c["ebook"]}"><b>eBook Kindle</b> Ver precio en Amazon</a>') if c["ebook"] else '<span><b>eBook Kindle</b> enlace pronto</span>'
+    p = f'<a href="{AMZ}{c["pb"]}"><b>Tapa blanda</b> Ver precio en Amazon</a>' if c["pb"] else '<span><b>Tapa blanda</b> pronto</span>'
     return f'<div class="fmt">{e}{p}<a class="ficha" href="{c["slug"]}.html">Ver el cuento →</a></div>'
 
 def cuento_book_ld(c):
     url = f'{BASE}/{c["slug"]}.html'
     ex = []
-    ex.append({"@type": "Book", "bookFormat": "https://schema.org/EBook", "inLanguage": "es", **({"offers": offer(c["ebook"], "3.99")} if c["ebook"] else {})})
+    ex.append({"@type": "Book", "bookFormat": "https://schema.org/EBook", "inLanguage": "es", **({"url": AMZ + c["ebook"]} if c["ebook"] else {})})
     if c["pb"]:
-        ex.append({"@type": "Book", "bookFormat": "https://schema.org/Paperback", "inLanguage": "es", "offers": offer(c["pb"], "11.99")})
+        ex.append({"@type": "Book", "bookFormat": "https://schema.org/Paperback", "inLanguage": "es", "url": AMZ + c["pb"]})
     return {"@type": "Book", "@id": url + "#libro", "name": c["t"], "url": url, "author": {"@id": BASE + "/#matias"}, "publisher": {"@id": BASE + "/#seam"},
             "inLanguage": "es", "image": f'{BASE}/img/{c["slug"]}.jpg', "description": c["sinopsis"], "genre": ["Cuento infantil", "Libro ilustrado"],
             "audience": {"@type": "PeopleAudience", "suggestedMinAge": c["amin"], "suggestedMaxAge": c["amax"]},
@@ -1112,6 +1119,16 @@ pronto_strip = "".join(f'<li><img src="img/{k}.jpg" alt="Portada de {E(t)}" titl
 emi_flip = flip([[1], [8, 9], [10, 11], [12, 13], [14, 15], [16, 17]], "emi", 613, 925, "Emi, la reina de los mares",
     f'<span class="hand" style="font-size:26px;color:var(--pink)">¿cómo sigue?</span><h3>Emi, Morfeo y Tinta todavía no llegan al mar sin luz.</h3><p>El cuento completo está en Kindle y en tapa blanda.</p><div class="btns"><a class="btn solid" href="{AMZ}B0HJL3MC4V">eBook Kindle <small>USD 3,99</small></a><a class="btn" href="{AMZ}B0HTDWL8GQ">Tapa blanda <small>USD 11,99</small></a></div>',
     "Hojeador de las primeras páginas de Emi, la reina de los mares")
+_bt = {c["t"]: c for c in CUENTOS}
+comp_lista = "".join(f'<li>{("<a href=" + chr(34) + _bt[t]["slug"] + ".html" + chr(34) + ">" + E(t) + "</a>") if t in _bt else E(t)}</li>' for t in COMP_IDX)
+# Rutas para elegir cuento (13-12). Solo cuentos con ficha; los temas salen del título y la sinopsis publicada. La edad es la de cada ficha.
+RUTAS = [("Animales y amigos", ["la-escuela-de-los-animales-amigos", "el-dia-que-conocimos-a-bunny", "el-unicornio-blanco"]),
+         ("Espacio y futuro", ["ecosh-viaja-a-saturno", "emi-viaja-al-futuro"]),
+         ("Mar y viajes", ["emi-la-reina-de-los-mares", "emi-de-crucero", "el-dia-que-atin-se-convirtio-en-ecosh"]),
+         ("Desde los 3 años", [c["slug"] for c in CUENTOS if c["amin"] <= 3]),
+         ("Cada uno aporta lo suyo", ["la-escuela-de-los-animales-amigos", "emi-de-crucero"])]
+_bs = {c["slug"]: c for c in CUENTOS}
+rutas_html = "".join(f'<div class="ruta"><h3>{E(n)}</h3><ul>' + "".join(f'<li><a href="{s}.html">{E(_bs[s]["t"])}</a> <span>{_bs[s]["age"]}</span></li>' for s in sl) + '</ul></div>' for n, sl in RUTAS)
 emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <div><span class="eyebrow" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Cuentos ilustrados en acuarela · 3 a 8 años</span>
 <h1>Las Amistades de Emi y Atín</h1>
@@ -1119,6 +1136,11 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <div class="btns"><a class="btn solid" href="#cuentos">Empezar con un cuento</a><a class="btn" href="#22-cuentos">Ver el libro de los 22</a><a class="btn" href="cl/el-hipopotamo-carlos.html">Comprar a Carlos en Chile</a></div></div>
 <div class="art compil"><img class="bg" src="img/emi-ballena.jpg" alt="Acuarela de Emi con cola de sirena, recostada sobre una ballena en el mar, con un cangrejo en la cabeza" width="900" height="1350"><img class="book" src="img/las-amistades-de-emi-y-atin.jpg" alt="Portada de Las Amistades de Emi y Atín: Emi y Atín leen un libro en un prado junto a un conejo" width="480" height="720"><span class="sticker">22 cuentos</span></div>
 </div></section>
+
+<section class="band" id="esta-noche"><div class="wrap">
+<span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Elige un cuento</span>
+<h2>¿Qué leemos esta noche?</h2><p class="lede">Elige por lo que tu hijo quiere hoy. Todos son cuentos cortos para leer en voz alta.</p>
+<div class="rutas">{rutas_html}</div></div></section>
 
 <section class="band" id="leer"><div class="wrap">
 <span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Dónde comprarlos</span>
@@ -1132,7 +1154,9 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <a href="#cuentos"><span>Cada cuento</span><b>USD 3,99</b><i>eBook Kindle · {len(CUENTOS)} cuentos</i></a>
 <a href="#cuentos"><span>Algunos en papel</span><b>USD 11,99</b><i>Tapa blanda · {sum(1 for c in CUENTOS if c["pb"])} cuentos</i></a>
 </div>
-<p class="small" style="margin-top:12px">Los eBooks están incluidos en Kindle Unlimited, la suscripción de lectura de Amazon.</p></article>
+<p class="small" style="margin-top:12px">Los eBooks están incluidos en Kindle Unlimited, la suscripción de lectura de Amazon.</p>
+<div class="regalo"><h4>El libro de los 22, para regalar</h4><p>Un solo libro con todos los cuentos de la serie: los {len(CUENTOS)} que se venden sueltos y {len(COMP_IDX) - len(CUENTOS)} que por ahora solo están aquí. Si ya compraste un cuento suelto, ese cuento viene también dentro del libro.</p>
+<details><summary>Ver los 22 cuentos que incluye</summary><ol>{comp_lista}</ol></details></div></article>
 <article class="way print" id="carlos"><span class="wtag">En librerías de Chile · no está en Amazon</span><h3>El hipopótamo Carlos</h3>
 <p>El primer cuento de Emi y Atín es una edición y publicación exclusiva de Editorial Trayecto. Carlos es un hipopótamo grande que quiere toda la comida para él. Nació de una pelea de Emi y Atín por los dulces de una piñata y habla del egoísmo.</p>
 <p class="small">Editorial Trayecto Comunicaciones · ISBN 9789564066844 · despacho en Chile</p>
@@ -1185,6 +1209,10 @@ for c in CUENTOS:
     otros = "".join(f'<a class="cfo" href="{o["slug"]}.html"><img src="img/{o["slug"]}.jpg" alt="Portada de {E(o["t"])}" width="480" height="720" loading="lazy"><span>{E(o["t"])}</span></a>' for o in CUENTOS if o is not c)
     hojea = (f'<section class="band hojea"><div class="wrap"><span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Hojea el cuento</span>'
              f'<h2>Las primeras páginas</h2><p class="lede">Tal como salen en el libro. Pasa las hojas con las flechas o deslizando.</p>{emi_flip}</div></section>') if c["slug"] == "emi-la-reina-de-los-mares" else ""
+    preg = f'<p class="cfpreg"><b>Para conversar después:</b> {E(c["pregunta"])}</p>' if c.get("pregunta") else ""
+    sg = next((o for o in CUENTOS if o["slug"] == c.get("sigue")), None)
+    sigue = (f'<a class="cfnext" href="{sg["slug"]}.html"><img src="img/{sg["slug"]}.jpg" alt="Portada de {E(sg["t"])}" width="480" height="720" loading="lazy">'
+             f'<span><small>Si les gustó, sigan con</small><b>{E(sg["t"])}</b><i>{E(sg["corto"])}</i></span></a>') if sg else ""
     body = f'''<section class="band wc"><div class="wrap cf">
 <figure class="cfcover"><img src="img/{c['slug']}.jpg" alt="Portada de {E(c['t'])}, cuento de Las Amistades de Emi y Atín" width="480" height="720"></figure>
 <div class="cftxt"><nav class="bc"><a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a> · Cuentos</nav>
@@ -1193,21 +1221,21 @@ for c in CUENTOS:
 <p class="cfby">De Matías Esteban Nemeth · serie <a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a></p>
 <p class="lede">{E(c['sinopsis'])}</p>
 {promo_html(c['slug'])}
-<div class="cfbuy" id="comprar"><h2>Elige formato y tienda</h2>{cuento_btns(c)}
-<p class="small">Precios de lista en Amazon.com, revisados el 30 de noviembre de 2026. Kindle Unlimited es una suscripción de Amazon.</p></div>
+<div class="cfbuy" id="comprar"><h2>Elige formato</h2>{cuento_btns(c)}
+<p class="small">Todos los botones llevan a Amazon.com, edición en español. El precio del día y las promociones se ven en Amazon. Este cuento ya viene dentro del libro de los 22: si compras el libro, no necesitas comprarlo suelto. Kindle Unlimited es una suscripción de Amazon.</p></div>
 </div></div></section>
 
 <section class="band"><div class="wrap cfdet"><h2>En este cuento</h2>
 <dl><div><dt>Quiénes aparecen</dt><dd>{E(c['quienes'])}</dd></div><div><dt>Dónde pasa</dt><dd>{E(c['donde'])}</dd></div>
 <div><dt>Para qué edad</dt><dd>{c['age']}, para leer en voz alta</dd></div><div><dt>En el libro de los 22</dt><dd>Es el cuento N.º {c['n']} de la <a href="las-amistades-de-emi-y-atin.html#leer">edición con los 22 cuentos</a></dd></div></dl>
-<p class="cforig">Como todos los cuentos de la serie, nació como un cuento para dormir: Matías lo inventó en la noche para sus hijos, Emilia y Agustín, los Emi y Atín de verdad.</p>
+{preg}<p class="cforig">Como todos los cuentos de la serie, nació como un cuento para dormir: Matías lo inventó en la noche para sus hijos, Emilia y Agustín, los Emi y Atín de verdad.</p>
 </div></section>
 {hojea}
-<section class="band wc"><div class="wrap"><h2>Más cuentos de Emi y Atín</h2><div class="cfmore">{otros}</div>
+<section class="band wc"><div class="wrap">{sigue}<h2>Más cuentos de Emi y Atín</h2><div class="cfmore">{otros}</div>
 <p style="margin-top:20px"><a href="las-amistades-de-emi-y-atin.html#cuentos">Ver toda la serie y los cuentos que vienen →</a></p></div></section>
 {faq_html(fq)}'''
     title = f"{c['t']}: cuento infantil de Emi y Atín"
-    desc = f"{c['corto']} Cuento ilustrado en acuarela para {c['age']}, de Matías Esteban Nemeth. En Amazon, {formatos}."
+    desc = c.get("desc") or f"{c['corto']} Cuento ilustrado en acuarela para {c['age']}, de Matías Esteban Nemeth. En Amazon, {formatos}."
     page(url, "emi", title, desc, body,
          [ORG, MATIAS, cuento_book_ld(c), crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Las Amistades de Emi y Atín", "/las-amistades-de-emi-y-atin.html"), (c["t"], "/" + url)]), faq_ld(fq)],
          og=f"img/{c['slug']}.jpg", ogtype="book", script=PROMOJS)

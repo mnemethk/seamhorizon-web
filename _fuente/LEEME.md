@@ -22,3 +22,9 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - Cada botón de Amazon sale con `data-clic`, `data-libro`, `data-formato` y `data-tienda`. Un ASIN nuevo va también en `AATAG` y en `ASINFMT`; si falta, el build avisa. Desde el 12-12 las 4 páginas de libros (`PAG_ED`) usan una etiqueta por edición (`AATAG_ED`, 20 destinos del CSV de Matías); el resto del sitio sigue con la etiqueta del grupo. Un ASIN nuevo en esas páginas necesita su propia etiqueta en Attribution antes de entrar a `AATAG_ED`. Precio variable: `pv=True` en un cuento muestra "Ver precio en Amazon" en su botón Kindle del catálogo.
 - El selector de idioma (EN/ES) va solo en las dos páginas de la novela (`langsw`). En el resto, un enlace descriptivo.
 - Respaldo del sitio antes de este cambio: rama `respaldo-2026-12-06`.
+
+## 13-12-2026 · Elegir cuento, regalo y fichas sin precio fijo
+- Fichas de cuentos y catálogo: los botones dicen "Ver precio" (sin monto fijo, para no contradecir promos) y "Amazon.com, en español". Los datos estructurados de las fichas ya no llevan precio. Los enlaces y etiquetas de Amazon no cambiaron.
+- Campos nuevos y opcionales en `CUENTOS`: `desc` (descripción propia), `pregunta` (para conversar después) y `sigue` (slug del siguiente cuento). Hoy los tienen Escuela y Ecosh (pilotos).
+- `RUTAS`: bloque "¿Qué leemos esta noche?" en la página de la serie. Solo cuentos con ficha; temas tomados del título y la sinopsis publicada.
+- Página de la serie: bloque "El libro de los 22, para regalar" con la lista de `COMP_IDX`. Editorial: lista `.intent` con tres entradas por intención.
