@@ -28,3 +28,8 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - Campos nuevos y opcionales en `CUENTOS`: `desc` (descripción propia), `pregunta` (para conversar después) y `sigue` (slug del siguiente cuento). Hoy los tienen Escuela y Ecosh (pilotos).
 - `RUTAS`: bloque "¿Qué leemos esta noche?" en la página de la serie. Solo cuentos con ficha; temas tomados del título y la sinopsis publicada.
 - Página de la serie: bloque "El libro de los 22, para regalar" con la lista de `COMP_IDX`. Editorial: lista `.intent` con tres entradas por intención.
+
+## 14-12-2026 · Promos también para Countdown y las páginas de la novela
+- `PROMOS`, `promo_html()` y `PROMOJS` ahora están arriba en `build.py` (antes de las páginas), para usarlos también en `el-equilibrista-de-budapest.html` y `the-budapest-tightrope-walker.html`. En esas dos páginas el slug es el nombre de la página sin `.html`.
+- `PROMOS` sirve para días gratis y para Kindle Countdown: el texto dice cuál es. Cargados: Emi viaja al futuro gratis 18 al 20-12 y 26 al 27-12; Countdown del Equilibrista ES y EN a USD 0,99 del 2-1-2027 al 5-1-2027 (08:00 hora del Pacífico = 16:00Z). Todo según Kaki, REPORTES 14-12.
+- El libro de los 22 en tapa dura (B0HSXB8J1L) tiene enlace directo en el bloque "para regalar" de la serie y en "Para regalar" de editorial.html.

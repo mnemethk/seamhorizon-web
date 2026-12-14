@@ -59,6 +59,32 @@ def aatag(asin):
         AAWARN.add(asin)
     return AATAG.get(asin, AATAG["_emi"])
 
+# Promociones de KDP confirmadas por Kaki (gratis y Countdown, REPORTES 7-12 y 14-12), hora del Pacífico. Cada aviso se muestra solo dentro de sus fechas.
+# ini y fin en UTC: 00:00 del Pacífico (UTC-8) del primer día y del día siguiente al último. "ultimo" es el último día gratis.
+PROMOS = [
+    {"slugs": {"el-dia-que-conocimos-a-bunny", "emi-la-reina-de-los-mares", "ecosh-viaja-a-saturno"},
+     "ini": "2026-12-06T08:00:00Z", "fin": "2026-12-11T08:00:00Z", "ultimo": "2026-12-10", "texto": "Gratis en Kindle hasta el 10 de diciembre (Amazon.com, hora del Pacífico)"},
+    {"slugs": {"la-escuela-de-los-animales-amigos"},
+     "ini": "2026-12-07T08:00:00Z", "fin": "2026-12-12T08:00:00Z", "ultimo": "2026-12-11", "texto": "Gratis en Kindle hasta el 11 de diciembre (Amazon.com, hora del Pacífico)"},
+    {"slugs": {"el-unicornio-blanco"},
+     "ini": "2026-12-12T08:00:00Z", "fin": "2026-12-17T08:00:00Z", "ultimo": "2026-12-16", "texto": "Gratis en Kindle hasta el 16 de diciembre (Amazon.com, hora del Pacífico)"},
+    # Kaki, REPORTES 14-12: Emi viaja al futuro gratis 18 al 20-12 y 26 al 27-12 (programado en KDP).
+    {"slugs": {"emi-viaja-al-futuro"},
+     "ini": "2026-12-18T08:00:00Z", "fin": "2026-12-21T08:00:00Z", "ultimo": "2026-12-20", "texto": "Gratis en Kindle hasta el 20 de diciembre (Amazon.com, hora del Pacífico)"},
+    {"slugs": {"emi-viaja-al-futuro"},
+     "ini": "2026-12-26T08:00:00Z", "fin": "2026-12-28T08:00:00Z", "ultimo": "2026-12-27", "texto": "Gratis en Kindle hasta el 27 de diciembre (Amazon.com, hora del Pacífico)"},
+    # Kaki, REPORTES 14-12: Kindle Countdown del Equilibrista ES y EN en Amazon.com, USD 0,99 (lista 2,99),
+    # del 2-1-2027 08:00 al 5-1-2027 08:00 hora del Pacífico (16:00Z). No es gratis: el texto lo dice.
+    {"slugs": {"el-equilibrista-de-budapest"},
+     "ini": "2027-01-02T16:00:00Z", "fin": "2027-01-05T16:00:00Z", "ultimo": "2027-01-05", "texto": "Oferta Kindle: USD 0,99 hasta el 5 de enero a las 8:00 (Amazon.com, hora del Pacífico)"},
+    {"slugs": {"the-budapest-tightrope-walker"},
+     "ini": "2027-01-02T16:00:00Z", "fin": "2027-01-05T16:00:00Z", "ultimo": "2027-01-05", "texto": "Kindle deal: USD 0.99 until January 5, 8:00 a.m. (Amazon.com, Pacific time)"},
+]
+def promo_html(slug):
+    return "".join(f'<p class="promo" data-ini="{p["ini"]}" data-fin="{p["fin"]}">{p["texto"]}</p>'
+                   for p in PROMOS if slug in p["slugs"] and BUILD_DATE <= p["ultimo"])
+PROMOJS = """<script>(function(){var n=Date.now();[].forEach.call(document.querySelectorAll('.promo[data-fin]'),function(p){if(n<Date.parse(p.dataset.ini)||n>=Date.parse(p.dataset.fin))p.remove()})})();</script>"""
+
 # Fecha real de último cambio de cada página para el sitemap (Google solo usa lastmod si es exacto)
 CHANGED = {}
 def _git_date(path):
@@ -421,7 +447,7 @@ home_body = f'''<section class="hero"><div class="wrap band" style="padding-bott
 <span class="eyebrow" style="color:var(--violet)">Nuestros libros</span>
 <h2>Tres colecciones, tres dedicatorias</h2>
 <ul class="intent"><li><b>Para leer con niños esta noche</b> <a href="las-amistades-de-emi-y-atin.html#esta-noche">Elegir un cuento de Emi y Atín</a></li>
-<li><b>Para regalar</b> <a href="las-amistades-de-emi-y-atin.html#22-cuentos">El libro de los 22 cuentos</a> · <a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a></li>
+<li><b>Para regalar</b> <a href="las-amistades-de-emi-y-atin.html#22-cuentos">El libro de los 22 cuentos</a> (<a href="{AMZ}B0HSXB8J1L">tapa dura en Amazon.com</a>) · <a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a></li>
 <li><b>Para leer tú</b> <a href="el-equilibrista-de-budapest.html">El Equilibrista de Budapest</a> · <a href="the-budapest-tightrope-walker.html">en inglés</a></li></ul>
 <div class="doors">
 <a class="door emi" href="las-amistades-de-emi-y-atin.html"><div class="pic"><img src="img/emi-ballena.jpg" alt="Emi con cola de sirena sobre la ballena Morfeo" width="900" height="1350" style="object-position:center 35%"></div>
@@ -492,6 +518,7 @@ eq_body = f'''<section class="ehero grain eqhero"><img src="img/eq-hero.jpg" alt
 <a href="{AMZ}9560304038"><span>Tapa blanda</span><b>USD 9,99</b><span>Los 9 tomos en un libro</span></a>
 <a href="the-budapest-tightrope-walker.html" lang="en"><span>English edition</span><b>USD 2.99</b><span>The Budapest Tightrope Walker</span></a>
 </div>
+{promo_html("el-equilibrista-de-budapest")}
 <p class="ku">Se vende la edición integral: los nueve tomos en un solo libro, en eBook y en tapa blanda. Los tomos no se venden por separado.</p>
 <p class="readfirst"><a href="#hojea">Leer el comienzo →</a></p>
 </div>
@@ -565,7 +592,7 @@ eq_body = f'''<section class="ehero grain eqhero"><img src="img/eq-hero.jpg" alt
 page("el-equilibrista-de-budapest.html", "eq", "El Equilibrista de Budapest: ucronía de la Segunda Guerra",
      "Budapest, 1940: cinco millonarios y un banquero intentan frenar la Segunda Guerra con dinero. Los 9 tomos en un libro. Kindle USD 2,99.",
      eq_body, [ORG, MATIAS, eq_book, crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("El Equilibrista de Budapest", "/el-equilibrista-de-budapest.html")]), faq_ld(eq_faqs)],
-     alternates={"es": "el-equilibrista-de-budapest.html", "en": "the-budapest-tightrope-walker.html"}, og="img/eq-lobo.jpg", ogtype="book", dark=True)
+     alternates={"es": "el-equilibrista-de-budapest.html", "en": "the-budapest-tightrope-walker.html"}, og="img/eq-lobo.jpg", ogtype="book", dark=True, script=PROMOJS)
 
 # ---------------- ENGLISH ----------------
 en_faqs = [
@@ -586,6 +613,7 @@ en_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="An ex
 <h1 style="margin-top:18px"><span>Budapest, 1940</span>The Budapest Tightrope Walker</h1>
 <p class="lede">One banker, five visitors and a tightrope stretched across World War II. Nine volumes in one Complete Edition.</p>
 <div class="btns"><a class="btn solid" href="{AMZ}B0H54KXNSQ">Kindle eBook <small>USD 2.99</small></a><a class="btn" href="https://www.amazon.co.uk/dp/B0H54KXNSQ" data-clic="amazon" data-libro="The Budapest Tightrope Walker" data-formato="ebook" data-tienda="amazon.co.uk">Amazon UK</a><a class="btn" href="https://www.amazon.ca/dp/B0H54KXNSQ" data-clic="amazon" data-libro="The Budapest Tightrope Walker" data-formato="ebook" data-tienda="amazon.ca">Amazon Canada</a></div>
+{promo_html("the-budapest-tightrope-walker")}
 <p class="ku">Sold as the Complete Edition: all nine volumes in one book. Included with Kindle Unlimited (Amazon subscription) · <a href="el-equilibrista-de-budapest.html" lang="es" hreflang="es">Leer en español</a></p></div></div></section>
 <section class="band grain"><div class="wrap"><div class="dossier"><div class="head"><span>File No. 1940-BUD</span><span>National Credit Bank of Hungary</span><span>September 3, 1940 · 7:00 a.m.</span></div><div class="stamp">Classified</div>
 <p>Budapest, 1940. While Europe burns under bullets and bombs, five of the richest men on the planet walk unannounced into the office of Matt István, Europe's most discreet banker and keeper of the Zero Account, the secret gold of the nations at war.</p>
@@ -610,7 +638,7 @@ en_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="An ex
 page("the-budapest-tightrope-walker.html", "en", "The Budapest Tightrope Walker: WWII alternate history",
      "Budapest, 1940. Five millionaires, one banker and a plan to stop World War II. Nine volumes in one Complete Edition. Kindle USD 2.99, in Kindle Unlimited.",
      en_body, [ORG, MATIAS, en_book, crumbs([("SEAM Horizon", "/"), ("El Equilibrista de Budapest", "/el-equilibrista-de-budapest.html"), ("The Budapest Tightrope Walker", "/the-budapest-tightrope-walker.html")]), faq_ld(en_faqs)], lang="en",
-     alternates={"en": "the-budapest-tightrope-walker.html", "es": "el-equilibrista-de-budapest.html"}, og="img/eq-lobo.jpg", ogtype="book", dark=True)
+     alternates={"en": "the-budapest-tightrope-walker.html", "es": "el-equilibrista-de-budapest.html"}, og="img/eq-lobo.jpg", ogtype="book", dark=True, script=PROMOJS)
 
 # ======================================================================
 # COCINA
@@ -1044,20 +1072,6 @@ for c in CUENTOS:
     c["n"] = COMP_IDX.index(c["t"]) + 1
     for a, f in ((c["ebook"], "ebook"), (c["pb"], "tapa-blanda")):
         if a: ASINFMT[a] = (c["t"], f)
-# Promociones gratis de KDP confirmadas por Kaki (REPORTES 7-12), hora del Pacífico. Cada aviso se muestra solo dentro de sus fechas.
-# ini y fin en UTC: 00:00 del Pacífico (UTC-8) del primer día y del día siguiente al último. "ultimo" es el último día gratis.
-PROMOS = [
-    {"slugs": {"el-dia-que-conocimos-a-bunny", "emi-la-reina-de-los-mares", "ecosh-viaja-a-saturno"},
-     "ini": "2026-12-06T08:00:00Z", "fin": "2026-12-11T08:00:00Z", "ultimo": "2026-12-10", "texto": "Gratis en Kindle hasta el 10 de diciembre (Amazon.com, hora del Pacífico)"},
-    {"slugs": {"la-escuela-de-los-animales-amigos"},
-     "ini": "2026-12-07T08:00:00Z", "fin": "2026-12-12T08:00:00Z", "ultimo": "2026-12-11", "texto": "Gratis en Kindle hasta el 11 de diciembre (Amazon.com, hora del Pacífico)"},
-    {"slugs": {"el-unicornio-blanco"},
-     "ini": "2026-12-12T08:00:00Z", "fin": "2026-12-17T08:00:00Z", "ultimo": "2026-12-16", "texto": "Gratis en Kindle hasta el 16 de diciembre (Amazon.com, hora del Pacífico)"},
-]
-def promo_html(slug):
-    return "".join(f'<p class="promo" data-ini="{p["ini"]}" data-fin="{p["fin"]}">{p["texto"]}</p>'
-                   for p in PROMOS if slug in p["slugs"] and BUILD_DATE <= p["ultimo"])
-PROMOJS = """<script>(function(){var n=Date.now();[].forEach.call(document.querySelectorAll('.promo[data-fin]'),function(p){if(n<Date.parse(p.dataset.ini)||n>=Date.parse(p.dataset.fin))p.remove()})})();</script>"""
 
 def cuento_btns(c, comp=True):
     b = []
@@ -1163,6 +1177,7 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 </div>
 <p class="small" style="margin-top:12px">Los eBooks están incluidos en Kindle Unlimited, la suscripción de lectura de Amazon.</p>
 <div class="regalo"><h4>El libro de los 22, para regalar</h4><p>Un solo libro con todos los cuentos de la serie: los {len(CUENTOS)} que se venden sueltos y {len(COMP_IDX) - len(CUENTOS)} que por ahora solo están aquí. Si ya compraste un cuento suelto, ese cuento viene también dentro del libro.</p>
+<p><a href="{AMZ}B0HSXB8J1L">Ver el libro de los 22 en tapa dura en Amazon.com →</a></p>
 <details><summary>Ver los 22 cuentos que incluye</summary><ol>{comp_lista}</ol></details></div></article>
 <article class="way print" id="carlos"><span class="wtag">En librerías de Chile · no está en Amazon</span><h3>El hipopótamo Carlos</h3>
 <p>El primer cuento de Emi y Atín es una edición y publicación exclusiva de Editorial Trayecto. Carlos es un hipopótamo grande que quiere toda la comida para él. Nació de una pelea de Emi y Atín por los dulces de una piñata y habla del egoísmo.</p>
