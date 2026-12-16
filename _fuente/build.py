@@ -111,9 +111,19 @@ def lastmod(fname):
     return _git_date(fname) or BUILD_DATE
 def _norm(s):
     return re.sub(r'styles\.css\?v=[0-9a-f]+', 'styles.css', s)
+def _committed(fname):
+    # Versión guardada en git (HEAD). Se compara contra ella y no contra el archivo en disco: si el build corre dos veces
+    # antes del commit, la segunda corrida no ve cambios y el sitemap quedaba con la fecha del commit anterior (16-12).
+    try:
+        r = subprocess.run(["git", "-C", OUT, "show", "HEAD:" + fname], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
+    except Exception:
+        return None
 def write_page(fname, doc):
     p = os.path.join(OUT, fname)
-    old = open(p).read() if os.path.exists(p) else ""
+    old = _committed(fname)
+    if old is None:
+        old = open(p).read() if os.path.exists(p) else ""
     CHANGED[fname] = _norm(old) != _norm(doc)
     open(p, "w").write(doc)
 E = html.escape
