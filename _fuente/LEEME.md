@@ -33,3 +33,10 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - `PROMOS`, `promo_html()` y `PROMOJS` ahora están arriba en `build.py` (antes de las páginas), para usarlos también en `el-equilibrista-de-budapest.html` y `the-budapest-tightrope-walker.html`. En esas dos páginas el slug es el nombre de la página sin `.html`.
 - `PROMOS` sirve para días gratis y para Kindle Countdown: el texto dice cuál es. Cargados: Emi viaja al futuro gratis 18 al 20-12 y 26 al 27-12; Countdown del Equilibrista ES y EN a USD 0,99 del 2-1-2027 al 5-1-2027 (08:00 hora del Pacífico = 16:00Z). Todo según Kaki, REPORTES 14-12.
 - El libro de los 22 en tapa dura (B0HSXB8J1L) tiene enlace directo en el bloque "para regalar" de la serie y en "Para regalar" de editorial.html.
+
+## 16-12-2026 · Enlaces por edición en todo el editorial, Futuro arriba y opiniones
+- `usa_ed()`: editorial.html, las 8 fichas de cuentos y las 14 recetas usan por ASIN la misma URL con etiqueta por edición (`AATAG_ED`) que ya publican las páginas de libros. Un ASIN sin etiqueta propia sigue con la del grupo.
+- Campo opcional `gancho` en `CUENTOS`: pregunta corta que va bajo el título con portada chica y botón "Ver Kindle en Amazon" (primera pantalla en celular). Hoy solo Emi viaja al futuro, que además va como cuento destacado en la serie (`#destacado`). Futuro pasa a 4 a 8 años, como su edición Kindle en Amazon.com.
+- `opinion(asin)`: invitación neutral "¿Ya lo leíste? Comparte tu opinión en Amazon" a `/dp/ASIN#customerReviews`, sin etiqueta de Attribution (`data-clic="opinion"`). Está en las 8 fichas, la serie (libro de los 22), el Equilibrista ES y EN y Cocina.
+- Campo opcional `en=(kindle, tapa blanda)` en `CUENTOS`: bloque "English edition" en la ficha y en los datos estructurados. Escuela (B0HVWH6VC1, B0HVZYKJK9) y Saturno (B0HTKKH167, B0HVZX1292), ASIN dados por Matías. Van con la etiqueta del grupo Emi y Atín hasta que tengan etiqueta propia en Attribution.
+- Ruta "La ruta de Ecosh" en `RUTAS` (Atín se convierte en Ecosh, luego Saturno); Saturno ya no sugiere volver a Atín.

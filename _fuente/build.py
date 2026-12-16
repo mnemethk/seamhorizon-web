@@ -18,7 +18,7 @@ _AA = {"es": "maas_adg_69B5CE66A62126DA976047B203DDC56E_afap_abs", "en": "maas_a
 # y lo deja en el grupo de Emi y Atín: agrégalo a esta tabla con su grupo correcto.
 AATAG = {"B0H565MKHJ": _AA["es"], "9560304038": _AA["es"], "B0H54KXNSQ": _AA["en"],
          "B0HRBG9587": _AA["ck"], "B0HQRNYZKK": _AA["ck"], "B0HRBC19RK": _AA["ck"], "_emi": _AA["emi"]}
-for _a in ["B0HH9DDPD8", "B0HSXB8J1L", "B0HJL3MC4V", "B0HTDWL8GQ", "B0GYQ9ST4P", "B0HJHYGR52", "B0FV6TZ842", "B0FX521YWJ", "B0HTDVT2GN", "B0HSNJSL1K", "B0HHXSCQ4B", "B0HV2BXQPY", "B0HV28QJ4S", "B0HTRWV9NT", "B0HTK9T337"]:
+for _a in ["B0HH9DDPD8", "B0HSXB8J1L", "B0HJL3MC4V", "B0HTDWL8GQ", "B0GYQ9ST4P", "B0HJHYGR52", "B0FV6TZ842", "B0FX521YWJ", "B0HTDVT2GN", "B0HSNJSL1K", "B0HHXSCQ4B", "B0HV2BXQPY", "B0HV28QJ4S", "B0HTRWV9NT", "B0HTK9T337", "B0HVWH6VC1", "B0HVZYKJK9", "B0HTKKH167", "B0HVZX1292"]:
     AATAG[_a] = _AA["emi"]
 # Etiquetas por edición (12-12-2026, CSV de Matías "SEAM_Attribution_20"): 20 destinos de Amazon.com con su propia
 # etiqueta de Attribution. Solo se usan en las 4 páginas de libros (PAG_ED). Las demás páginas (fichas de cuentos,
@@ -47,6 +47,11 @@ AATAG_ED = {
 }
 PAG_ED = {"las-amistades-de-emi-y-atin.html", "cocina-hungara-de-familia.html", "el-equilibrista-de-budapest.html",
           "the-budapest-tightrope-walker.html"}
+# 16-12-2026 (encargo de Matías): editorial.html, las 8 fichas de cuentos y las 14 recetas usan, por ASIN, la misma URL
+# con etiqueta por edición que ya publican las páginas de libros. Un ASIN sin etiqueta propia sigue con la del grupo.
+def usa_ed(fname):
+    return (fname in PAG_ED or fname == "editorial.html" or fname.startswith("receta-")
+            or fname in {c["slug"] + ".html" for c in globals().get("CUENTOS", [])})
 AAWARN = set()
 # Libro y formato de cada ASIN: van como data-* en cada botón de Amazon para medir clics por libro, formato y tienda
 ASINFMT = {"B0H565MKHJ": ("El Equilibrista de Budapest", "ebook"), "9560304038": ("El Equilibrista de Budapest", "tapa-blanda"),
@@ -58,6 +63,13 @@ def aatag(asin):
     if asin not in AATAG:
         AAWARN.add(asin)
     return AATAG.get(asin, AATAG["_emi"])
+
+# Invitación neutral a opinar (16-12): va a la sección de opiniones de la página del libro en Amazon.com, sin etiqueta
+# de Attribution (no es un clic de compra). Solo ASIN ya publicados en el sitio.
+def opinion(asin, en=False):
+    t = "Already read it? Share your review on Amazon" if en else "¿Ya lo leíste? Comparte tu opinión en Amazon"
+    return (f'<p class="opina"><a href="https://www.amazon.com/dp/{asin}#customerReviews" data-clic="opinion" '
+            f'data-asin="{asin}" rel="nofollow">{t} →</a></p>')
 
 # Promociones de KDP confirmadas por Kaki (gratis y Countdown, REPORTES 7-12 y 14-12), hora del Pacífico. Cada aviso se muestra solo dentro de sus fechas.
 # ini y fin en UTC: 00:00 del Pacífico (UTC-8) del primer día y del día siguiente al último. "ultimo" es el último día gratis.
@@ -394,7 +406,7 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
         a = m.group(1)
         lib, fm = ASINFMT.get(a, ("", ""))
         if not lib: AAWARN.add(a + " (sin libro en ASINFMT)")
-        tg = AATAG_ED[a] if (fname in PAG_ED and a in AATAG_ED) else aatag(a)
+        tg = AATAG_ED[a] if (usa_ed(fname) and a in AATAG_ED) else aatag(a)
         return (f'href="https://www.amazon.com/dp/{a}?maas={tg}&amp;ref_=aa_maas&amp;tag=maas" data-clic="amazon" '
                 f'data-libro="{E(lib)}" data-formato="{fm}" data-tienda="amazon.com"')
     doc = re.sub(r'href="https://www\.amazon\.com/dp/([A-Z0-9]{10})"', _amz, doc)
@@ -521,6 +533,7 @@ eq_body = f'''<section class="ehero grain eqhero"><img src="img/eq-hero.jpg" alt
 {promo_html("el-equilibrista-de-budapest")}
 <p class="ku">Se vende la edición integral: los nueve tomos en un solo libro, en eBook y en tapa blanda. Los tomos no se venden por separado.</p>
 <p class="readfirst"><a href="#hojea">Leer el comienzo →</a></p>
+{opinion("B0H565MKHJ")}
 </div>
 <img class="eqcover" src="img/eq-portada.jpg" alt="Portada de El Equilibrista de Budapest: un lobo sobre una roca frente a Budapest en llamas" width="390" height="624">
 </div></section>
@@ -614,7 +627,8 @@ en_body = f'''<section class="ehero grain"><img src="img/eq-hero.jpg" alt="An ex
 <p class="lede">One banker, five visitors and a tightrope stretched across World War II. Nine volumes in one Complete Edition.</p>
 <div class="btns"><a class="btn solid" href="{AMZ}B0H54KXNSQ">Kindle eBook <small>USD 2.99</small></a><a class="btn" href="https://www.amazon.co.uk/dp/B0H54KXNSQ" data-clic="amazon" data-libro="The Budapest Tightrope Walker" data-formato="ebook" data-tienda="amazon.co.uk">Amazon UK</a><a class="btn" href="https://www.amazon.ca/dp/B0H54KXNSQ" data-clic="amazon" data-libro="The Budapest Tightrope Walker" data-formato="ebook" data-tienda="amazon.ca">Amazon Canada</a></div>
 {promo_html("the-budapest-tightrope-walker")}
-<p class="ku">Sold as the Complete Edition: all nine volumes in one book. Included with Kindle Unlimited (Amazon subscription) · <a href="el-equilibrista-de-budapest.html" lang="es" hreflang="es">Leer en español</a></p></div></div></section>
+<p class="ku">Sold as the Complete Edition: all nine volumes in one book. Included with Kindle Unlimited (Amazon subscription) · <a href="el-equilibrista-de-budapest.html" lang="es" hreflang="es">Leer en español</a></p>
+{opinion("B0H54KXNSQ", en=True)}</div></div></section>
 <section class="band grain"><div class="wrap"><div class="dossier"><div class="head"><span>File No. 1940-BUD</span><span>National Credit Bank of Hungary</span><span>September 3, 1940 · 7:00 a.m.</span></div><div class="stamp">Classified</div>
 <p>Budapest, 1940. While Europe burns under bullets and bombs, five of the richest men on the planet walk unannounced into the office of Matt István, Europe's most discreet banker and keeper of the Zero Account, the secret gold of the nations at war.</p>
 <p>They have not come to negotiate. They have decided to stop the race for the atomic bomb with the only weapon able to bring an empire to its knees: money. And they need Matt for the greatest assassination plot ever conceived.</p>
@@ -686,6 +700,7 @@ ck_body = f'''<div class="folkband" aria-hidden="true"></div>
 <ul class="ckpoints"><li>Cada receta con su nombre en español y en húngaro</li><li>A color, con fotos e ilustraciones</li><li>Escrito por Catalina Kohanszky, la mamá de Matías</li></ul>
 <div class="btns"><a class="btn solid" href="{AMZ}B0HRBG9587">Tapa blanda <small>USD 39,90</small></a><a class="btn" href="{AMZ}B0HQRNYZKK">Tapa dura <small>USD 49,99</small></a><a class="btn" href="{AMZ}B0HRBC19RK">eBook <small>USD 6,99</small></a></div>
 <p style="font-size:15px;margin-top:12px">El eBook está incluido en Kindle Unlimited, la suscripción de Amazon.</p>
+{opinion("B0HRBG9587")}
 <p class="cknav"><a href="#recetas-gratis">Cocina una receta ahora</a> · <a href="#recetas">Explora el índice del libro</a> · <a href="#clases">Clases presenciales</a></p>
 <div class="flags"><span class="flag hu"><i></i><i></i><i></i></span><span class="flag ar"><i></i><i></i><i></i></span><span class="flag cl"><i></i><i></i><i></i></span><span>Hungría, Argentina y Chile · 2.ª edición</span></div></div>
 <div class="art"><img class="cover" src="img/ck-portada.jpg" alt="Portada de Cocina Húngara de Familia: Catalina Kohanszky con delantal y cuchara de palo, rodeada de flores húngaras pintadas" width="760" height="1013"></div>
@@ -747,8 +762,8 @@ chips.forEach(function(c){c.addEventListener('click',function(){f=c.dataset.f;ch
 RECIPES = [
  dict(slug="receta-gulyas-goulash-hungaro", img="rec-gulyas.jpg", page=66, name="Gulyás", hu="Gulyás",
       h1="Gulyás, el goulash húngaro original",
-      title="Gulyás: receta del goulash húngaro original | Cocina Húngara",
-      desc="Receta casera del gulyás, el goulash húngaro original: carne, paprika, verduras y galuska. Del libro Cocina Húngara de Familia, de Catalina Kohanszky.",
+      title="Goulash húngaro (gulyás): receta casera original",
+      desc="Cómo hacer goulash húngaro casero (gulyás o gulash): sopa de carne con paprika, papas, verduras y galuska. Receta de familia de Cocina Húngara de Familia.",
       intro="El guiso húngaro por excelencia. Un plato de pastores que se convirtió en símbolo nacional: carne, paprika, verduras y galuska, servido humeante con crema y picante al gusto. El favorito de mi hija menor Mayu. <i lang=\"hu\">A legkisebb lányom, Mayu kedvence.</i>",
       yld="4 personas", cat="Plato principal",
       groups=[("Ingredientes (para 4 personas)", ["½ kg de carne (posta, cortada en cubos)", "2 cebollas (idealmente moradas)", "Paprika", "Tocino", "Caldo (hecho con carne para sopa y verduras)", "2 zanahorias (en cubos)", "Perejil", "3 papas (en cubos)", "2 morrones (en tiras)"]),
@@ -759,8 +774,8 @@ RECIPES = [
            ("¿Con qué se acompaña el gulyás?", "En esta receta familiar se sirve con galuska cocida dentro de la sopa, crema de leche aparte y un picantito casero.")]),
  dict(slug="receta-langos-pan-frito-hungaro", img="rec-langos.jpg", page=22, name="Lángos", hu="Lángos",
       h1="Lángos, el pan frito húngaro",
-      title="Lángos: receta del pan frito húngaro con ajo | Cocina Húngara",
-      desc="Receta casera del lángos, el pan frito húngaro crujiente por fuera y suave por dentro, frotado con ajo. Del libro Cocina Húngara de Familia.",
+      title="Lángos: receta de pan frito húngaro con ajo, paso a paso",
+      desc="Cómo hacer lángos, el pan frito húngaro: masa con levadura y leche, dorado en sartén y frotado con ajo. Receta casera del libro Cocina Húngara de Familia.",
       intro="Un pan frito húngaro, crujiente por fuera y suave por dentro. Tradicionalmente se sirve frotado con ajo, aunque hoy también se acompaña con crema agria y queso rallado.",
       yld="", cat="Aperitivo",
       groups=[("Ingredientes", ["20 gramos de levadura (diluir en leche tibia con 1 cucharadita de azúcar y dejar levar)", "½ litro de leche tibia", "Sal", "Harina (cantidad necesaria)"])],
@@ -770,8 +785,8 @@ RECIPES = [
            ("¿Con qué se come el lángos?", "La forma tradicional es frotado con ajo. También con crema agria, queso rallado o, en versión moderna, mermelada.")]),
  dict(slug="receta-paprikas-csirke-pollo-a-la-paprika", img="rec-paprikas.jpg", page=72, name="Pollo a la paprika", hu="Paprikás csirke",
       h1="Paprikás csirke, el pollo a la paprika húngaro",
-      title="Paprikás csirke: receta de pollo a la paprika húngaro",
-      desc="Receta casera de paprikás csirke, el pollo a la paprika húngaro en salsa cremosa, con nokedli hechos a mano. Del libro Cocina Húngara de Familia.",
+      title="Pollo a la paprika húngaro (paprikás csirke): receta",
+      desc="Cómo hacer pollo a la paprika o al pimentón a la húngara (paprikás csirke), en salsa cremosa con nokedli caseros. Receta de Cocina Húngara de Familia.",
       intro="Un clásico indiscutible de la cocina húngara: pollo tierno en salsa de paprika, acompañado de nokedli caseros. Un plato reconfortante y lleno de tradición.",
       yld="", cat="Plato principal",
       groups=[("Ingredientes (pollo a la paprika)", ["Presas de pollo (con o sin hueso)", "1 cebolla (cortada en cuadraditos)", "1 pimiento rojo grande (cortado en cuadraditos)", "2 tomates (picados)", "1 cucharadita de paprika o pimentón", "Mantequilla (para freír)", "Agua (cantidad necesaria para formar la salsa)", "1 cucharada de maicena (disuelta en crema de leche fresca)", "Sal (a gusto)", "Perejil picado (para espolvorear)"]),
@@ -913,8 +928,8 @@ RECIPES = [
            ("¿Se puede hacer con anticipación?", "Sí. Se conserva varios días, así que se puede preparar antes de una fiesta.")]),
 ]
 # Palabras clave de cada receta (las mismas que usan su título y su texto)
-RKW = {"receta-gulyas-goulash-hungaro": ["goulash", "goulash húngaro", "galuska"], "receta-langos-pan-frito-hungaro": ["pan frito húngaro"],
-       "receta-paprikas-csirke-pollo-a-la-paprika": ["pollo a la paprika", "nokedli"],
+RKW = {"receta-gulyas-goulash-hungaro": ["goulash", "goulash húngaro", "gulash", "receta de goulash", "sopa húngara de carne", "galuska"], "receta-langos-pan-frito-hungaro": ["pan frito húngaro", "receta de lángos", "langos con ajo"],
+       "receta-paprikas-csirke-pollo-a-la-paprika": ["pollo a la paprika", "pollo al pimentón", "pollo a la húngara", "nokedli"],
        "receta-porkolt-guiso-hungaro": ["guiso húngaro", "pörkölt de carne"], "receta-toltott-kaposzta-repollo-relleno-hungaro": ["repollo relleno", "repollo relleno húngaro"],
        "receta-beigli-arrollado-de-nuez-y-amapola": ["beigli", "bejgli", "arrollado de nuez", "postre de navidad húngaro"], "receta-pogacsa-pancitos-hungaros": ["pancitos húngaros", "pogacsa"],
        "receta-turos-palacsinta-panqueques-de-ricota": ["panqueques húngaros", "palacsinta"], "receta-torta-dobos-hungara": ["dobos torta", "torta dobos"],
@@ -1024,7 +1039,7 @@ CUENTOS = [
          corto="Emi recuerda haber conocido a un unicornio, pero olvidó cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo.",
          sinopsis="Emi recuerda haber conocido a un unicornio, pero ha olvidado cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo. Allí alguien recuerda una lengua húmeda en el pelo y un animal que no hacía ni guau, ni muu, ni oinc.",
          quienes="Emi, Atín, Toto el perro y el unicornio blanco", donde="El campo, siguiendo las pistas del cuaderno de Emi"),
-    dict(slug="la-escuela-de-los-animales-amigos", t="La escuela de los animales amigos", age="4 a 8 años", amin=4, amax=8, ebook="B0HTK9T337", pb="B0HV28QJ4S", nuevo=True,
+    dict(slug="la-escuela-de-los-animales-amigos", t="La escuela de los animales amigos", age="4 a 8 años", amin=4, amax=8, ebook="B0HTK9T337", pb="B0HV28QJ4S", nuevo=True, en=("B0HVWH6VC1", "B0HVZYKJK9"),
          desc="Una tormenta llena de barro la escuela de Trompita y cada amigo descubre qué puede aportar. Cuento en acuarela para leer en voz alta, de 4 a 8 años.",
          pregunta="¿qué sabes hacer tú que podría ayudar a tus amigos?", sigue="el-dia-que-conocimos-a-bunny",
          corto="Una tormenta deja la escuela de Trompita llena de barro y cada amigo descubre lo que puede aportar.",
@@ -1038,7 +1053,7 @@ CUENTOS = [
          corto="Emi mete los pies en el agua y le aparece una cola de sirena. Sobre el lomo de la ballena Morfeo parte hacia un mar sin luz.",
          sinopsis="Emi mete los pies en el agua y le aparece una cola de sirena. Sobre el lomo de la ballena Morfeo, y con Tinta el pulpo, parte hacia un mar sin luz.",
          quienes="Emi, Morfeo la ballena y Tinta el pulpo", donde="El mar, rumbo a un mar sin luz"),
-    dict(slug="emi-viaja-al-futuro", pv=True, t="Emi viaja al futuro", age="5 a 8 años", amin=5, amax=8, ebook="B0HJHYGR52", pb=None,
+    dict(slug="emi-viaja-al-futuro", pv=True, t="Emi viaja al futuro", age="4 a 8 años", amin=4, amax=8, gancho="¿Puede Emi ser astronauta y veterinaria a la vez?", ebook="B0HJHYGR52", pb=None,
          corto="Emi quiere ser astronauta y también veterinaria. Una cápsula del tiempo la lleva a 2110, cuando los animales ya viven en la Luna.",
          sinopsis="Emi quería ser astronauta a los tres años. A los seis también quiere ser veterinaria. ¿Tendrá que elegir? Una cápsula del tiempo la lleva hasta 2110, cuando los animales ya viven en la Luna. Allí la esperan una patita lastimada, un pez de lo más extraño y un chichón que su hermano insiste en llamar «de meteorito».",
          quienes="Emi, su hermano Atín y los animales que viven en la Luna", donde="La Luna, en el año 2110"),
@@ -1046,9 +1061,9 @@ CUENTOS = [
          corto="Emi solo puede llevar a un amigo en el crucero y elige a Toto. Los demás encuentran su propia manera de viajar.",
          sinopsis="Emi solo puede llevar a un amigo en el crucero, así que elige a Toto. Lo que ella ignora es que los demás han encontrado su propia manera de viajar. Cuando el barco se detiene en pleno mar, cada uno tendrá algo que aportar.",
          quienes="Emi, Toto el perro y la pandilla de amigos", donde="Un crucero que se detiene en pleno mar"),
-    dict(slug="ecosh-viaja-a-saturno", t="Ecosh viaja a Saturno", age="4 a 8 años", amin=4, amax=8, ebook="B0FX521YWJ", pb="B0HTDVT2GN",
+    dict(slug="ecosh-viaja-a-saturno", t="Ecosh viaja a Saturno", age="4 a 8 años", amin=4, amax=8, ebook="B0FX521YWJ", pb="B0HTDVT2GN", en=("B0HTKKH167", "B0HVZX1292"),
          desc="Con cartones, tubos y una rueda de bicicleta, la pandilla arma una nave rumbo a los anillos de Saturno. Cuento en acuarela para leer en voz alta, 4 a 8.",
-         pregunta="si armaras una nave con cosas de la casa, ¿qué usarías y a dónde irías?", sigue="el-dia-que-atin-se-convirtio-en-ecosh",
+         pregunta="si armaras una nave con cosas de la casa, ¿qué usarías y a dónde irías?", sigue="emi-viaja-al-futuro",
          corto="Con cartones, tubos y una rueda de bicicleta, la pandilla arma una nave y despega rumbo a los anillos de Saturno.",
          sinopsis="Ecosh echa de menos a sus amigos los ratones. ¿Y si se hubieran ido de vacaciones tan lejos que hiciera falta una nave para visitarlos? Emi junta cartones, tubos y una rueda de bicicleta. Con Toto a bordo y la ayuda de toda la pandilla, despegan rumbo a Saturno, donde unas lucecitas corren y juegan entre los anillos.",
          quienes="Ecosh la serpiente, Emi, Toto y la pandilla", donde="Una nave de cartón, rumbo a los anillos de Saturno"),
@@ -1064,7 +1079,7 @@ COMP_IDX = ["El día que conocimos a Bunny", "El unicornio blanco", "Cómo Manes
             "Tun, tun, tun: el misterio del ruido", "Aventura en las islas Galápagos", "El lobo confundido", "Emi viaja al futuro", "Ecosh viaja a Saturno",
             "Emi y Atín: viaje espacial a Júpiter", "Emi y Atín en las pirámides de Egipto", "Manesa en el desierto de Atacama"]
 # Descripción propia, pregunta para conversar y siguiente cuento de las fichas que no los traen en CUENTOS (13-12). Salen de la sinopsis publicada.
-_EXTRA = {'el-unicornio-blanco': ('Emi recuerda a un unicornio, pero olvidó cómo lo conoció. Con su cuaderno, Atín y Toto vuelve al campo. Cuento en acuarela para leer en voz alta, 4 a 8.', '¿te ha pasado recordar algo y no saber cómo ocurrió? ¿Cómo lo averiguarías?', 'la-escuela-de-los-animales-amigos'), 'el-dia-que-conocimos-a-bunny': ('Un paseo por el cerro, papá con el tobillo adolorido y un conejo que solo conversa con niños. Cuento en acuarela para leer en voz alta, de 3 a 7 años.', 'si un animal pudiera conversar solo contigo, ¿qué le preguntarías?', 'el-unicornio-blanco'), 'emi-la-reina-de-los-mares': ('A Emi le aparece una cola de sirena y parte con la ballena Morfeo hacia un mar sin luz. Cuento en acuarela para leer en voz alta, de 4 a 8 años.', 'si te saliera una cola de sirena, ¿a dónde nadarías primero?', 'emi-de-crucero'), 'emi-viaja-al-futuro': ('Emi quiere ser astronauta y veterinaria. Una cápsula del tiempo la lleva a 2110, con animales en la Luna. Cuento en acuarela para leer en voz alta, 5 a 8.', '¿qué quieres ser cuando grande? ¿Y si pudieras ser dos cosas a la vez?', 'ecosh-viaja-a-saturno'), 'emi-de-crucero': ('Emi solo puede llevar a un amigo al crucero y elige a Toto. Los demás buscan cómo viajar. Cuento en acuarela para leer en voz alta, de 5 a 8 años.', 'si solo pudieras llevar a un amigo de viaje, ¿a quién elegirías y por qué?', 'emi-la-reina-de-los-mares'), 'el-dia-que-atin-se-convirtio-en-ecosh': ('Una tarde de playa, Atín huele unas plantas y le salen cola y escamas. Cuento en acuarela sobre dos hermanos, para leer en voz alta, de 3 a 7 años.', 'si te convirtieras en un animal por un día, ¿cuál serías y a qué jugarías?', 'ecosh-viaja-a-saturno')}
+_EXTRA = {'el-unicornio-blanco': ('Emi recuerda a un unicornio, pero olvidó cómo lo conoció. Con su cuaderno, Atín y Toto vuelve al campo. Cuento en acuarela para leer en voz alta, 4 a 8.', '¿te ha pasado recordar algo y no saber cómo ocurrió? ¿Cómo lo averiguarías?', 'la-escuela-de-los-animales-amigos'), 'el-dia-que-conocimos-a-bunny': ('Un paseo por el cerro, papá con el tobillo adolorido y un conejo que solo conversa con niños. Cuento en acuarela para leer en voz alta, de 3 a 7 años.', 'si un animal pudiera conversar solo contigo, ¿qué le preguntarías?', 'el-unicornio-blanco'), 'emi-la-reina-de-los-mares': ('A Emi le aparece una cola de sirena y parte con la ballena Morfeo hacia un mar sin luz. Cuento en acuarela para leer en voz alta, de 4 a 8 años.', 'si te saliera una cola de sirena, ¿a dónde nadarías primero?', 'emi-de-crucero'), 'emi-viaja-al-futuro': ('Emi quiere ser astronauta y veterinaria. Una cápsula del tiempo la lleva a 2110, con animales en la Luna. Cuento en acuarela para leer en voz alta, 4 a 8.', '¿qué quieres ser cuando grande? ¿Y si pudieras ser dos cosas a la vez?', 'ecosh-viaja-a-saturno'), 'emi-de-crucero': ('Emi solo puede llevar a un amigo al crucero y elige a Toto. Los demás buscan cómo viajar. Cuento en acuarela para leer en voz alta, de 5 a 8 años.', 'si solo pudieras llevar a un amigo de viaje, ¿a quién elegirías y por qué?', 'emi-la-reina-de-los-mares'), 'el-dia-que-atin-se-convirtio-en-ecosh': ('Una tarde de playa, Atín huele unas plantas y le salen cola y escamas. Cuento en acuarela sobre dos hermanos, para leer en voz alta, de 3 a 7 años.', 'si te convirtieras en un animal por un día, ¿cuál serías y a qué jugarías?', 'ecosh-viaja-a-saturno')}
 for c in CUENTOS:
     if c["slug"] in _EXTRA: c["desc"], c["pregunta"], c["sigue"] = _EXTRA[c["slug"]]
 COMP_ID = BASE + "/las-amistades-de-emi-y-atin.html#22-cuentos"
@@ -1072,6 +1087,15 @@ for c in CUENTOS:
     c["n"] = COMP_IDX.index(c["t"]) + 1
     for a, f in ((c["ebook"], "ebook"), (c["pb"], "tapa-blanda")):
         if a: ASINFMT[a] = (c["t"], f)
+    if c.get("en"):
+        ASINFMT[c["en"][0]] = (c["t"] + " (English edition)", "ebook")
+        ASINFMT[c["en"][1]] = (c["t"] + " (English edition)", "tapa-blanda")
+
+def cuento_en(c):
+    if not c.get("en"): return ""
+    k, p = c["en"]
+    return (f'<div class="cfen" lang="en"><h3>English edition</h3><p>This story is also available in English on Amazon.com.</p>'
+            f'<div class="btns"><a class="btn" href="{AMZ}{k}">Kindle eBook in English</a><a class="btn" href="{AMZ}{p}">Paperback in English</a></div></div>')
 
 def cuento_btns(c, comp=True):
     b = []
@@ -1098,6 +1122,9 @@ def cuento_book_ld(c):
     ex.append({"@type": "Book", "bookFormat": "https://schema.org/EBook", "inLanguage": "es", **({"url": AMZ + c["ebook"]} if c["ebook"] else {})})
     if c["pb"]:
         ex.append({"@type": "Book", "bookFormat": "https://schema.org/Paperback", "inLanguage": "es", "url": AMZ + c["pb"]})
+    if c.get("en"):
+        ex.append({"@type": "Book", "bookFormat": "https://schema.org/EBook", "inLanguage": "en", "url": AMZ + c["en"][0]})
+        ex.append({"@type": "Book", "bookFormat": "https://schema.org/Paperback", "inLanguage": "en", "url": AMZ + c["en"][1]})
     return {"@type": "Book", "@id": url + "#libro", "name": c["t"], "url": url, "author": {"@id": BASE + "/#matias"}, "publisher": {"@id": BASE + "/#seam"},
             "inLanguage": "es", "image": f'{BASE}/img/{c["slug"]}.jpg', "description": c["sinopsis"], "genre": ["Cuento infantil", "Libro ilustrado"],
             "audience": {"@type": "PeopleAudience", "suggestedMinAge": c["amin"], "suggestedMaxAge": c["amax"]},
@@ -1110,7 +1137,8 @@ _bt = {c["t"]: c for c in CUENTOS}
 comp_lista = "".join(f'<li>{("<a href=" + chr(34) + _bt[t]["slug"] + ".html" + chr(34) + ">" + E(t) + "</a>") if t in _bt else E(t)}</li>' for t in COMP_IDX)
 # Rutas para elegir cuento (13-12). Solo cuentos con ficha; los temas salen del título y la sinopsis publicada. La edad es la de cada ficha.
 RUTAS = [("Animales y amigos", ["la-escuela-de-los-animales-amigos", "el-dia-que-conocimos-a-bunny", "el-unicornio-blanco"]),
-         ("Espacio y futuro", ["ecosh-viaja-a-saturno", "emi-viaja-al-futuro"]),
+         ("Espacio y futuro", ["emi-viaja-al-futuro", "ecosh-viaja-a-saturno"]),
+         ("La ruta de Ecosh", ["el-dia-que-atin-se-convirtio-en-ecosh", "ecosh-viaja-a-saturno"]),
          ("Mar y viajes", ["emi-la-reina-de-los-mares", "emi-de-crucero", "el-dia-que-atin-se-convirtio-en-ecosh"]),
          ("Desde los 3 años", [c["slug"] for c in CUENTOS if c["amin"] <= 3]),
          ("Cada uno aporta lo suyo", ["la-escuela-de-los-animales-amigos", "emi-de-crucero"])]
@@ -1158,6 +1186,10 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <div class="art compil"><img class="bg" src="img/emi-ballena.jpg" alt="Acuarela de Emi con cola de sirena, recostada sobre una ballena en el mar, con un cangrejo en la cabeza" width="900" height="1350"><img class="book" src="img/las-amistades-de-emi-y-atin.jpg" alt="Portada de Las Amistades de Emi y Atín: Emi y Atín leen un libro en un prado junto a un conejo" width="480" height="720"><span class="sticker">22 cuentos</span></div>
 </div></section>
 
+<section class="band" id="destacado"><div class="wrap"><a class="cfnext destacado" href="emi-viaja-al-futuro.html"><img src="img/emi-viaja-al-futuro.jpg" alt="Portada de Emi viaja al futuro" width="480" height="720" loading="lazy">
+<span><small>Cuento destacado · {_bs["emi-viaja-al-futuro"]["age"]}</small><b>Emi viaja al futuro</b><i>{E(_bs["emi-viaja-al-futuro"]["gancho"])} Una cápsula del tiempo la lleva a 2110, cuando los animales ya viven en la Luna.</i></span></a>
+<div class="btns" style="margin-top:-24px"><a class="btn solid" href="{AMZ}B0HJHYGR52">Ver Kindle en Amazon</a><a class="btn" href="emi-viaja-al-futuro.html">Ver el cuento</a></div></div></section>
+
 <section class="band" id="esta-noche"><div class="wrap">
 <span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Elige un cuento</span>
 <h2>¿Qué leemos esta noche?</h2><p class="lede">Elige por lo que tu hijo quiere hoy. Todos son cuentos cortos para leer en voz alta.</p>
@@ -1176,6 +1208,7 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <a href="#cuentos"><span>Algunos en papel</span><b>USD 11,99</b><i>Tapa blanda · {sum(1 for c in CUENTOS if c["pb"])} cuentos</i></a>
 </div>
 <p class="small" style="margin-top:12px">Los eBooks están incluidos en Kindle Unlimited, la suscripción de lectura de Amazon.</p>
+{opinion("B0HH9DDPD8")}
 <div class="regalo"><h4>El libro de los 22, para regalar</h4><p>Un solo libro con todos los cuentos de la serie: los {len(CUENTOS)} que se venden sueltos y {len(COMP_IDX) - len(CUENTOS)} que por ahora solo están aquí. Si ya compraste un cuento suelto, ese cuento viene también dentro del libro.</p>
 <p><a href="{AMZ}B0HSXB8J1L">Ver el libro de los 22 en tapa dura en Amazon.com →</a></p>
 <details><summary>Ver los 22 cuentos que incluye</summary><ol>{comp_lista}</ol></details></div></article>
@@ -1229,6 +1262,7 @@ for c in CUENTOS:
           (f"¿Dónde se compra {c['t']}?", f"En Amazon.com, {formatos}." + ("" if c["ebook"] else " El eBook ya está publicado; mientras agregamos su enlace directo, aparece en «Otros formatos» de la página de la tapa blanda.")
            + ("" if c["pb"] else " La tapa blanda todavía no está a la venta.") + f" También está en la edición con los 22 cuentos, donde es el cuento N.º {c['n']}."),
           ("¿Está en Kindle Unlimited?", "Sí. Kindle Unlimited es una suscripción mensual de Amazon y el eBook está incluido en ella."),
+          *([(f"¿{c['t']} está en inglés?", "Sí. Tiene edición en inglés en Amazon.com, en Kindle y en tapa blanda.")] if c.get("en") else []),
           (f"¿Conviene comprar {c['t']} suelto o el libro de los 22?", f"Este cuento ya viene dentro del libro de los 22, donde es el N.º {c['n']}. Si solo quieren este cuento, sirve el suelto; si van a querer varios, el libro los trae todos y no hace falta comprar este aparte.")]
     otros = "".join(f'<a class="cfo" href="{o["slug"]}.html"><img src="img/{o["slug"]}.jpg" alt="Portada de {E(o["t"])}" width="480" height="720" loading="lazy"><span>{E(o["t"])}</span></a>' for o in CUENTOS if o is not c)
     hojea = (f'<section class="band hojea"><div class="wrap"><span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Hojea el cuento</span>'
@@ -1237,16 +1271,19 @@ for c in CUENTOS:
     sg = next((o for o in CUENTOS if o["slug"] == c.get("sigue")), None)
     sigue = (f'<a class="cfnext" href="{sg["slug"]}.html"><img src="img/{sg["slug"]}.jpg" alt="Portada de {E(sg["t"])}" width="480" height="720" loading="lazy">'
              f'<span><small>Si les gustó, sigan con</small><b>{E(sg["t"])}</b><i>{E(sg["corto"])}</i></span></a>') if sg else ""
-    body = f'''<section class="band wc"><div class="wrap cf">
+    gancho = (f'<div class="cfhook"><img src="img/{c["slug"]}.jpg" alt="" width="480" height="720"><div><p class="cfq">{E(c["gancho"])}</p>'
+              f'<a class="btn solid" href="{AMZ}{c["ebook"]}">Ver Kindle en Amazon</a></div></div>') if c.get("gancho") and c["ebook"] else ""
+    body = f'''<section class="band wc"><div class="wrap cf{' cfg' if gancho else ''}">
 <figure class="cfcover"><img src="img/{c['slug']}.jpg" alt="Portada de {E(c['t'])}, cuento de Las Amistades de Emi y Atín" width="480" height="720"></figure>
 <div class="cftxt"><nav class="bc"><a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a> · Cuentos</nav>
 <span class="eyebrow" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Cuento ilustrado en acuarela · {c['age']}</span>
 <h1>{E(c['t'])}</h1>
-<p class="cfby">De Matías Esteban Nemeth · serie <a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a></p>
+{gancho}<p class="cfby">De Matías Esteban Nemeth · serie <a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a></p>
 <p class="lede">{E(c['sinopsis'])}</p>
 {promo_html(c['slug'])}
 <div class="cfbuy" id="comprar"><h2>Elige formato</h2>{cuento_btns(c)}
-<p class="small">Todos los botones llevan a Amazon.com, edición en español. El precio del día y las promociones se ven en Amazon. Este cuento ya viene dentro del libro de los 22: si compras el libro, no necesitas comprarlo suelto. Kindle Unlimited es una suscripción de Amazon.</p></div>
+<p class="small">Todos los botones llevan a Amazon.com, edición en español. El precio del día y las promociones se ven en Amazon. Este cuento ya viene dentro del libro de los 22: si compras el libro, no necesitas comprarlo suelto. Kindle Unlimited es una suscripción de Amazon.</p>
+{cuento_en(c)}{opinion(c['ebook']) if c['ebook'] else ''}</div>
 </div></div></section>
 
 <section class="band"><div class="wrap cfdet"><h2>En este cuento</h2>
