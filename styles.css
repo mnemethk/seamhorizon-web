@@ -1114,3 +1114,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .destacado{margin-bottom:36px}
 @media(min-width:901px){.cfg .cftxt h1+.cfhook{display:block;margin-bottom:16px}.cfg .cfhook img{display:none}}
 @media(max-width:900px){.cfg .cfcover{display:none}.cfg .cfhook{display:flex;gap:14px;align-items:center;margin:10px 0 14px}.cfg .cfhook img{width:84px;height:auto;border-radius:6px 10px 10px 6px;flex:none;box-shadow:0 10px 18px -10px rgba(31,54,80,.6)}.cfq{font-size:19px;margin:0 0 10px}}
+
+.enlist{margin-top:30px;padding:22px 24px;border-radius:20px;background:#eef4f8;border:1px solid rgba(46,140,160,.25)}
+.enlist h3{margin:0 0 4px;font-size:22px}.enlist>p{margin:0 0 14px;font-size:16px}
+.enlist ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.enlist li{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:#fff}
+.enlist li b{display:block;font-size:18px}.enlist li span{font-size:14px;opacity:.75}
+.enlist .btns{margin:0;display:flex;gap:8px;flex-wrap:wrap}.enlist .btn{padding:8px 16px;font-size:15px}
+.tale .age.eng{background:var(--teal,#2E8CA0);color:#fff;margin-left:6px}

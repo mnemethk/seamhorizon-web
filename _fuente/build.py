@@ -433,6 +433,27 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
 
 # ======================================================================
 # SEAM (home)
+# Ediciones en inglés de los cuentos (título EN, título ES, edad, ASIN Kindle, ASIN tapa blanda).
+# Va aquí arriba porque editorial.html se arma antes que CUENTOS; más abajo se comprueba que calce.
+EN_CUENTOS = [("The Animal Friends' School", "La escuela de los animales amigos", "4 a 8 años", "B0HVWH6VC1", "B0HVZYKJK9"),
+              ("Ecosh Travels to Saturn", "Ecosh viaja a Saturno", "4 a 8 años", "B0HTKKH167", "B0HVZX1292")]
+
+for _en, _t, _age, _k, _p in EN_CUENTOS:
+    ASINFMT[_k] = (_t + " (English edition)", "ebook"); ASINFMT[_p] = (_t + " (English edition)", "tapa-blanda")
+
+def en_block(con_novela=True, hid="en-ingles"):
+    """Lista única de lo que ya está en inglés. Se usa en editorial y en la serie."""
+    li = []
+    for en_t, t, age, k, p in EN_CUENTOS:
+        li.append(f'<li><div><b lang="en">{E(en_t)}</b><span>{E(t)} · cuento · {age}</span></div>'
+                  f'<div class="btns"><a class="btn" href="{AMZ}{k}">Kindle</a><a class="btn" href="{AMZ}{p}">Tapa blanda</a></div></li>')
+    if con_novela:
+        li.append('<li><div><b lang="en">The Budapest Tightrope Walker</b><span>El Equilibrista de Budapest · novela · edición integral</span></div>'
+                  f'<div class="btns"><a class="btn" href="{AMZ}B0H54KXNSQ">Kindle</a><a class="btn" href="the-budapest-tightrope-walker.html">Ver la página</a></div></li>')
+    n = len(li)
+    return (f'<div class="enlist" id="{hid}"><h3>Ya en inglés: {n} {"libros" if con_novela else "cuentos"}</h3>'
+            f'<p>Estos son los únicos que hoy tienen edición en inglés, en Amazon.com. El resto está solo en español.</p><ul>{"".join(li)}</ul></div>')
+
 # ======================================================================
 FAM = [("S", "Stefanie", 190), ("E", "Emilia", 440), ("A", "Agustín", 680), ("M", "Matías", 935)]
 letters = "".join(f'''<g class="lt"><text class="letter" x="{x}" y="560">{L}</text><text class="who" x="{x}" y="608">{n}</text><line class="drop" x1="{x}" y1="630" x2="{x}" y2="700"/></g>''' for L, n, x in FAM)
@@ -479,7 +500,7 @@ home_body = f'''<section class="hero"><div class="wrap band" style="padding-bott
 <a class="door ck" href="cocina-hungara-de-familia.html"><div class="pic"><img src="img/ck-portada.jpg" alt="Portada de Cocina Húngara de Familia, con Catalina Kohanszky" width="760" height="1013"></div>
 <div class="txt"><span class="tag">De Catalina, para sus hijos</span><h3>Cocina Húngara de Familia</h3><p>Más de cien recetas húngaras de Catalina Kohanszky, la mamá de Matías, y de sus abuelas.</p><span class="go">Entrar a la cocina →</span></div></a>
 </div>
-<p style="margin-top:22px;font-size:17px">¿Lees en inglés? <a href="the-budapest-tightrope-walker.html">Leer El Equilibrista en inglés: The Budapest Tightrope Walker</a>.</p></div></section>
+{en_block()}</div></section>
 
 <section class="carlosbar"><div class="wrap"><span class="new">En librerías de Chile</span><p><b>El hipopótamo Carlos</b>, el primer cuento de Emi y Atín, es el único que está en librerías de Chile, en edición exclusiva de Editorial Trayecto, y está postulado al Premio a la Edición 2026 de la Cámara Chilena del Libro. No se vende en Amazon. Los cuentos de Emi y Atín que publica SEAM se compran en Amazon.</p><a class="btn" href="cl/el-hipopotamo-carlos.html">Ver dónde comprarlo · desde CLP 17.990</a></div></section>
 
@@ -1049,7 +1070,7 @@ CUENTOS = [
          corto="Emi recuerda haber conocido a un unicornio, pero olvidó cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo.",
          sinopsis="Emi recuerda haber conocido a un unicornio, pero ha olvidado cómo. Con su cuaderno, Atín y una pista de Toto, vuelve al campo. Allí alguien recuerda una lengua húmeda en el pelo y un animal que no hacía ni guau, ni muu, ni oinc.",
          quienes="Emi, Atín, Toto el perro y el unicornio blanco", donde="El campo, siguiendo las pistas del cuaderno de Emi"),
-    dict(slug="la-escuela-de-los-animales-amigos", t="La escuela de los animales amigos", age="4 a 8 años", amin=4, amax=8, ebook="B0HTK9T337", pb="B0HV28QJ4S", nuevo=True, en=("B0HVWH6VC1", "B0HVZYKJK9"),
+    dict(slug="la-escuela-de-los-animales-amigos", t="La escuela de los animales amigos", age="4 a 8 años", amin=4, amax=8, ebook="B0HTK9T337", pb="B0HV28QJ4S", nuevo=True, en=("B0HVWH6VC1", "B0HVZYKJK9"), en_t="The Animal Friends' School",
          desc="Una tormenta llena de barro la escuela de Trompita y cada amigo descubre qué puede aportar. Cuento en acuarela para leer en voz alta, de 4 a 8 años.",
          pregunta="¿qué sabes hacer tú que podría ayudar a tus amigos?", sigue="el-dia-que-conocimos-a-bunny",
          corto="Una tormenta deja la escuela de Trompita llena de barro y cada amigo descubre lo que puede aportar.",
@@ -1071,7 +1092,7 @@ CUENTOS = [
          corto="Emi solo puede llevar a un amigo en el crucero y elige a Toto. Los demás encuentran su propia manera de viajar.",
          sinopsis="Emi solo puede llevar a un amigo en el crucero, así que elige a Toto. Lo que ella ignora es que los demás han encontrado su propia manera de viajar. Cuando el barco se detiene en pleno mar, cada uno tendrá algo que aportar.",
          quienes="Emi, Toto el perro y la pandilla de amigos", donde="Un crucero que se detiene en pleno mar"),
-    dict(slug="ecosh-viaja-a-saturno", t="Ecosh viaja a Saturno", age="4 a 8 años", amin=4, amax=8, ebook="B0FX521YWJ", pb="B0HTDVT2GN", en=("B0HTKKH167", "B0HVZX1292"),
+    dict(slug="ecosh-viaja-a-saturno", t="Ecosh viaja a Saturno", age="4 a 8 años", amin=4, amax=8, ebook="B0FX521YWJ", pb="B0HTDVT2GN", en=("B0HTKKH167", "B0HVZX1292"), en_t="Ecosh Travels to Saturn",
          desc="Con cartones, tubos y una rueda de bicicleta, la pandilla arma una nave rumbo a los anillos de Saturno. Cuento en acuarela para leer en voz alta, 4 a 8.",
          pregunta="si armaras una nave con cosas de la casa, ¿qué usarías y a dónde irías?", sigue="emi-viaja-al-futuro",
          corto="Con cartones, tubos y una rueda de bicicleta, la pandilla arma una nave y despega rumbo a los anillos de Saturno.",
@@ -1100,6 +1121,10 @@ for c in CUENTOS:
     if c.get("en"):
         ASINFMT[c["en"][0]] = (c["t"] + " (English edition)", "ebook")
         ASINFMT[c["en"][1]] = (c["t"] + " (English edition)", "tapa-blanda")
+
+for _c in CUENTOS:  # la lista EN_CUENTOS de arriba tiene que calzar con CUENTOS
+    if _c.get("en"): assert (_c["en_t"], _c["t"], _c["age"], _c["en"][0], _c["en"][1]) in EN_CUENTOS, _c["t"]
+assert len(EN_CUENTOS) == sum(1 for _c in CUENTOS if _c.get("en"))
 
 def cuento_en(c):
     if not c.get("en"): return ""
@@ -1183,7 +1208,7 @@ emi_series = {"@type": "BookSeries", "@id": BASE + "/las-amistades-de-emi-y-atin
               "character": [{"@type": "Person", "name": "Emi"}, {"@type": "Person", "name": "Atín"}],
               "hasPart": [{"@id": BASE + "/cl/el-hipopotamo-carlos.html#libro"}] + [{"@type": "Book", "@id": f'{BASE}/{c["slug"]}.html#libro', "name": c["t"], "url": f'{BASE}/{c["slug"]}.html'} for c in CUENTOS] + [{"@id": COMP_ID}]}
 shelf = "".join(f'''<article class="tale"><a href="{c["slug"]}.html"><img src="img/{c["slug"]}.jpg" alt="Portada de {E(c["t"])}" width="480" height="720" loading="lazy"></a>
-<div><span class="age">{c["age"]}</span>{'<span class="age nuevo">Nuevo</span>' if c.get("nuevo") else ''}<h3><a href="{c["slug"]}.html">{E(c["t"])}</a></h3><p>{E(c["corto"])}</p>{promo_html(c["slug"])}{cuento_pills(c)}</div></article>''' for c in CUENTOS)
+<div><span class="age">{c["age"]}</span>{'<span class="age nuevo">Nuevo</span>' if c.get("nuevo") else ''}{'<span class="age eng">También en inglés</span>' if c.get("en") else ''}<h3><a href="{c["slug"]}.html">{E(c["t"])}</a></h3><p>{E(c["corto"])}</p>{promo_html(c["slug"])}{cuento_pills(c)}</div></article>''' for c in CUENTOS)
 pronto_strip = "".join(f'<li><img src="img/{k}.jpg" alt="Portada de {E(t)}" title="{E(t)}" width="360" height="540" loading="lazy"><span>{E(t)}</span></li>' for k, t, ag, d in SOON)
 emi_flip = flip([[1], [8, 9], [10, 11], [12, 13], [14, 15], [16, 17]], "emi", 613, 925, "Emi, la reina de los mares",
     f'<span class="hand" style="font-size:26px;color:var(--pink)">¿cómo sigue?</span><h3>Emi, Morfeo y Tinta todavía no llegan al mar sin luz.</h3><p>El cuento completo está en Kindle y en tapa blanda.</p><div class="btns"><a class="btn solid" href="{AMZ}B0HJL3MC4V">eBook Kindle <small>USD 3,99</small></a><a class="btn" href="{AMZ}B0HTDWL8GQ">Tapa blanda <small>USD 11,99</small></a></div>',
@@ -1210,7 +1235,7 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <h2>Emi y Atín, en Amazon. Carlos, en librerías de Chile</h2>
 <div class="ways">
 <article class="way kindle" id="22-cuentos"><span class="wtag">En Amazon.com</span><h3>Los cuentos de la serie</h3>
-<p>Los 22 cuentos juntos en un libro, en Kindle o tapa dura. Por separado ya salieron {len(CUENTOS)}: todos en Kindle y {sum(1 for c in CUENTOS if c["pb"])} también en tapa blanda. Los demás van saliendo de a poco. El libro de los 22 no incluye a Carlos.</p>
+<p>Los 22 cuentos juntos en un libro, en Kindle o tapa dura. Por separado ya salieron {len(CUENTOS)}: todos en Kindle y {sum(1 for c in CUENTOS if c["pb"])} también en tapa blanda. Los demás van saliendo de a poco. El libro de los 22 no incluye a Carlos. <a href="#en-ingles">{sum(1 for c in CUENTOS if c.get("en"))} cuentos ya están también en inglés</a>.</p>
 <div class="fmtbig">
 <a href="{AMZ}B0HH9DDPD8"><span>Los 22 cuentos</span><b>USD 9,99</b><i>eBook Kindle</i></a>
 <a href="{AMZ}B0HSXB8J1L"><span>Los 22 en papel</span><b>USD 49,99</b><i>Tapa dura</i></a>
@@ -1245,6 +1270,7 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">02 · Adentro de la serie</span>
 <h2>Cada cuento por separado</h2><p class="lede">Cada uno se lee solo, en el orden que quieran. Toca un cuento para ver su ficha, sus formatos y dónde comprarlo.</p>
 <div class="shelf">{shelf}</div>
+{en_block(con_novela=False)}
 <div class="prontos"><h3>Por ahora, solo en el libro de los 22</h3><p>Estos {len(SOON)} cuentos ya están en la <a href="{AMZ}B0HH9DDPD8">edición con los 22 cuentos</a>. Por separado van saliendo de a poco.</p><ul>{pronto_strip}</ul></div>
 </div></section>
 
