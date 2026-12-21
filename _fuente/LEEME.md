@@ -41,3 +41,10 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - Campo opcional `en=(kindle, tapa blanda)` en `CUENTOS`: bloque "English edition" en la ficha y en los datos estructurados. Escuela (B0HVWH6VC1, B0HVZYKJK9) y Saturno (B0HTKKH167, B0HVZX1292), ASIN dados por Matías. Van con la etiqueta del grupo Emi y Atín hasta que tengan etiqueta propia en Attribution.
 - Ruta "La ruta de Ecosh" en `RUTAS` (Atín se convierte en Ecosh, luego Saturno); Saturno ya no sugiere volver a Atín.
 - Sitemap (Macadamia, 16-12): `write_page()` compara cada página contra la versión de git (HEAD) y no contra el archivo en disco. Antes, si el build corría dos veces antes del commit, `lastmod` quedaba con la fecha del commit anterior (pasó con este cambio: 13 y 14-12 en vez de 16-12).
+
+## 21-12-2026 · Fechas del sitemap, Kindle Unlimited y largos de títulos (Pecana)
+- **Antes de correr el build, trae el historial completo:** `git fetch --unshallow origin`. En un clon recortado las fechas del sitemap salen malas. El build avisa con "OJO: clon recortado".
+- `_git_date()` busca el último commit que cambió el contenido de cada página; un commit que solo cambió la versión de `styles.css?v=` ya no mueve `lastmod`.
+- Kindle Unlimited: la serie, editorial y las fichas con edición en inglés dicen "los eBooks en español". Los 2 cuentos en inglés están fuera de KDP Select (visto en KDP el 19-12). Si Matías los inscribe, se puede sumar el inglés.
+- Títulos hasta 60 caracteres y descripciones hasta 155 en todas las páginas del sitemap. En las fichas, si el título pasa de 60, queda "cuento de Emi y Atín".
+- "Para regalar" de editorial.html: Cocina también enlaza directo a su tapa dura (B0HQRNYZKK, etiqueta por edición).

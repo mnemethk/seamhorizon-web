@@ -99,12 +99,23 @@ PROMOJS = """<script>(function(){var n=Date.now();[].forEach.call(document.query
 
 # Fecha real de último cambio de cada página para el sitemap (Google solo usa lastmod si es exacto)
 CHANGED = {}
-def _git_date(path):
+def _git(*a):
     try:
-        d = subprocess.run(["git", "-C", OUT, "log", "-1", "--format=%cs", "--", path], capture_output=True, text=True).stdout.strip()
-        return d or None
+        r = subprocess.run(["git", "-C", OUT, *a], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
     except Exception:
         return None
+# En un clon recortado (shallow) el primer commit parece crear todas las páginas y las fechas salen malas: el build avisa.
+SHALLOW = (_git("rev-parse", "--is-shallow-repository") or "").strip() == "true"
+def _git_date(path):
+    # Fecha del último commit que cambió el contenido. Un commit que solo cambió la versión de styles.css (?v=) no cuenta:
+    # el 17-12 ese cambio movía la fecha de las 35 URL aunque solo cambiaron editorial y la serie.
+    log = [l.split() for l in (_git("log", "--format=%H %cs", "--", path) or "").splitlines()]
+    for i, (h, d) in enumerate(log):
+        if i + 1 == len(log): return d
+        a, b = _git("show", f"{h}:{path}"), _git("show", f"{log[i + 1][0]}:{path}")
+        if a is None or b is None or _norm(a) != _norm(b): return d
+    return None
 def lastmod(fname):
     if CHANGED.get(fname):
         return BUILD_DATE
@@ -474,7 +485,7 @@ home_faqs = [
     ("¿Qué significa SEAM?", "SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías, la familia detrás de la editorial. En inglés, seam significa costura o unión: el hilo que los une. Horizon es hacia donde avanzan juntos."),
     ("¿Qué libros publica SEAM Horizon?", "Tres colecciones: los cuentos infantiles Las Amistades de Emi y Atín, la saga de espionaje histórico El Equilibrista de Budapest y el recetario Cocina Húngara de Familia."),
     ("¿Dónde se compran?", "Los libros de SEAM, en Amazon, en eBook para Kindle y en papel. El hipopótamo Carlos, el primer cuento de Emi y Atín, es una edición exclusiva de Editorial Trayecto: se compra en su sitio y en librerías de Chile como Antártica, Buscalibre y Trayecto Bookstore, no en Amazon."),
-    ("¿Se pueden leer con Kindle Unlimited?", "Sí. Kindle Unlimited es una suscripción mensual de Amazon. Los eBooks de Emi y Atín, El Equilibrista de Budapest y Cocina Húngara de Familia están incluidos en ella."),
+    ("¿Se pueden leer con Kindle Unlimited?", "Sí. Kindle Unlimited es una suscripción mensual de Amazon. Los eBooks en español de Emi y Atín, El Equilibrista de Budapest y Cocina Húngara de Familia están incluidos en ella."),
     ("¿Cómo contacto a la editorial?", "Escribiendo a matias@seamhorizon.com o desde la página de contacto. Atendemos a editoriales, productoras, prensa, publicistas, librerías y colegios."),
 ]
 home_body = f'''<section class="hero"><div class="wrap band" style="padding-bottom:40px"><div class="intro">
@@ -490,7 +501,7 @@ home_body = f'''<section class="hero"><div class="wrap band" style="padding-bott
 <span class="eyebrow" style="color:var(--violet)">Nuestros libros</span>
 <h2>Tres colecciones, tres dedicatorias</h2>
 <ul class="intent"><li><b>Para leer con niños esta noche</b> <a href="las-amistades-de-emi-y-atin.html#esta-noche">Elegir un cuento de Emi y Atín</a></li>
-<li><b>Para regalar</b> <a href="las-amistades-de-emi-y-atin.html#22-cuentos">El libro de los 22 cuentos</a> (<a href="{AMZ}B0HSXB8J1L">tapa dura en Amazon.com</a>) · <a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a></li>
+<li><b>Para regalar</b> <a href="las-amistades-de-emi-y-atin.html#22-cuentos">El libro de los 22 cuentos</a> (<a href="{AMZ}B0HSXB8J1L">tapa dura en Amazon.com</a>) · <a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a> (<a href="{AMZ}B0HQRNYZKK">tapa dura en Amazon.com</a>)</li>
 <li><b>Para leer tú</b> <a href="el-equilibrista-de-budapest.html">El Equilibrista de Budapest</a> · <a href="the-budapest-tightrope-walker.html">en inglés</a></li></ul>
 <div class="doors">
 <a class="door emi" href="las-amistades-de-emi-y-atin.html"><div class="pic"><img src="img/emi-ballena.jpg" alt="Emi con cola de sirena sobre la ballena Morfeo" width="900" height="1350" style="object-position:center 35%"></div>
@@ -830,7 +841,7 @@ RECIPES = [
  dict(slug="receta-porkolt-guiso-hungaro", img="rec-porkolt.jpg", page=60, name="Carne guisada en cuadraditos", hu="Pörkölt",
       h1="Pörkölt, el guiso húngaro de carne y paprika",
       title="Pörkölt: receta del guiso húngaro de carne y paprika",
-      desc="Receta casera del pörkölt, el guiso húngaro de carne con paprika, cebolla y pimiento, cocinado lento. Del libro Cocina Húngara de Familia, de Catalina Kohanszky.",
+      desc="Receta casera del pörkölt, el guiso húngaro de carne con paprika, cebolla y pimiento, cocinado lento. Del libro Cocina Húngara de Familia.",
       intro="El pörkölt es uno de los guisos más representativos de Hungría. Preparado con carne, paprika y una cocción lenta que concentra todos los sabores, es un plato de reunión familiar y de orgullo nacional. Suele confundirse con el gulyás, pero mientras este es una sopa espesa, el pörkölt es un guiso robusto y lleno de carácter. Es el plato favorito de mi esposo Alex, y también el mío. <i lang=\"hu\">Ez a férjem, Alex kedvenc étele, és az enyém is.</i>",
       yld="", cat="Plato principal",
       groups=[("Ingredientes", ["2 kilos de carne (½ posta de vaca y ½ lomo de cerdo, lo más sabroso)", "2 a 3 cebollas (cortadas en cuadraditos)", "Aceite o grasa de cerdo (para dorar)", "Paprika (generosamente)", "1 a 2 tomates (frescos en cuadrados o de lata)", "2 pimientos o morrones frescos (en cuadraditos)", "Agua (solo si hiciera falta)", "Crema de leche (opcional, al final)", "Sal y pimienta (a gusto)"])],
@@ -841,7 +852,7 @@ RECIPES = [
  dict(slug="receta-toltott-kaposzta-repollo-relleno-hungaro", img="rec-toltott-kaposzta.jpg", page=82, name="Repollo relleno", hu="Töltött káposzta",
       h1="Töltött káposzta, el repollo relleno húngaro",
       title="Töltött káposzta: receta del repollo relleno húngaro",
-      desc="Receta casera del töltött káposzta: hojas de repollo fermentado rellenas de carne, arroz y panceta, cocidas con chucrut. Del libro Cocina Húngara de Familia.",
+      desc="Receta casera del töltött káposzta: repollo fermentado relleno de carne, arroz y panceta, cocido con chucrut. Del libro Cocina Húngara de Familia.",
       intro="Un plato festivo y contundente de la cocina húngara: hojas de repollo fermentado rellenas con carne, arroz y panceta, cocidas en capas con chucrut y costillas ahumadas. Una preparación que siempre reúne a la familia en torno a la mesa.",
       yld="", cat="Plato principal",
       groups=[("Ingredientes", ["2 paquetes de chucrut", "1 repollo fermentado (hojas pasadas por agua hirviendo)", "600 gramos de carne picada o molida", "1 paquete de panceta o tocino ahumado (pasado por procesadora)", "Sal, pimienta y paprika (a gusto)", "2 yemas", "1 taza grande de arroz crudo", "Costillas de cerdo ahumadas", "Maicena (para espesar)", "Crema de leche (para terminar)", "Paprika extra (para la salsa)", "Salchichas (opcional, para acompañar)"])],
@@ -852,7 +863,7 @@ RECIPES = [
  dict(slug="receta-beigli-arrollado-de-nuez-y-amapola", img="rec-beigli.jpg", page=90, name="Arrollado de nuez y amapola", hu="Mákos és diós bejgli",
       h1="Beigli, el arrollado de nuez y amapola de Navidad",
       title="Beigli: receta del arrollado húngaro de nuez y amapola",
-      desc="Receta casera del beigli, el arrollado de nuez y de amapola que no falta en la Navidad húngara. Masa, relleno y horneado. Del libro Cocina Húngara de Familia.",
+      desc="Receta casera del beigli, el arrollado de nuez o amapola que no falta en la Navidad húngara. Masa, relleno y horneado. Del libro Cocina Húngara de Familia.",
       intro="El postre de Navidad por excelencia en Hungría. Ninguna mesa festiva estaba completa sin estos arrollados, que las abuelas preparaban con paciencia, aunque siempre apareciera la «mala jugada»: que se quiebren al hornearse. Tradición pura.",
       yld="4 rollos", cat="Postre",
       groups=[("Ingredientes de la masa (para 4 rollos)", ["500 gramos de harina", "200 gramos de mantequilla", "60 gramos de azúcar", "3 yemas", "1 huevo", "Pizca de sal", "30 gramos de levadura levada en leche tibia con poca azúcar"]),
@@ -877,7 +888,7 @@ RECIPES = [
  dict(slug="receta-turos-palacsinta-panqueques-de-ricota", img="rec-turos-palacsinta.jpg", page=188, name="Panqueques de ricota", hu="Túrós palacsinta",
       h1="Túrós palacsinta, los panqueques húngaros de ricota",
       title="Túrós palacsinta: receta de panqueques húngaros de ricota",
-      desc="Receta casera de túrós palacsinta: panqueques rellenos de ricota con pasas y limón, gratinados con crema. Receta de la abuela, del libro Cocina Húngara de Familia.",
+      desc="Receta casera de túrós palacsinta: panqueques rellenos de ricota con pasas y limón, gratinados con crema. Del libro Cocina Húngara de Familia.",
       intro="Un clásico de la abuela: panqueques suaves rellenos de ricota cremosa con pasas y ralladura de limón. Se terminan en el horno bañados en crema de leche, irresistibles.",
       yld="", cat="Postre",
       groups=[("Ingredientes de los panqueques", ["1 cucharada de azúcar", "2 tazas de harina", "2 yemas", "Pizca de sal", "Leche y agua con gas (cantidad necesaria para la mezcla)"]),
@@ -889,7 +900,7 @@ RECIPES = [
  dict(slug="receta-torta-dobos-hungara", img="rec-dobos-torta.jpg", page=228, name="Torta Dobos", hu="Dobos torta",
       h1="Torta Dobos, la reina de la pastelería húngara",
       title="Torta Dobos: receta casera de la dobos torta húngara",
-      desc="Receta casera de la torta Dobos: finas capas de bizcochuelo, crema de chocolate y cubierta de caramelo, en la versión rectangular de la abuela. Del libro Cocina Húngara de Familia.",
+      desc="Receta casera de la torta Dobos: finas capas de bizcochuelo, crema de chocolate y cubierta de caramelo. Del libro Cocina Húngara de Familia.",
       intro="La reina de la pastelería húngara, con sus finas capas de bizcochuelo, crema de chocolate y la clásica cubierta de caramelo brillante. Aunque en Hungría suele hacerse redonda, en casa siempre se preparó rectangular, como la hacía Nagymama. Es la torta favorita de mi marido Alex. <i lang=\"hu\">Kedvenc sütije az én férjemnek, Alexnek.</i>",
       yld="", cat="Postre",
       groups=[("Ingredientes de la masa", ["7 huevos", "130 gramos de azúcar", "1 copita chica de agua", "170 gramos de harina"]),
@@ -903,7 +914,7 @@ RECIPES = [
  dict(slug="receta-tiroli-retes-strudel-de-avellanas", img="rec-tiroli-retes.jpg", page=212, name="Strudel tirolés", hu="Tiroli rétes",
       h1="Tiroli rétes, el strudel tirolés de avellanas",
       title="Tiroli rétes: receta de strudel tirolés de avellanas",
-      desc="Receta casera del tiroli rétes, un strudel de masa mantecosa con relleno de avellanas, pasas y limón. Del libro Cocina Húngara de Familia, de Catalina Kohanszky.",
+      desc="Receta casera del tiroli rétes, un strudel de masa mantecosa con relleno de avellanas, pasas y limón. Del libro Cocina Húngara de Familia.",
       intro="Un pastel de influencia centroeuropea que llegó también a las mesas húngaras. Masa mantecosa que envuelve un relleno de avellanas, pasas y ralladura de limón, con ese aire casero que recuerda a la pastelería de las abuelas.",
       yld="", cat="Postre",
       groups=[("Ingredientes de la masa", ["160 gramos de mantequilla", "200 gramos de harina", "2 huevos", "1 cucharadita de polvo de hornear", "1 pizca de sal", "2 cucharadas de vino"]),
@@ -914,7 +925,7 @@ RECIPES = [
            ("¿Se sirve frío o caliente?", "Mejor frío, cuando los sabores se asientan.")]),
  dict(slug="receta-gerbeaud-szelet-torta-hungara", img="rec-gerbeaud.jpg", page=130, name="Gerbeaud", hu="Gerbeaud szelet",
       h1="Gerbeaud szelet, la torta de la confitería Gerbeaud",
-      title="Gerbeaud szelet: receta de la torta húngara de nuez y damasco",
+      title="Gerbeaud szelet: receta de torta húngara de nuez y damasco",
       desc="Receta casera del Gerbeaud szelet: capas de masa con nuez molida y mermelada de damasco, cubiertas de chocolate. Del libro Cocina Húngara de Familia.",
       intro="Una de las tortas más famosas de Hungría, creada en la célebre confitería Gerbeaud de Budapest. Capas de masa suave con nueces, azúcar y mermelada de damasco, terminadas con cobertura de chocolate.",
       yld="", cat="Postre",
@@ -938,7 +949,7 @@ RECIPES = [
  dict(slug="receta-linzer-masitas-con-mermelada", img="rec-linzer.jpg", page=166, name="Masitas Linzer", hu="Linzer karika",
       h1="Linzer karika, las masitas con mermelada",
       title="Linzer: receta de masitas húngaras rellenas de mermelada",
-      desc="Receta casera de linzer karika: dos masitas de limón unidas con mermelada y espolvoreadas con azúcar flor. Del libro Cocina Húngara de Familia, de Catalina Kohanszky.",
+      desc="Receta casera de linzer karika: dos masitas de limón unidas con mermelada y espolvoreadas con azúcar flor. Del libro Cocina Húngara de Familia.",
       intro="Un clásico de la repostería húngara y centroeuropea: dos masitas unidas con mermelada y espolvoreadas con azúcar flor. Crocantes y delicadas, ideales para la hora del té.",
       yld="", cat="Postre",
       groups=[("Ingredientes", ["250 gramos de harina", "120 gramos de mantequilla", "Ralladura de cáscara de limón", "80 gramos de azúcar", "1 yema", "1 cucharada de jugo de limón", "Mermelada (para rellenar)", "Azúcar flor o impalpable (para espolvorear)"])],
@@ -949,7 +960,7 @@ RECIPES = [
  dict(slug="receta-puspok-kenyer-pan-del-obispo", img="rec-puspok-kenyer.jpg", page=182, name="Pan del obispo", hu="Püspök kenyér",
       h1="Püspök kenyér, el pan del obispo húngaro",
       title="Püspök kenyér: receta del pan del obispo con frutas y nueces",
-      desc="Receta casera del püspök kenyér, el pan del obispo: bizcocho festivo húngaro con fruta abrillantada, pasas, nueces y chocolate. Del libro Cocina Húngara de Familia.",
+      desc="Receta del püspök kenyér, el pan del obispo: bizcocho húngaro con fruta abrillantada, pasas, nueces y chocolate. Del libro Cocina Húngara de Familia.",
       intro="Un bizcocho festivo húngaro, cargado de frutas abrillantadas, nueces y chocolate. Se servía en celebraciones, cortado en rebanadas que muestran sus colores y texturas.",
       yld="", cat="Postre",
       groups=[("Ingredientes", ["6 yemas", "250 gramos de azúcar", "500 gramos de harina", "6 claras batidas a nieve", "¼ kilo de pasas", "Pedacitos de chocolate", "Fruta abrillantada", "Nueces o almendras picadas"])],
@@ -1193,7 +1204,7 @@ emi_faqs = [
     ("¿Sirve para regalar?", "Sí. El libro de los 22 reúne toda la serie y está en eBook Kindle y en tapa dura. Para un regalo más chico, varios cuentos sueltos están en tapa blanda."),
     ("¿Quiénes son Emi y Atín?", "Emilia y Agustín, los hijos del autor, Matías Esteban Nemeth, y de Stefanie. Los cuentos están dedicados a ellos."),
     ("¿Cuánto cuestan?", "Precios de lista en Amazon.com: la edición con los 22 cuentos, USD 9,99 en eBook y USD 49,99 en tapa dura (la tapa blanda viene pronto). Cada cuento por separado, USD 3,99 en eBook y USD 11,99 en tapa blanda cuando ya está impreso."),
-    ("¿Están en Kindle Unlimited?", "Sí. Kindle Unlimited es una suscripción mensual de Amazon; los eBooks de la serie están incluidos en ella."),
+    ("¿Están en Kindle Unlimited?", "Sí. Kindle Unlimited es una suscripción mensual de Amazon; los eBooks en español de la serie están incluidos en ella."),
     ("¿Cómo son las ilustraciones?", "Acuarelas a página completa, con el texto sobre la ilustración. Se ven mejor en tablet, en Kindle a color o en papel."),
 ]
 comp_ld = {"@type": "Book", "@id": COMP_ID, "name": "Las Amistades de Emi y Atín: edición con los 22 cuentos de la serie", "author": {"@id": BASE + "/#matias"},
@@ -1242,7 +1253,7 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <a href="#cuentos"><span>Cada cuento</span><b>USD 3,99</b><i>eBook Kindle · {len(CUENTOS)} cuentos</i></a>
 <a href="#cuentos"><span>Algunos en papel</span><b>USD 11,99</b><i>Tapa blanda · {sum(1 for c in CUENTOS if c["pb"])} cuentos</i></a>
 </div>
-<p class="small" style="margin-top:12px">Los eBooks están incluidos en Kindle Unlimited, la suscripción de lectura de Amazon.</p>
+<p class="small" style="margin-top:12px">Los eBooks en español están incluidos en Kindle Unlimited, la suscripción de lectura de Amazon.</p>
 {opinion("B0HH9DDPD8")}
 <div class="regalo"><h4>El libro de los 22, para regalar</h4><p>Un solo libro con todos los cuentos de la serie: los {len(CUENTOS)} que se venden sueltos y {len(COMP_IDX) - len(CUENTOS)} que por ahora solo están aquí. Si ya compraste un cuento suelto, ese cuento viene también dentro del libro.</p>
 <p><a href="{AMZ}B0HSXB8J1L">Ver el libro de los 22 en tapa dura en Amazon.com →</a></p>
@@ -1297,7 +1308,7 @@ for c in CUENTOS:
           (f"¿Para qué edad es {c['t']}?", f"Para niños de {c['age']}. Es un cuento corto para leer en voz alta en familia."),
           (f"¿Dónde se compra {c['t']}?", f"En Amazon.com, {formatos}." + ("" if c["ebook"] else " El eBook ya está publicado; mientras agregamos su enlace directo, aparece en «Otros formatos» de la página de la tapa blanda.")
            + ("" if c["pb"] else " La tapa blanda todavía no está a la venta.") + f" También está en la edición con los 22 cuentos, donde es el cuento N.º {c['n']}."),
-          ("¿Está en Kindle Unlimited?", "Sí. Kindle Unlimited es una suscripción mensual de Amazon y el eBook está incluido en ella."),
+          ("¿Está en Kindle Unlimited?", f"Sí. Kindle Unlimited es una suscripción mensual de Amazon y el eBook{' en español' if c.get('en') else ''} está incluido en ella."),
           *([(f"¿{c['t']} está en inglés?", "Sí. Tiene edición en inglés en Amazon.com, en Kindle y en tapa blanda.")] if c.get("en") else []),
           (f"¿Conviene comprar {c['t']} suelto o el libro de los 22?", f"Este cuento ya viene dentro del libro de los 22, donde es el N.º {c['n']}. Si solo quieren este cuento, sirve el suelto; si van a querer varios, el libro los trae todos y no hace falta comprar este aparte.")]
     otros = "".join(f'<a class="cfo" href="{o["slug"]}.html"><img src="img/{o["slug"]}.jpg" alt="Portada de {E(o["t"])}" width="480" height="720" loading="lazy"><span>{E(o["t"])}</span></a>' for o in CUENTOS if o is not c)
@@ -1332,6 +1343,7 @@ for c in CUENTOS:
 <p style="margin-top:20px"><a href="las-amistades-de-emi-y-atin.html#cuentos">Ver toda la serie y los cuentos que vienen →</a></p></div></section>
 {faq_html(fq)}'''
     title = f"{c['t']}: cuento infantil de Emi y Atín"
+    if len(title) > 60: title = f"{c['t']}: cuento de Emi y Atín"
     desc = c.get("desc") or f"{c['corto']} Cuento ilustrado en acuarela para {c['age']}, de Matías Esteban Nemeth. En Amazon, {formatos}."
     page(url, "emi", title, desc, body,
          [ORG, MATIAS, cuento_book_ld(c), crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Las Amistades de Emi y Atín", "/las-amistades-de-emi-y-atin.html"), (c["t"], "/" + url)]), faq_ld(fq)],
@@ -1944,6 +1956,8 @@ open(f"{OUT}/llms.txt", "w").write(f'''# SEAM Horizon
 ## Contacto
 - [Contacto]({BASE}/contacto.html): derechos de traducción y adaptación, prensa, publicistas, marcas, librerías, colegios y lectores. matias@seamhorizon.com
 ''')
+if SHALLOW:
+    print("OJO: clon recortado, las fechas del sitemap no son reales. Corre: git fetch --unshallow origin, y vuelve a generar.")
 if AAWARN:
     print("OJO: ASIN de Amazon sin grupo de Attribution en AATAG (quedaron en Emi y Atín):", ", ".join(sorted(AAWARN)))
 print("ok")
