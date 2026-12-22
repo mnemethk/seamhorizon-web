@@ -460,16 +460,6 @@ CLA_WH = (1000, 1459)
 def cla_portada(lang):
     f = f"clasicos-{lang}.jpg"
     return f if os.path.exists(os.path.join(OUT, "img", f)) else None
-def cla_dest(prio=False, h="h2"):
-    """Colección destacada: un título, dos ediciones. Va en la portada y en editorial."""
-    if not CLASICOS_ON: return ""
-    lz = "" if prio else ' loading="lazy"'
-    caps = "".join(f'<a href="{u}"{a}><img src="img/{cla_portada(l)}" alt="{t}" width="{CLA_WH[0]}" height="{CLA_WH[1]}"{lz} data-ancho="(max-width:760px) 38vw, 200px"></a>'
-                   for l, u, a, t in (("es", "clasicos-ilustrados-para-ninos.html", "", "Portada de 10 cuentos clásicos ilustrados para niños"),
-                                      ("en", "illustrated-classics-for-young-readers.html", ' lang="en" hreflang="en"', "Cover of 10 Illustrated Classics for Young Readers")) if cla_portada(l))
-    return (f'<section class="dest{"" if caps else " sinp"}" aria-labelledby="dest-t">{f"""<div class="dcaps">{caps}</div>""" if caps else ""}<div><small>Colección nueva · 5 a 8 años</small>'
-            f'<{h} id="dest-t">10 cuentos clásicos ilustrados para niños</{h}><p>Oz, Alicia, Mowgli y siete clásicos más, en versiones breves para leer en voz alta. Kindle y tapa dura.</p>'
-            '<div class="btns"><a class="btn solid" href="clasicos-ilustrados-para-ninos.html">Edición en español</a><a class="btn" href="illustrated-classics-for-young-readers.html" lang="en" hreflang="en">English edition</a></div></div></section>')
 def cla_card(lang="es", **k):
     if not CLASICOS_ON: return ""
     p, es = cla_portada(lang), lang == "es"
@@ -519,7 +509,7 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
 {backbtn(fname, ld, lang)}{body}
 </main>
 {footer_carlos() if carlos else (footer_rep() if world in ("rep", "cables", "edify") else footer(lang, simple=(world == "fo")))}
-{REVEAL}
+{REVEAL.replace("main section .wrap", "main section:not(.edh) .wrap") if "hero edh" in body else REVEAL}
 {FLIPJS if 'class="flip"' in body else ""}
 {LEADJS if 'class="lead' in body else ""}
 {PAISJS if 'data-pais' in body else ""}
@@ -541,6 +531,7 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
     for n, d, p, u in globals().get("STORES", []):
         doc = doc.replace(f'href="{u}"', f'href="{u}" data-clic="libreria" data-libro="El hipopótamo Carlos" data-formato="impreso" data-tienda="{E(n.split(" · ")[0])}"')
     doc = re.sub(r'<img [^>]*>', _liviana, doc)
+    doc = doc.replace('href="index.html"', 'href="/"')   # el inicio se enlaza siempre por su URL canónica
     doc = re.sub(r'<image href="img/([\w-]+)\.jpg"', lambda m: f'<image href="img/w/{m.group(1)}.webp"' if (m.group(1) + ".webp") in LIVIANAS else m.group(0), doc)
     if "/" in fname:
         up = "../" * fname.count("/")
@@ -564,20 +555,11 @@ EN_CUENTOS = [("The Animal Friends' School", "La escuela de los animales amigos"
 for _en, _t, _age, _k, _p in EN_CUENTOS:
     ASINFMT[_k] = (_t + " (English edition)", "ebook"); ASINFMT[_p] = (_t + " (English edition)", "tapa-blanda")
 
-def en_block(con_novela=True, hid="en-ingles"):
-    """Lista única de lo que ya está en inglés. Se usa en editorial y en la serie."""
-    li = []
-    for en_t, t, age, k, p in EN_CUENTOS:
-        li.append(f'<li><div><b lang="en">{E(en_t)}</b><span>{E(t)} · cuento · {age}</span></div>'
-                  f'<div class="btns"><a class="btn" href="{AMZ}{k}">Kindle</a><a class="btn" href="{AMZ}{p}">Tapa blanda</a></div></li>')
-    if con_novela and CLASICOS_ON:
-        li.insert(0, '<li><div><b lang="en">10 Illustrated Classics for Young Readers</b><span>10 cuentos clásicos ilustrados para niños · 5 a 8 años</span></div>'
-                  f'<div class="btns"><a class="btn" href="{AMZ}B0HTMHBY6T">Kindle</a><a class="btn" href="{AMZ}B0HX8MP78K">Tapa dura</a><a class="btn" href="illustrated-classics-for-young-readers.html">Ver la página</a></div></li>')
-    if con_novela:
-        li.append('<li><div><b lang="en">The Budapest Tightrope Walker</b><span>El Equilibrista de Budapest · novela · edición integral</span></div>'
-                  f'<div class="btns"><a class="btn" href="{AMZ}B0H54KXNSQ">Kindle</a><a class="btn" href="the-budapest-tightrope-walker.html">Ver la página</a></div></li>')
-    n = len(li)
-    return (f'<div class="enlist" id="{hid}"><h3>Ya en inglés: {n} {"libros" if con_novela else "cuentos"}</h3>'
+def en_block(hid="en-ingles"):
+    """Cuentos que ya están en inglés. Se usa en la página de la serie."""
+    li = [f'<li><div><b lang="en">{E(en_t)}</b><span>{E(t)} · cuento · {age}</span></div>'
+          f'<div class="btns"><a class="btn" href="{AMZ}{k}">Kindle</a><a class="btn" href="{AMZ}{p}">Tapa blanda</a></div></li>' for en_t, t, age, k, p in EN_CUENTOS]
+    return (f'<div class="enlist" id="{hid}"><h3>Ya en inglés: {len(li)} cuentos</h3>'
             f'<p>Estos son los únicos que hoy tienen edición en inglés, en Amazon.com. El resto está solo en español.</p><ul>{"".join(li)}</ul></div>')
 
 # ======================================================================
@@ -587,7 +569,6 @@ fam_svg = f'''<svg class="famsvg" viewBox="0 380 1100 1270" role="img" aria-labe
 <title id="famt">SEAM: Stefanie, Emilia, Agustín y Matías</title>
 <desc id="famd">Acuarela de una familia de cuatro caminando de la mano por un campo. Sobre cada persona aparece la inicial de su nombre, S, E, A y M, unidas por un hilo de color.</desc>
 <defs><linearGradient id="seamgrad" x1="0" x2="1"><stop offset="0" stop-color="#574A8E"/><stop offset=".55" stop-color="#B9506A"/><stop offset="1" stop-color="#2E8CA0"/></linearGradient></defs>
-<image href="img/seam-familia.jpg" x="0" y="0" width="1100" height="1650" preserveAspectRatio="xMidYMid slice"/>
 {letters}
 <path class="stitch" d="M40 545 C120 470 150 560 190 518 S330 470 440 520 S600 560 680 515 S860 470 935 520 S1040 560 1080 500"/>
 </svg>'''
@@ -603,46 +584,6 @@ home_faqs = [
     ("¿Se pueden leer con Kindle Unlimited?", "Sí. Kindle Unlimited es una suscripción mensual de Amazon. Los eBooks en español de Emi y Atín, El Equilibrista de Budapest y Cocina Húngara de Familia están incluidos en ella."),
     ("¿Cómo contacto a la editorial?", "Escribiendo a matias@seamhorizon.com o desde la página de contacto. Atendemos a editoriales, productoras, prensa, publicistas, librerías y colegios."),
 ]
-home_body = f'''<section class="hero"><div class="wrap band" style="padding-bottom:40px"><div class="intro">
-<div style="padding-top:clamp(0px,3vw,40px)"><span class="eyebrow" style="color:var(--rose)">Editorial familiar</span>
-<h1 style="font-size:clamp(44px,5.4vw,78px)">Editorial <b>SEAM</b> Horizon</h1><p style="font:300 clamp(22px,2.2vw,30px)/1.3 Raleway,sans-serif;margin:-4px 0 22px">Somos SEAM: Stefanie, Emilia, Agustín y Matías</p>
-<p class="lede">Un sello familiar que publica los libros que escribe la familia. Tres líneas: <a href="libros-infantiles.html">libros infantiles ilustrados</a>, la novela <a href="el-equilibrista-de-budapest.html">El Equilibrista de Budapest</a> y el recetario <a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a>.</p>
-<p>Las iniciales de nuestros nombres forman SEAM. En inglés, <em>seam</em> significa costura: el hilo que une. Cada libro está dedicado a alguien de la familia.</p>
-<div class="btns"><a class="btn solid" href="#libros">Ver los libros</a><a class="btn" href="contacto.html">Escríbenos</a></div></div>
-<div class="famwrap">{fam_svg}</div>
-</div></div></section>
-
-<section class="band" id="libros" style="padding-top:50px"><div class="wrap">
-<h2>Nuestros libros</h2>
-{cla_dest(h="h3")}
-<nav class="linea" aria-label="Líneas de libros"><a href="#infantiles">Infantiles</a>{cla('<a href="clasicos-ilustrados-para-ninos.html">Clásicos</a>')}<a href="#novela">Novela histórica</a><a href="#cocina">Cocina</a></nav>
-<div class="lin" id="infantiles"><div class="lh"><h3>Infantiles</h3><a href="libros-infantiles.html">Comparar los libros infantiles →</a></div><div class="bks">
-{bk("las-amistades-de-emi-y-atin.html", "las-amistades-de-emi-y-atin.jpg", 480, 720, "Portada de Las Amistades de Emi y Atín", "Las Amistades de Emi y Atín", "22 cuentos originales de dos hermanos y sus amigos animales", "3 a 8 años · español, dos cuentos en inglés")}
-{cla_card("es")}
-{bk("cl/el-hipopotamo-carlos.html", "carlos-portada.jpg", 841, 700, "Portada de El hipopótamo Carlos", "El hipopótamo Carlos", "Un cuento sobre el egoísmo. Edición exclusiva de Editorial Trayecto", "En librerías de Chile, no en Amazon")}
-</div></div>
-<div class="lin" id="novela"><div class="lh"><h3>Novela histórica</h3></div><div class="bks">
-{bk("el-equilibrista-de-budapest.html", "eq-portada.jpg", 780, 1248, "Portada de El Equilibrista de Budapest", "El Equilibrista de Budapest", "Budapest, 1940: cinco millonarios, un banquero y un plan para frenar la guerra", "Español · Kindle y tapa blanda")}
-{bk("the-budapest-tightrope-walker.html", "eq-lobo.jpg", 800, 800, "Un lobo mira Budapest en llamas", "The Budapest Tightrope Walker", "La misma saga, edición integral en inglés", "Inglés · Kindle")}
-</div></div>
-<div class="lin" id="cocina"><div class="lh"><h3>Cocina</h3><a href="cocina-hungara-de-familia.html#recetas-gratis">Ver las recetas gratis →</a></div><div class="bks">
-{bk("cocina-hungara-de-familia.html", "ck-portada.jpg", 760, 1013, "Portada de Cocina Húngara de Familia, con Catalina Kohanszky", "Cocina Húngara de Familia", "Más de cien recetas de Catalina María Kohanszky, su madre y sus abuelas", "Español · tapa blanda, tapa dura y Kindle")}
-{bk("receta-gulyas-goulash-hungaro.html", "rec-gulyas.jpg", 794, 1185, "Gulyás, foto del libro", "Gulyás, el goulash húngaro", "Una de las recetas completas del libro", go="Ver la receta")}
-</div></div>
-<p class="autl">Autores: <a href="matias-esteban-nemeth.html">Matías Esteban Nemeth</a> · <a href="catalina-maria-kohanszky.html">Catalina María Kohanszky</a></p>
-{en_block()}</div></section>
-
-<section class="band" style="background:#211e33;color:#f1eef6"><div class="wrap rights">
-<div><span class="eyebrow" style="color:#d9a3b3">Editoriales, productoras, prensa y colegios</span><h2 style="color:#fff">¿Quieres trabajar con nosotros?</h2>
-<p class="lede" style="color:#d8d4e2">Derechos de traducción y adaptación, entrevistas, colaboraciones y lecturas en colegios.</p></div>
-<div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="contacto.html">Ir a contacto</a><a class="btn" style="color:#fff" href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></div></div>
-</div></section>
-{faq_html(home_faqs)}'''
-home_ld = [ORG, MATIAS, CATALINA, faq_ld(home_faqs)]
-page("editorial.html", "seam", "Editorial SEAM Horizon: cuentos, novela y cocina húngara",
-     "Todos los libros de SEAM Horizon: infantiles ilustrados, la novela histórica El Equilibrista de Budapest y el recetario Cocina Húngara de Familia.",
-     home_body, home_ld + [crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html")])])
-
 # ======================================================================
 # EL EQUILIBRISTA
 # ======================================================================
@@ -1413,7 +1354,7 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <span class="eyebrow kick" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">02 · Adentro de la serie</span>
 <h2>Cada cuento por separado</h2><p class="lede">Cada uno se lee solo, en el orden que quieran. Toca un cuento para ver su ficha, sus formatos y dónde comprarlo.</p>
 <div class="shelf">{shelf}</div>
-{en_block(con_novela=False)}
+{en_block()}
 <div class="prontos"><h3>Por ahora, solo en el libro de los 22</h3><p>Estos {len(SOON)} cuentos ya están en la <a href="{AMZ}B0HH9DDPD8">edición con los 22 cuentos</a>. Por separado van saliendo de a poco.</p><ul>{pronto_strip}</ul></div>
 </div></section>
 
@@ -2092,6 +2033,91 @@ autor("catalina-maria-kohanszky.html", "Catalina María Kohanszky", CATALINA, "c
 open(f"{OUT}/404.html", "w").write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página no encontrada | SEAM Horizon</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png"></head><body class="w-seam"><main class="band"><div class="wrap"><img src="/img/seam-horizon-logo.png" alt="SEAM Horizon" width="240" style="margin-bottom:30px"><h1>Esta página no existe</h1><p class="lede">Puede que el enlace haya cambiado.</p><div class="btns"><a class="btn solid" href="/">Volver a SEAM</a></div></div></main></body></html>')
 
 # ======================================================================
+# EDITORIAL: cuatro colecciones. Va aquí porque usa CUENTOS y RECIPES.
+# Regla de Matías (22-12-2026): cuadrícula de cuatro tarjetas y después un bloque por colección, en este orden.
+# Un libro es una sola ficha: sus idiomas y formatos van agrupados dentro, nunca como títulos distintos.
+# ======================================================================
+COLECCIONES = [  # id, título, portada, ancho, alto, texto, dato, enlace, botón
+    ("emi", "Las Amistades de Emi y Atín", "las-amistades-de-emi-y-atin.jpg", 480, 720, "Dos hermanos y sus amigos animales, en 22 cuentos ilustrados en acuarela.", "Infantil · 3 a 8 años", "las-amistades-de-emi-y-atin.html", "Ver colección"),
+    ("eq", "El Equilibrista de Budapest", "eq-portada.jpg", 780, 1248, "Budapest, 1940: cinco millonarios, un banquero y un plan para frenar la guerra.", "Novela histórica", "el-equilibrista-de-budapest.html", "Ver libro"),
+    ("cla", "Clásicos ilustrados para niños", "clasicos-es.jpg", *CLA_WH, "Oz, Alicia, Mowgli y siete clásicos más, en versiones breves para leer en voz alta.", "Infantil · 5 a 8 años", "clasicos-ilustrados-para-ninos.html", "Ver colección"),
+    ("ck", "Cocina Húngara de Familia", "ck-portada.jpg", 760, 1013, "Más de cien recetas de Catalina María Kohanszky, su madre y sus abuelas.", "Recetario", "cocina-hungara-de-familia.html", "Ver libro"),
+]
+if not CLASICOS_ON: COLECCIONES = [c for c in COLECCIONES if c[0] != "cla"]
+def col_card(n, c):
+    k, t, img, w, h, txt, dato, u, b = c
+    fp = ' fetchpriority="high"' if n < 2 else ""
+    return (f'<article class="col c-{k}"><div class="colp"><img src="img/{img}" alt="Portada de {E(t)}" width="{w}" height="{h}" data-ancho="(max-width:760px) 110px, 200px"{fp}></div>'
+            f'<div class="colt"><small>{dato}</small><h3>{E(t)}</h3><p>{E(txt)}</p><a class="btn solid" href="{u}">{b}<span class="vh">: {E(t)}</span></a></div></article>')
+def ediciones(t, filas):
+    '''Idiomas y formatos de un mismo libro. filas = (idioma, nota, [(formato, asin)]).'''
+    return '<dl class="eds">' + "".join(
+        f'<div><dt>{i}{f"<small>{nota}</small>" if nota else ""}</dt><dd>' + "".join(f'<a href="{AMZ}{a}">{f}<span class="vh"> de {E(t)}, {i.lower()}, en Amazon.com</span></a>' for f, a in fs) + '</dd></div>' for i, nota, fs in filas) + '</dl>'
+def ficha(t, u, img, w, h, txt, eds, mas="", titulo=True):
+    return (f'<article class="fic"><a class="ficp" href="{u}"><img src="img/{img}" alt="Portada de {E(t)}" width="{w}" height="{h}" loading="lazy" data-ancho="(max-width:760px) 110px, 190px"></a>'
+            f'<div>{f"""<h3><a href="{u}">{E(t)}</a></h3>""" if titulo else ""}<p>{txt}</p>{eds}{f"""<p class="mas">{mas}</p>""" if mas else ""}</div></article>')
+def cuento_li(c):
+    fs = lambda k, p: [("Kindle", k)] + ([("Tapa blanda", p)] if p else [])
+    eds = [("Español", "", fs(c["ebook"], c.get("pb")))] + ([("Inglés", "", fs(*c["en"]))] if c.get("en") else [])
+    return (f'<li><a class="cup" href="{c["slug"]}.html"><img src="img/{c["slug"]}.jpg" alt="Portada de {E(c["t"])}" width="{im_wh(c["slug"])[0]}" height="{im_wh(c["slug"])[1]}" loading="lazy" data-ancho="96px"></a>'
+            f'<div><h4><a href="{c["slug"]}.html">{E(c["t"])}</a></h4><span>{c["age"]}{f""" · en inglés: <i lang="en">{E(c["en_t"])}</i>""" if c.get("en") else ""}</span>{ediciones(c["t"], eds)}</div></li>')
+def im_wh(slug):
+    from PIL import Image
+    return Image.open(os.path.join(OUT, "img", slug + ".jpg")).size
+def bloque(k, t, intro, cuerpo, link=""):
+    return f'<section class="cat c-{k}" id="{dict(emi="emi-y-atin", eq="equilibrista", cla="clasicos", ck="cocina")[k]}" aria-labelledby="t-{k}"><div class="cath"><h2 id="t-{k}">{t}</h2>{link}</div>{f"<p>{intro}</p>" if intro else ""}{cuerpo}</section>'
+
+cat_emi = bloque("emi", "Las Amistades de Emi y Atín", "",
+    ficha("Las Amistades de Emi y Atín, los 22 cuentos", "las-amistades-de-emi-y-atin.html", "las-amistades-de-emi-y-atin.jpg", 480, 720, "La serie completa en un solo libro, para niños de 3 a 8 años.",
+          ediciones("Las Amistades de Emi y Atín", [("Español", "", [("Kindle", "B0HH9DDPD8"), ("Tapa dura", "B0HSXB8J1L")])]))
+    + f'<h3 class="subt">Cuentos por separado</h3><ul class="cus">{"".join(cuento_li(c) for c in CUENTOS)}</ul>'
+    + ficha("El hipopótamo Carlos", "cl/el-hipopotamo-carlos.html", "carlos-portada.jpg", 841, 700, "El primer cuento de Emi y Atín, sobre el egoísmo. Edición y publicación exclusiva de Editorial Trayecto.",
+            '<dl class="eds"><div><dt>Español</dt><dd><a href="cl/el-hipopotamo-carlos.html#librerias">Impreso, en librerías de Chile</a></dd></div></dl>'),
+    '<a href="libros-infantiles.html">Comparar los libros infantiles por edad</a>')
+cat_eq = bloque("eq", "El Equilibrista de Budapest", "",
+    ficha("El Equilibrista de Budapest", "el-equilibrista-de-budapest.html", "eq-portada.jpg", 780, 1248, "La saga completa, de nueve tomos, en un solo libro. Novela de espionaje de Matías Esteban Nemeth, ambientada en la Segunda Guerra Mundial.",
+          ediciones("El Equilibrista de Budapest", [("Español", "", [("Kindle", "B0H565MKHJ"), ("Tapa blanda", "9560304038")]), ("Inglés", '<i lang="en">The Budapest Tightrope Walker</i>', [("Kindle", "B0H54KXNSQ")])]),
+          '<a href="el-equilibrista-de-budapest.html">Leer sobre la novela</a> <a href="the-budapest-tightrope-walker.html" lang="en" hreflang="en">Read about the English edition</a>', titulo=False))
+cat_cla = cla(bloque("cla", "Clásicos ilustrados para niños", "",
+    ficha("10 cuentos clásicos ilustrados para niños", "clasicos-ilustrados-para-ninos.html", "clasicos-es.jpg", *CLA_WH, "Diez clásicos en un solo libro, adaptados y abreviados para niños de 5 a 8 años.",
+          ediciones("10 cuentos clásicos ilustrados para niños", [("Español", "", [("Kindle", "B0HX4W1P8J"), ("Tapa dura", "B0HX9318N6")]), ("Inglés", '<i lang="en">10 Illustrated Classics for Young Readers</i>', [("Kindle", "B0HTMHBY6T"), ("Tapa dura", "B0HX8MP78K")])]),
+          f'<a href="{CLA_ES}#indice">Ver los 10 cuentos</a> <a href="{CLA_EN}" lang="en" hreflang="en">See the English edition</a> <a href="{CLG_ES}">Qué clásico leer según la edad</a>')))
+cat_ck = bloque("ck", "Cocina Húngara de Familia", "",
+    ficha("Cocina Húngara de Familia", "cocina-hungara-de-familia.html", "ck-portada.jpg", 760, 1013, "Recetario de Catalina María Kohanszky, con la cocina húngara de su madre y sus abuelas.",
+          ediciones("Cocina Húngara de Familia", [("Español", "", [("Kindle", "B0HRBC19RK"), ("Tapa blanda", "B0HRBG9587"), ("Tapa dura", "B0HQRNYZKK")])]),
+          '<a href="cocina-hungara-de-familia.html">Ver el libro por dentro</a>', titulo=False)
+    + f'<h3 class="subt">{len(RECIPES)} recetas del libro para cocinar gratis</h3><ul class="recl">{"".join(f"""<li><a href="{x["slug"]}.html">{x["name"]}</a></li>""" for x in RECIPES)}</ul>')
+
+home_body = f'''<section class="hero edh"><div class="wrap band">
+<h1>Editorial <b>SEAM</b> Horizon</h1>
+<p class="lede">Los libros que escribe nuestra familia, en {"cuatro" if CLASICOS_ON else "tres"} colecciones.</p>
+<h2 class="vh" id="libros">Nuestras colecciones</h2>
+<div class="cols">{"".join(col_card(n, c) for n, c in enumerate(COLECCIONES))}</div>
+</div></section>
+<div class="wrap cats"><p class="catn">Catálogo completo, con idiomas y formatos. Los botones de Kindle y papel abren Amazon.com.</p>
+{cat_emi}{cat_eq}{cat_cla}{cat_ck}</div>
+
+<section class="band somos"><div class="wrap intro">
+<div><h2>Somos SEAM: Stefanie, Emilia, Agustín y Matías</h2>
+<p class="lede">Las iniciales de nuestros nombres forman SEAM. En inglés, <em>seam</em> significa costura: el hilo que une. Cada libro está dedicado a alguien de la familia.</p>
+<p class="autl">Autores: <a href="matias-esteban-nemeth.html">Matías Esteban Nemeth</a> · <a href="catalina-maria-kohanszky.html">Catalina María Kohanszky</a></p>
+<div class="btns"><a class="btn" href="contacto.html">Escríbenos</a></div></div>
+<div class="famwrap"><img src="img/seam-familia.jpg" alt="Acuarela de la familia SEAM caminando de la mano" width="1100" height="1650" loading="lazy" data-ancho="(max-width:900px) 92vw, 560px">{fam_svg}</div>
+</div></section>
+
+<section class="band" style="background:#211e33;color:#f1eef6"><div class="wrap rights">
+<div><span class="eyebrow" style="color:#d9a3b3">Editoriales, productoras, prensa y colegios</span><h2 style="color:#fff">¿Quieres trabajar con nosotros?</h2>
+<p class="lede" style="color:#d8d4e2">Derechos de traducción y adaptación, entrevistas, colaboraciones y lecturas en colegios.</p></div>
+<div><div class="btns"><a class="btn solid" style="background:#fff;color:var(--ink);border-color:#fff" href="contacto.html">Ir a contacto</a><a class="btn" style="color:#fff" href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></div></div>
+</div></section>
+{faq_html(home_faqs)}'''
+home_ld = [ORG, MATIAS, CATALINA, faq_ld(home_faqs), {"@type": "ItemList", "@id": BASE + "/editorial.html#colecciones", "name": "Colecciones de Editorial SEAM Horizon", "numberOfItems": len(COLECCIONES),
+           "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": c[1], "url": f"{BASE}/{c[7]}"} for n, c in enumerate(COLECCIONES)]}]
+page("editorial.html", "seam", "Editorial SEAM Horizon: cuentos, novela y cocina húngara",
+     "Todos los libros de SEAM Horizon: infantiles ilustrados, la novela histórica El Equilibrista de Budapest y el recetario Cocina Húngara de Familia.",
+     home_body, home_ld + [crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html")])])
+
+# ======================================================================
 # SEAM HORIZON · FAMILY OFFICE (portada) Y REPRESENTACIONES COMERCIALES
 # ======================================================================
 MAILREP = "mailto:matias@seamhorizon.com?subject=Quiero%20que%20representen%20mi%20marca&body=Marca%3A%0AQu%C3%A9%20vendemos%3A%0AA%20qui%C3%A9n%20le%20vendemos%3A%0ASitio%20web%3A"
@@ -2357,7 +2383,7 @@ for _old in ["representaciones-comerciales.html", "todo-cables-materiales-electr
 <body><p><a href="cl/{_old}">Esta página se movió aquí.</a></p></body></html>
 ''')
 
-IMGS = {**{c["slug"] + ".html": [c["slug"] + ".jpg"] for c in CUENTOS}, **{r["slug"] + ".html": [r["img"]] for r in RECIPES}, "": ["las-amistades-de-emi-y-atin.jpg", "eq-portada.jpg", "ck-portada.jpg"], "editorial.html": ["seam-familia.jpg", "las-amistades-de-emi-y-atin.jpg", "eq-portada.jpg", "ck-portada.jpg"], CLA_ES: [x for x in [cla_portada("es")] if x], CLA_EN: [x for x in [cla_portada("en")] if x], "catalina-maria-kohanszky.html": ["ck-catalina-foto.jpg"], "leer-cuentos-en-voz-alta.html": ["familia-leyendo.jpg"], "las-amistades-de-emi-y-atin.html": ["las-amistades-de-emi-y-atin.jpg", "emi-ballena.jpg", "familia-leyendo.jpg"] + [c["slug"] + ".jpg" for c in CUENTOS], "cl/el-hipopotamo-carlos.html": ["carlos-portada.jpg", "carlos-mockup.jpg", "carlos-nota-prensa.jpg"], "el-equilibrista-de-budapest.html": ["eq-portada.jpg", "eq-lobo.jpg", "eq-hero.jpg", "eq-puente.jpg"], "cocina-hungara-de-familia.html": ["ck-portada.jpg", "ck-catalina.jpg", "ck-uborkasalata.jpg"], "receta-gulyas-goulash-hungaro.html": ["rec-gulyas.jpg"], "receta-langos-pan-frito-hungaro.html": ["rec-langos.jpg"], "receta-paprikas-csirke-pollo-a-la-paprika.html": ["rec-paprikas.jpg"]}
+IMGS = {**{c["slug"] + ".html": [c["slug"] + ".jpg"] for c in CUENTOS}, **{r["slug"] + ".html": [r["img"]] for r in RECIPES}, "": ["seam-familia.jpg", "rep/cables-detalle.jpg", "rep/edify-paneles.jpg"], "editorial.html": ["las-amistades-de-emi-y-atin.jpg", "eq-portada.jpg", *cla(["clasicos-es.jpg"], []), "ck-portada.jpg", "seam-familia.jpg"], CLA_ES: [x for x in [cla_portada("es")] if x], CLA_EN: [x for x in [cla_portada("en")] if x], "catalina-maria-kohanszky.html": ["ck-catalina-foto.jpg"], "leer-cuentos-en-voz-alta.html": ["familia-leyendo.jpg"], "las-amistades-de-emi-y-atin.html": ["las-amistades-de-emi-y-atin.jpg", "emi-ballena.jpg", "familia-leyendo.jpg"] + [c["slug"] + ".jpg" for c in CUENTOS], "cl/el-hipopotamo-carlos.html": ["carlos-mockup.jpg", "carlos-nota-prensa.jpg"], "el-equilibrista-de-budapest.html": ["eq-portada.jpg", "eq-hero.jpg", "eq-puente.jpg"], "cocina-hungara-de-familia.html": ["ck-portada.jpg", "ck-catalina-foto.jpg", "ck-uborkasalata.jpg"], "receta-gulyas-goulash-hungaro.html": ["rec-gulyas.jpg"], "receta-langos-pan-frito-hungaro.html": ["rec-langos.jpg"], "receta-paprikas-csirke-pollo-a-la-paprika.html": ["rec-paprikas.jpg"]}
 pages = [("", "1.0"), ("editorial.html", "0.95"), ("libros-infantiles.html", "0.9"), *cla([(CLA_ES, "0.95"), (CLA_EN, "0.95"), (CLG_ES, "0.7"), (CLG_EN, "0.7")], []), ("matias-esteban-nemeth.html", "0.6"), ("catalina-maria-kohanszky.html", "0.6"), ("leer-cuentos-en-voz-alta.html", "0.7"), ("cl/representaciones-comerciales.html", "0.85"), ("cl/todo-cables-materiales-electricos.html", "0.8"), ("cl/edify-energia-solar.html", "0.8"), ("las-amistades-de-emi-y-atin.html", "0.9"), ] + [(c["slug"] + ".html", "0.8") for c in CUENTOS] + [("cl/el-hipopotamo-carlos.html", "0.9"), ("cl/cuento-sobre-compartir-para-ninos.html", "0.8"), ("el-equilibrista-de-budapest.html", "0.9"), ("cocina-hungara-de-familia.html", "0.9"), ] + [(r["slug"] + ".html", "0.8") for r in RECIPES] + [("the-budapest-tightrope-walker.html", "0.8"), ("trabaja-con-nosotros.html", "0.6"), ("contacto.html", "0.6")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for p, pr in pages:
@@ -2365,7 +2391,10 @@ for p, pr in pages:
     for par in (("el-equilibrista-de-budapest.html", "the-budapest-tightrope-walker.html"), (CLA_ES, CLA_EN), (CLG_ES, CLG_EN)):
         if p in par:
             sm += f'<xhtml:link rel="alternate" hreflang="es" href="{BASE}/{par[0]}"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/{par[1]}"/>'
+    visible = open(os.path.join(OUT, p or "index.html")).read()
     for im in IMGS.get(p, []):
+        im = f"w/{im[:-4]}.webp" if im[:-4] + ".webp" in LIVIANAS else im
+        if f"img/{im}" not in visible: print("sitemap: imagen que no está en la página, se omite:", p or "index.html", im); continue
         sm += f"<image:image><image:loc>{BASE}/img/{im}</image:loc></image:image>"
     sm += "</url>\n"
 open(f"{OUT}/sitemap.xml", "w").write(sm + "</urlset>\n")

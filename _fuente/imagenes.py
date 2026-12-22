@@ -7,6 +7,8 @@ from PIL import Image
 RAIZ = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 IMG = os.path.join(RAIZ, "img")
 CALIDAD, ANCHOS = 80, (360, 640)
+# Portadas que además salen en miniatura en editorial.html
+MINIATURAS = {"el-unicornio-blanco", "la-escuela-de-los-animales-amigos", "el-dia-que-conocimos-a-bunny", "emi-la-reina-de-los-mares", "emi-viaja-al-futuro", "emi-de-crucero", "ecosh-viaja-a-saturno", "el-dia-que-atin-se-convirtio-en-ecosh", "las-amistades-de-emi-y-atin", "eq-portada", "clasicos-es", "ck-portada", "carlos-portada"}
 out = {}
 antes = despues = 0
 for sub in ("", "prev", "rep"):
@@ -21,7 +23,7 @@ for sub in ("", "prev", "rep"):
         if os.path.getsize(dst) >= os.path.getsize(src):   # no conviene: se queda el JPG
             os.remove(dst); continue
         anchos = [im.width]
-        for a in ANCHOS:
+        for a in ((240,) if nombre in MINIATURAS else ()) + ANCHOS:
             if a < im.width * .85:
                 im.resize((a, round(im.height * a / im.width)), Image.LANCZOS).save(dst[:-5] + f"-{a}.webp", quality=CALIDAD, method=6)
                 anchos.append(a)
