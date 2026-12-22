@@ -171,18 +171,23 @@ def faq_ld(f):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in f]}
 def crumbs(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
+# Interruptor de los 10 clásicos (Matías, 22-12-2026: "Publicar, clásicos después"). Pasar a True cuando estén las portadas,
+# los créditos y el índice comparado con el Kindle: vuelven solos las dos fichas, el menú, el sitemap y todas las menciones.
+CLASICOS_ON = False
+def cla(si, no=""): return si if CLASICOS_ON else no
+
 def faq_html(f, title="Preguntas frecuentes"):
     return f'<section class="band"><div class="wrap faq"><h2>{title}</h2>' + "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in f) + "</div></section>"
 
-TABS = [("seam", "Editorial", "editorial.html", None), ("inf", "Infantiles", "libros-infantiles.html", "Cuentos y clásicos"),
+TABS = [("seam", "Editorial", "editorial.html", None), ("inf", "Infantiles", "libros-infantiles.html", cla("Cuentos y clásicos", "Cuentos en acuarela")),
         ("eq", "Novela histórica", "el-equilibrista-de-budapest.html", "El Equilibrista"), ("ck", "Cocina", "cocina-hungara-de-familia.html", "Recetas húngaras"),
         ("rep", "Representaciones", "cl/representaciones-comerciales.html", None),
         ("trabajo", "Trabaja con nosotros", "trabaja-con-nosotros.html", None), ("contacto", "Contacto", "contacto.html", None)]
 TABS_EN = {"Editorial": "Publishing", "Infantiles": "Children's books", "Novela histórica": "Historical fiction", "Cocina": "Cookbook",
            "Representaciones": "Our brands", "Trabaja con nosotros": "Work with us", "Contacto": "Contact",
-           "Cuentos y clásicos": "Illustrated classics", "El Equilibrista": "WWII spy saga", "Recetas húngaras": "In Spanish"}
+           "Cuentos y clásicos": "Illustrated classics", "Cuentos en acuarela": "In Spanish", "El Equilibrista": "WWII spy saga", "Recetas húngaras": "In Spanish"}
 # En las páginas en inglés, las pestañas llevan a la ficha en inglés cuando existe
-TABS_EN_URL = {"inf": "illustrated-classics-for-young-readers.html", "eq": "the-budapest-tightrope-walker.html"}
+TABS_EN_URL = {"inf": cla("illustrated-classics-for-young-readers.html", "libros-infantiles.html"), "eq": "the-budapest-tightrope-walker.html"}
 # Pestaña que queda marcada según la página
 SECCION = {"en": "eq", "emi": "inf", "cla": "inf", "claen": "inf", "leer": "inf"}
 
@@ -245,11 +250,12 @@ def footer(lang="es", simple=False):
         return '''<footer class="foot simple"><div class="wrap sfoot"><img class="flogo" src="img/seam-horizon-logo-claro.png" alt="SEAM Horizon" width="440" height="173" loading="lazy">
 <nav aria-label="Pie de página"><a href="contacto.html">Contáctanos</a><a href="trabaja-con-nosotros.html">Trabaja con nosotros</a><a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></nav>
 <span class="cp">© 2026 SEAM Horizon SpA</span></div></footer>'''
+    cla_pie = cla(f'<li><a href="{"clasicos-ilustrados-para-ninos.html" if es else "illustrated-classics-for-young-readers.html"}">{"10 cuentos clásicos ilustrados" if es else "10 Illustrated Classics"}</a></li>')
     return f'''<footer class="foot"><div class="wrap cols">
 <div><img class="flogo" src="img/seam-horizon-logo-claro.png" alt="SEAM Horizon" width="440" height="173" loading="lazy">
 <p>{"SEAM son Stefanie, Emilia, Agustín y Matías. Editorial y representaciones comerciales." if es else "SEAM stands for Stefanie, Emilia, Agustín and Matías. A family office with two divisions: publishing and brand representation."}</p></div>
 <div><h2>SEAM Horizon</h2><ul><li><a href="index.html">Inicio</a></li><li><a href="editorial.html">{"Editorial" if es else "Publishing"}</a></li><li><a href="matias-esteban-nemeth.html">Matías Esteban Nemeth</a></li><li><a href="catalina-maria-kohanszky.html">Catalina María Kohanszky</a></li><li><a href="cl/representaciones-comerciales.html">{"Representaciones comerciales" if es else "Brand representation"}</a></li><li><a href="cl/todo-cables-materiales-electricos.html">Todo Cables</a></li><li><a href="cl/edify-energia-solar.html">{"Edify, energía solar" if es else "Edify, solar energy"}</a></li></ul></div>
-<div><h2>{"Libros" if es else "Books"}</h2><ul><li><a href="libros-infantiles.html">{"Libros infantiles" if es else "Children's books (in Spanish)"}</a></li><li><a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a></li><li><a href="{"clasicos-ilustrados-para-ninos.html" if es else "illustrated-classics-for-young-readers.html"}">{"10 cuentos clásicos ilustrados" if es else "10 Illustrated Classics"}</a></li><li><a href="cl/el-hipopotamo-carlos.html">El hipopótamo Carlos</a></li><li><a href="el-equilibrista-de-budapest.html">El Equilibrista de Budapest</a></li><li><a href="the-budapest-tightrope-walker.html">{"El Equilibrista en inglés" if es else "The Budapest Tightrope Walker"}</a></li><li><a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a></li></ul></div>
+<div><h2>{"Libros" if es else "Books"}</h2><ul><li><a href="libros-infantiles.html">{"Libros infantiles" if es else "Children's books (in Spanish)"}</a></li><li><a href="las-amistades-de-emi-y-atin.html">Las Amistades de Emi y Atín</a></li>{cla_pie}<li><a href="cl/el-hipopotamo-carlos.html">El hipopótamo Carlos</a></li><li><a href="el-equilibrista-de-budapest.html">El Equilibrista de Budapest</a></li><li><a href="the-budapest-tightrope-walker.html">{"El Equilibrista en inglés" if es else "The Budapest Tightrope Walker"}</a></li><li><a href="cocina-hungara-de-familia.html">Cocina Húngara de Familia</a></li></ul></div>
 <div><h2>{"Contacto" if es else "Contact"}</h2><ul><li><a href="contacto.html#marcas">{"Representación de marcas" if es else "Brand representation"}</a></li><li><a href="contacto.html#derechos">{"Editoriales y derechos" if es else "Publishers and rights"}</a></li><li><a href="contacto.html#prensa">{"Prensa y publicistas" if es else "Press"}</a></li><li><a href="contacto.html#colegios">{"Librerías y colegios" if es else "Bookstores and schools"}</a></li><li><a href="trabaja-con-nosotros.html">{"Trabaja con nosotros" if es else "Work with us"}</a></li><li><a href="mailto:matias@seamhorizon.com">matias@seamhorizon.com</a></li></ul></div>
 <div><h2>Instagram</h2><ul><li><a href="{IG['emi']}" rel="me">@lasamistadesdeemiyatin</a></li><li><a href="{IG['eq']}" rel="me">@elequilibristadebudapest</a></li><li><a href="{IG['cocina']}" rel="me">@cocinahungara</a></li></ul></div>
 </div><div class="wrap legal">© 2026 SEAM Horizon SpA · {"Los libros de SEAM los vende Amazon: el precio y la disponibilidad se ven allá. Kindle Unlimited es una suscripción de Amazon." if es else "SEAM books are sold by Amazon: price and availability are shown there. Kindle Unlimited is an Amazon subscription."}</div></footer>'''
@@ -448,6 +454,7 @@ def cla_portada(lang):
     f = f"clasicos-{lang}.jpg"
     return f if os.path.exists(os.path.join(OUT, "img", f)) else None
 def cla_card(lang="es", **k):
+    if not CLASICOS_ON: return ""
     p, es = cla_portada(lang), lang == "es"
     t = "10 cuentos clásicos ilustrados para niños" if es else "10 Illustrated Classics for Young Readers"
     return bk("clasicos-ilustrados-para-ninos.html" if es else "illustrated-classics-for-young-readers.html", p or "familia-leyendo.jpg", *((600, 900) if p else (900, 1125)),
@@ -545,9 +552,10 @@ def en_block(con_novela=True, hid="en-ingles"):
     for en_t, t, age, k, p in EN_CUENTOS:
         li.append(f'<li><div><b lang="en">{E(en_t)}</b><span>{E(t)} · cuento · {age}</span></div>'
                   f'<div class="btns"><a class="btn" href="{AMZ}{k}">Kindle</a><a class="btn" href="{AMZ}{p}">Tapa blanda</a></div></li>')
-    if con_novela:
+    if con_novela and CLASICOS_ON:
         li.insert(0, '<li><div><b lang="en">10 Illustrated Classics for Young Readers</b><span>10 cuentos clásicos ilustrados para niños · 5 a 8 años</span></div>'
                   f'<div class="btns"><a class="btn" href="{AMZ}B0HTMHBY6T">Kindle</a><a class="btn" href="illustrated-classics-for-young-readers.html">Ver la página</a></div></li>')
+    if con_novela:
         li.append('<li><div><b lang="en">The Budapest Tightrope Walker</b><span>El Equilibrista de Budapest · novela · edición integral</span></div>'
                   f'<div class="btns"><a class="btn" href="{AMZ}B0H54KXNSQ">Kindle</a><a class="btn" href="the-budapest-tightrope-walker.html">Ver la página</a></div></li>')
     n = len(li)
@@ -572,7 +580,7 @@ LEO = "https://leolibros.cl/products/el-hipopotamo-carlos-9789564066844"
 
 home_faqs = [
     ("¿Qué significa SEAM?", "SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías, la familia detrás de la editorial. En inglés, seam significa costura o unión: el hilo que los une. Horizon es hacia donde avanzan juntos."),
-    ("¿Qué libros publica SEAM Horizon?", "Publica libros infantiles (Las Amistades de Emi y Atín y 10 cuentos clásicos ilustrados para niños), la saga de espionaje histórico El Equilibrista de Budapest y el recetario Cocina Húngara de Familia."),
+    ("¿Qué libros publica SEAM Horizon?", "Publica libros infantiles (Las Amistades de Emi y Atín" + cla(" y 10 cuentos clásicos ilustrados para niños") + "), la saga de espionaje histórico El Equilibrista de Budapest y el recetario Cocina Húngara de Familia."),
     ("¿Dónde se compran?", "Los libros de SEAM, en Amazon, en eBook para Kindle y en papel. El hipopótamo Carlos, el primer cuento de Emi y Atín, es una edición exclusiva de Editorial Trayecto: se compra en su sitio y en librerías de Chile como Antártica, Buscalibre y Trayecto Bookstore, no en Amazon."),
     ("¿Se pueden leer con Kindle Unlimited?", "Sí. Kindle Unlimited es una suscripción mensual de Amazon. Los eBooks en español de Emi y Atín, El Equilibrista de Budapest y Cocina Húngara de Familia están incluidos en ella."),
     ("¿Cómo contacto a la editorial?", "Escribiendo a matias@seamhorizon.com o desde la página de contacto. Atendemos a editoriales, productoras, prensa, publicistas, librerías y colegios."),
@@ -1398,7 +1406,7 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <p>Los cuentos nacieron como historias para hacerlos dormir. Matías las inventaba en la noche, las grababa y después las pasaba a papel. Fue Stefanie la que lo empujó a mandar uno a una editorial: así salió El hipopótamo Carlos, con Editorial Trayecto.</p>
 <p>Emilia es la E y Agustín la A de <a href="index.html">SEAM</a>.</p></div>
 </div></section>
-<section class="band"><div class="wrap">{compra([("22 cuentos, Kindle", "Español", "B0HH9DDPD8"), ("22 cuentos, tapa dura", "Español", "B0HSXB8J1L")], titulo="Dónde comprar el libro de los 22", nota='<p>Para un cuento suelto, entra a <a href="#cuentos">su ficha</a>: ahí está cada formato. ¿Buscas clásicos? Mira <a href="clasicos-ilustrados-para-ninos.html">10 cuentos clásicos ilustrados para niños</a>.</p>')}</div></section>
+<section class="band"><div class="wrap">{compra([("22 cuentos, Kindle", "Español", "B0HH9DDPD8"), ("22 cuentos, tapa dura", "Español", "B0HSXB8J1L")], titulo="Dónde comprar el libro de los 22", nota='<p>Para un cuento suelto, entra a <a href="#cuentos">su ficha</a>: ahí está cada formato.' + cla(' ¿Buscas clásicos? Mira <a href="clasicos-ilustrados-para-ninos.html">10 cuentos clásicos ilustrados para niños</a>.') + '</p>')}</div></section>
 {faq_html(emi_faqs)}'''
 
 page("las-amistades-de-emi-y-atin.html", "emi", "Las Amistades de Emi y Atín: cuentos infantiles de animales",
@@ -1839,7 +1847,7 @@ cla_body = f'''<section class="band wc"><div class="wrap cf clah">
 {bk("cl/el-hipopotamo-carlos.html", "carlos-portada.jpg", 841, 700, "Portada de El hipopótamo Carlos", "El hipopótamo Carlos", "Un cuento sobre el egoísmo, de Editorial Trayecto", "En librerías de Chile")}
 </div></div></section>
 {faq_html(cla_faqs)}'''
-page(CLA_ES, "cla", "10 cuentos clásicos ilustrados para niños de 5 a 8 años",
+if CLASICOS_ON: page(CLA_ES, "cla", "10 cuentos clásicos ilustrados para niños de 5 a 8 años",
      "Oz, Alicia, El libro de la selva, Mujercitas y seis clásicos más en versiones breves para leer en voz alta. Mira el índice completo. Kindle en español.",
      cla_body, [ORG, cla_ld("es"), crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Libros infantiles", "/libros-infantiles.html"), ("10 cuentos clásicos ilustrados para niños", "/" + CLA_ES)]), faq_ld(cla_faqs)],
      alternates={"es": CLA_ES, "en": CLA_EN}, og="img/" + (cla_portada("es") or "familia-leyendo.jpg"), ogtype="book")
@@ -1880,7 +1888,7 @@ claen_body = f'''<section class="band wc"><div class="wrap cf clah">
 <li><b>Ecosh Travels to Saturn</b><span>Picture book from the Emi and Atín series, ages 4 to 8</span><span class="btns"><a class="btn" href="{AMZ}B0HTKKH167">Kindle</a><a class="btn" href="{AMZ}B0HVZX1292">Paperback</a></span></li>
 <li><b>The Budapest Tightrope Walker</b><span>For adults. A WWII spy thriller and alternate history</span><span class="btns"><a class="btn" href="the-budapest-tightrope-walker.html">See the book</a></span></li></ul></div></section>
 {faq_html(claen_faqs, "Frequently asked questions")}'''
-page(CLA_EN, "claen", "10 Illustrated Classics for Young Readers, Ages 5 to 8",
+if CLASICOS_ON: page(CLA_EN, "claen", "10 Illustrated Classics for Young Readers, Ages 5 to 8",
      "Oz, Alice, The Jungle Book, Little Women and six more classics in short retellings to read aloud. See the full contents list. Kindle edition in English.",
      claen_body, [ORG, cla_ld("en"), crumbs([("SEAM Horizon", "/"), ("10 Illustrated Classics for Young Readers", "/" + CLA_EN)]), faq_ld(claen_faqs)], lang="en",
      alternates={"es": CLA_ES, "en": CLA_EN}, og="img/" + (cla_portada("en") or "familia-leyendo.jpg"), ogtype="book")
@@ -1888,16 +1896,17 @@ page(CLA_EN, "claen", "10 Illustrated Classics for Young Readers, Ages 5 to 8",
 # ======================================================================
 # LIBROS INFANTILES (sección)
 # ======================================================================
-inf_faqs = [
+inf_faqs = cla([
     ("¿Qué diferencia hay entre Emi y Atín y los 10 clásicos?", "Emi y Atín son cuentos originales de Matías Esteban Nemeth. Los 10 clásicos son adaptaciones breves de obras conocidas, como Alicia en el país de las maravillas."),
-    ("¿Cuáles están en inglés?", "Hay tres libros infantiles en inglés: 10 Illustrated Classics for Young Readers, The Animal Friends' School y Ecosh Travels to Saturn."),
+], []) + [
+    ("¿Cuáles están en inglés?", cla("Hay tres libros infantiles en inglés: 10 Illustrated Classics for Young Readers, ", "Dos cuentos de Emi y Atín: ") + "The Animal Friends' School y Ecosh Travels to Saturn."),
     ("¿Cuál se compra en librerías de Chile?", "El hipopótamo Carlos, de Editorial Trayecto. Los demás se compran en Amazon."),
-    ("¿Qué elegir para un niño de 3 años?", "El día que conocimos a Bunny y El día que Atín se convirtió en Ecosh están recomendados desde los 3 años. Los clásicos son para 5 a 8."),
+    ("¿Qué elegir para un niño de 3 años?", "El día que conocimos a Bunny y El día que Atín se convirtió en Ecosh están recomendados desde los 3 años." + cla(" Los clásicos son para 5 a 8.")),
 ]
 def _fila(t, u, q, ed, idi, fmt, ti): return f'<tr><th scope="row"><a href="{u}">{t}</a></th><td data-l="Qué es">{q}</td><td data-l="Edad">{ed}</td><td data-l="Idioma">{idi}</td><td data-l="Formato">{fmt}</td><td data-l="Dónde">{ti}</td></tr>'
 inf_body = f'''<section class="band wc"><div class="wrap"><nav class="bc" aria-label="Ruta"><a href="editorial.html">Editorial</a> · Libros infantiles</nav>
 <h1 class="h1m">Libros infantiles ilustrados</h1>
-<p class="lede">Cuentos en acuarela para leer en voz alta con niños de 3 a 8 años. Hay historias originales, clásicos en versión breve y un cuento chileno sobre el egoísmo.</p>
+<p class="lede">Cuentos en acuarela para leer en voz alta con niños de 3 a 8 años. Hay {cla("historias originales, clásicos en versión breve", "22 historias de Emi y Atín")} y un cuento chileno sobre el egoísmo.</p>
 <div class="bks">
 {bk("las-amistades-de-emi-y-atin.html", "las-amistades-de-emi-y-atin.jpg", 480, 720, "Portada de Las Amistades de Emi y Atín: Emi y Atín leen en un prado junto a un conejo", "Las Amistades de Emi y Atín", "22 cuentos originales de dos hermanos y sus amigos animales", "3 a 8 años · Amazon", prio=True)}
 {cla_card("es", prio=True)}
@@ -1908,7 +1917,7 @@ inf_body = f'''<section class="band wc"><div class="wrap"><nav class="bc" aria-l
 <div class="compra"><table class="cmp"><thead><tr><th scope="col">Libro</th><th scope="col">Qué es</th><th scope="col">Edad</th><th scope="col">Idioma</th><th scope="col">Formato</th><th scope="col">Dónde</th></tr></thead><tbody>
 {_fila("Las Amistades de Emi y Atín", "las-amistades-de-emi-y-atin.html", "Los 22 cuentos de la serie en un libro", "3 a 8", "Español", "Kindle y tapa dura", "Amazon.com")}
 {_fila("Cuentos sueltos de Emi y Atín", "las-amistades-de-emi-y-atin.html#cuentos", f"{len(CUENTOS)} cuentos por separado", "Según el cuento", "Español, dos también en inglés", "Kindle y algunos en tapa blanda", "Amazon.com")}
-{_fila("10 cuentos clásicos ilustrados", CLA_ES, "Diez adaptaciones breves", "5 a 8", "Español e inglés, en ediciones separadas", "Kindle", "Amazon.com")}
+{cla(_fila("10 cuentos clásicos ilustrados", CLA_ES, "Diez adaptaciones breves", "5 a 8", "Español e inglés, en ediciones separadas", "Kindle", "Amazon.com"))}
 {_fila("El hipopótamo Carlos", "cl/el-hipopotamo-carlos.html", "Un cuento sobre el egoísmo y compartir", "Primeros años", "Español", "Impreso", f"{len(STORES)} librerías de Chile")}
 </tbody></table></div></div></section>
 
@@ -1916,9 +1925,10 @@ inf_body = f'''<section class="band wc"><div class="wrap"><nav class="bc" aria-l
 <p style="margin-top:18px"><a href="leer-cuentos-en-voz-alta.html">Guía para leer en voz alta en familia</a> · <a href="cl/cuento-sobre-compartir-para-ninos.html">Guía gratis para profes con El hipopótamo Carlos</a></p></div></section>
 {faq_html(inf_faqs)}'''
 page("libros-infantiles.html", "inf", "Libros infantiles ilustrados para niños de 3 a 8 años",
-     "Compara los libros infantiles de SEAM Horizon: los cuentos de Emi y Atín, 10 clásicos en versión breve y El hipopótamo Carlos. Edad, idioma y dónde comprar.",
+     cla("Compara los libros infantiles de SEAM Horizon: los cuentos de Emi y Atín, 10 clásicos en versión breve y El hipopótamo Carlos. Edad, idioma y dónde comprar.",
+         "Compara los libros infantiles de SEAM Horizon: Las Amistades de Emi y Atín, sus cuentos sueltos y El hipopótamo Carlos. Edad, idioma y dónde comprar."),
      inf_body, [ORG, {"@type": "CollectionPage", "@id": BASE + "/libros-infantiles.html", "url": BASE + "/libros-infantiles.html", "name": "Libros infantiles ilustrados", "inLanguage": "es",
-                      "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "url": f"{BASE}/{u}"} for i, (n, u) in enumerate([("Las Amistades de Emi y Atín", "las-amistades-de-emi-y-atin.html"), ("10 cuentos clásicos ilustrados para niños", CLA_ES), ("El hipopótamo Carlos", "cl/el-hipopotamo-carlos.html")], 1)]}},
+                      "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "url": f"{BASE}/{u}"} for i, (n, u) in enumerate([("Las Amistades de Emi y Atín", "las-amistades-de-emi-y-atin.html"), *cla([("10 cuentos clásicos ilustrados para niños", CLA_ES)], []), ("El hipopótamo Carlos", "cl/el-hipopotamo-carlos.html")], 1)]}},
                 crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Libros infantiles", "/libros-infantiles.html")]), faq_ld(inf_faqs)],
      og="img/las-amistades-de-emi-y-atin.jpg")
 
@@ -1932,9 +1942,10 @@ leer_faqs = [
 ]
 _preg = "".join(f'<li><a href="{c["slug"]}.html">{E(c["t"])}</a> <small>{c["age"]}</small><span>{E(c["pregunta"][:1].upper() + c["pregunta"][1:] if not c["pregunta"].startswith("¿") else "¿" + c["pregunta"][1:2].upper() + c["pregunta"][2:])}</span></li>' for c in sorted(CUENTOS, key=lambda c: c["amin"]))
 _pregc = "".join(f'<li><b>{E(c[0])}</b><span>{E(c[6])}</span></li>' for c in CLASICOS)
+_pregcla = cla(f'<div><h2>Preguntas para los 10 clásicos</h2><ul class="pregs">{_pregc}</ul><p><a href="{CLA_ES}">Ver el libro de los 10 clásicos →</a></p></div>')
 leer_body = f'''<section class="band wc"><div class="wrap leer"><div><nav class="bc" aria-label="Ruta"><a href="libros-infantiles.html">Libros infantiles</a> · Guía de lectura</nav>
 <h1 class="h1m">Cómo leer cuentos en voz alta con niños de 3 a 8 años</h1>
-<p class="lede">Elige un cuento corto, mira los dibujos antes de empezar, lee sin apuro y termina con una sola pregunta. Aquí va cada paso, con preguntas listas para {len(CUENTOS)} cuentos y 10 clásicos.</p></div>
+<p class="lede">Elige un cuento corto, mira los dibujos antes de empezar, lee sin apuro y termina con una sola pregunta. Aquí va cada paso, con preguntas listas para {len(CUENTOS)} cuentos{cla(" y 10 clásicos")}.</p></div>
 <img src="img/familia-leyendo.jpg" alt="Acuarela de Matías, Stefanie, Emilia y Agustín leyendo juntos un libro de animales" width="900" height="1125"></div></section>
 <section class="band"><div class="wrap"><h2>Paso a paso</h2><ol class="pasos">
 <li><b>Deja que elija.</b> Ofrece dos o tres títulos, no toda la repisa.</li>
@@ -1945,13 +1956,13 @@ leer_body = f'''<section class="band wc"><div class="wrap leer"><div><nav class=
 <li><b>Termina con una pregunta abierta.</b> No busques la moraleja ni corrijas la respuesta.</li></ol></div></section>
 <section class="band wc"><div class="wrap"><h2>Qué cambia con la edad</h2><div class="cla2">
 <div><h3>De 3 a 5 años</h3><ul class="lim"><li>Cuentos con pocos personajes y muchos dibujos.</li><li>Que nombre animales, colores y ruidos.</li><li>Está bien contar la página con tus palabras y no leer todo el texto.</li></ul></div>
-<div><h3>De 5 a 8 años</h3><ul class="lim"><li>Historias con un problema que resolver.</li><li>Que lea una frase o un personaje completo.</li><li>Las versiones breves de clásicos sirven para conocer a los personajes antes de la novela.</li></ul></div></div></div></section>
-<section class="band" id="preguntas"><div class="wrap cla2"><div><h2>Preguntas para los cuentos de Emi y Atín</h2><ul class="pregs">{_preg}</ul></div>
-<div><h2>Preguntas para los 10 clásicos</h2><ul class="pregs">{_pregc}</ul><p><a href="{CLA_ES}">Ver el libro de los 10 clásicos →</a></p></div></div></section>
+<div><h3>De 5 a 8 años</h3><ul class="lim"><li>Historias con un problema que resolver.</li><li>Que lea una frase o un personaje completo.</li>{cla("<li>Las versiones breves de clásicos sirven para conocer a los personajes antes de la novela.</li>")}</ul></div></div></div></section>
+<section class="band" id="preguntas"><div class="wrap{cla(" cla2")}"><div><h2>Preguntas para los cuentos de Emi y Atín</h2><ul class="pregs">{_preg}</ul></div>
+{_pregcla}</div></section>
 <section class="band wc"><div class="wrap"><h2>Para la sala de clases</h2><p>Si trabajas con un curso, la <a href="cl/cuento-sobre-compartir-para-ninos.html">guía gratis de El hipopótamo Carlos</a> trae preguntas y tres actividades sobre compartir. El libro es una edición de Editorial Trayecto.</p></div></section>
 {faq_html(leer_faqs)}'''
 page("leer-cuentos-en-voz-alta.html", "leer", "Cómo leer cuentos en voz alta a niños de 3 a 8 años",
-     "Guía corta para familias: seis pasos, qué cambia con la edad y preguntas listas para conversar después de 8 cuentos y 10 clásicos infantiles.",
+     "Guía corta para familias: seis pasos, qué cambia con la edad y preguntas listas para conversar después de " + cla("8 cuentos y 10 clásicos infantiles.", "8 cuentos de Emi y Atín."),
      leer_body, [ORG, MATIAS, {"@type": "Article", "@id": BASE + "/leer-cuentos-en-voz-alta.html#guia", "headline": "Cómo leer cuentos en voz alta con niños de 3 a 8 años", "inLanguage": "es", "datePublished": "2026-12-22",
                          "author": {"@id": BASE + "/#seam"}, "publisher": {"@id": BASE + "/#seam"}, "image": BASE + "/img/familia-leyendo.jpg", "mainEntityOfPage": BASE + "/leer-cuentos-en-voz-alta.html"},
                  crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Libros infantiles", "/libros-infantiles.html"), ("Leer cuentos en voz alta", "/leer-cuentos-en-voz-alta.html")]), faq_ld(leer_faqs)],
@@ -2260,7 +2271,7 @@ for _old in ["representaciones-comerciales.html", "todo-cables-materiales-electr
 ''')
 
 IMGS = {**{c["slug"] + ".html": [c["slug"] + ".jpg"] for c in CUENTOS}, **{r["slug"] + ".html": [r["img"]] for r in RECIPES}, "": ["las-amistades-de-emi-y-atin.jpg", "eq-portada.jpg", "ck-portada.jpg"], "editorial.html": ["seam-familia.jpg", "las-amistades-de-emi-y-atin.jpg", "eq-portada.jpg", "ck-portada.jpg"], CLA_ES: [x for x in [cla_portada("es")] if x], CLA_EN: [x for x in [cla_portada("en")] if x], "catalina-maria-kohanszky.html": ["ck-catalina-foto.jpg"], "leer-cuentos-en-voz-alta.html": ["familia-leyendo.jpg"], "las-amistades-de-emi-y-atin.html": ["las-amistades-de-emi-y-atin.jpg", "emi-ballena.jpg", "familia-leyendo.jpg"] + [c["slug"] + ".jpg" for c in CUENTOS], "cl/el-hipopotamo-carlos.html": ["carlos-portada.jpg", "carlos-mockup.jpg", "carlos-nota-prensa.jpg"], "el-equilibrista-de-budapest.html": ["eq-portada.jpg", "eq-lobo.jpg", "eq-hero.jpg", "eq-puente.jpg"], "cocina-hungara-de-familia.html": ["ck-portada.jpg", "ck-catalina.jpg", "ck-uborkasalata.jpg"], "receta-gulyas-goulash-hungaro.html": ["rec-gulyas.jpg"], "receta-langos-pan-frito-hungaro.html": ["rec-langos.jpg"], "receta-paprikas-csirke-pollo-a-la-paprika.html": ["rec-paprikas.jpg"]}
-pages = [("", "1.0"), ("editorial.html", "0.95"), ("libros-infantiles.html", "0.9"), (CLA_ES, "0.9"), (CLA_EN, "0.9"), ("matias-esteban-nemeth.html", "0.6"), ("catalina-maria-kohanszky.html", "0.6"), ("leer-cuentos-en-voz-alta.html", "0.7"), ("cl/representaciones-comerciales.html", "0.85"), ("cl/todo-cables-materiales-electricos.html", "0.8"), ("cl/edify-energia-solar.html", "0.8"), ("las-amistades-de-emi-y-atin.html", "0.9"), ] + [(c["slug"] + ".html", "0.8") for c in CUENTOS] + [("cl/el-hipopotamo-carlos.html", "0.9"), ("cl/cuento-sobre-compartir-para-ninos.html", "0.8"), ("el-equilibrista-de-budapest.html", "0.9"), ("cocina-hungara-de-familia.html", "0.9"), ] + [(r["slug"] + ".html", "0.8") for r in RECIPES] + [("the-budapest-tightrope-walker.html", "0.8"), ("trabaja-con-nosotros.html", "0.6"), ("contacto.html", "0.6")]
+pages = [("", "1.0"), ("editorial.html", "0.95"), ("libros-infantiles.html", "0.9"), *cla([(CLA_ES, "0.9"), (CLA_EN, "0.9")], []), ("matias-esteban-nemeth.html", "0.6"), ("catalina-maria-kohanszky.html", "0.6"), ("leer-cuentos-en-voz-alta.html", "0.7"), ("cl/representaciones-comerciales.html", "0.85"), ("cl/todo-cables-materiales-electricos.html", "0.8"), ("cl/edify-energia-solar.html", "0.8"), ("las-amistades-de-emi-y-atin.html", "0.9"), ] + [(c["slug"] + ".html", "0.8") for c in CUENTOS] + [("cl/el-hipopotamo-carlos.html", "0.9"), ("cl/cuento-sobre-compartir-para-ninos.html", "0.8"), ("el-equilibrista-de-budapest.html", "0.9"), ("cocina-hungara-de-familia.html", "0.9"), ] + [(r["slug"] + ".html", "0.8") for r in RECIPES] + [("the-budapest-tightrope-walker.html", "0.8"), ("trabaja-con-nosotros.html", "0.6"), ("contacto.html", "0.6")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for p, pr in pages:
     sm += f"  <url><loc>{BASE}/{p}</loc><lastmod>{lastmod(p or 'index.html')}</lastmod><priority>{pr}</priority>"
@@ -2278,6 +2289,9 @@ ROBOTS_ENTRENAMIENTO = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Exte
 open(f"{OUT}/robots.txt", "w").write("# Buscadores y busqueda con IA\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ROBOTS_BUSQUEDA)
     + "# Entrenamiento de modelos\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ROBOTS_ENTRENAMIENTO) + f"Sitemap: {BASE}/sitemap.xml\n")
 open(f"{OUT}/CNAME", "w").write("seamhorizon.com\n")
+cla_llms = cla(f'''- [10 cuentos clásicos ilustrados para niños]({BASE}/{CLA_ES}): diez adaptaciones breves para leer en voz alta, 5 a 8 años, con acuarelas. No son las novelas íntegras; algunas cuentan un episodio. Kindle en español (B0HX4W1P8J). Incluye: {"; ".join(f"{c[0]}, de {c[2]}" for c in CLASICOS)}.
+- [10 Illustrated Classics for Young Readers]({BASE}/{CLA_EN}): the English edition, short retellings to read aloud, ages 5 to 8. Kindle (B0HTMHBY6T). Includes: {"; ".join(f"{c[1]}, by {c[2]}" for c in CLASICOS)}.
+''')
 open(f"{OUT}/llms.txt", "w").write(f'''# SEAM Horizon
 
 > SEAM Horizon SpA es el family office de la familia Nemeth (Stefanie, Emilia, Agustín y Matías), con dos divisiones: Editorial SEAM Horizon y Representaciones Comerciales.
@@ -2291,13 +2305,11 @@ open(f"{OUT}/llms.txt", "w").write(f'''# SEAM Horizon
 
 ## Editorial
 
-> Editorial familiar. SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías; en inglés, seam significa costura o unión. Colecciones: "10 cuentos clásicos ilustrados para niños" (adaptaciones breves, 5 a 8 años, ediciones en español e inglés), "Las Amistades de Emi y Atín" (cuentos de Matías Esteban Nemeth, 3 a 8 años), "El Equilibrista de Budapest" (novela de Matías Esteban Nemeth, español e inglés) y "Cocina Húngara de Familia" (recetario de Catalina Kohanszky). Contacto: matias@seamhorizon.com.
+> Editorial familiar. SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías; en inglés, seam significa costura o unión. Colecciones: {cla('"10 cuentos clásicos ilustrados para niños" (adaptaciones breves, 5 a 8 años, ediciones en español e inglés), ')}"Las Amistades de Emi y Atín" (cuentos de Matías Esteban Nemeth, 3 a 8 años), "El Equilibrista de Budapest" (novela de Matías Esteban Nemeth, español e inglés) y "Cocina Húngara de Familia" (recetario de Catalina Kohanszky). Contacto: matias@seamhorizon.com.
 
 ## Libros
 - [Libros infantiles]({BASE}/libros-infantiles.html): comparación por edad, idioma, formato y tienda.
-- [10 cuentos clásicos ilustrados para niños]({BASE}/{CLA_ES}): diez adaptaciones breves para leer en voz alta, 5 a 8 años, con acuarelas. No son las novelas íntegras; algunas cuentan un episodio. Kindle en español (B0HX4W1P8J). Incluye: {"; ".join(f"{c[0]}, de {c[2]}" for c in CLASICOS)}.
-- [10 Illustrated Classics for Young Readers]({BASE}/{CLA_EN}): the English edition, short retellings to read aloud, ages 5 to 8. Kindle (B0HTMHBY6T). Includes: {"; ".join(f"{c[1]}, by {c[2]}" for c in CLASICOS)}.
-- [Cómo leer cuentos en voz alta]({BASE}/leer-cuentos-en-voz-alta.html): guía para familias con preguntas por cuento.
+{cla_llms}- [Cómo leer cuentos en voz alta]({BASE}/leer-cuentos-en-voz-alta.html): guía para familias con preguntas por cuento.
 - Autores: [Matías Esteban Nemeth]({BASE}/matias-esteban-nemeth.html) y [Catalina María Kohanszky]({BASE}/catalina-maria-kohanszky.html).
 - [Las Amistades de Emi y Atín]({BASE}/las-amistades-de-emi-y-atin.html): cuentos ilustrados en acuarela para 3 a 8 años. Emi y Atín son Emilia y Agustín, hijos de Matías y Stefanie. Nacieron como cuentos para dormir que Matías inventaba para sus hijos. Edición con los 22 cuentos de la serie (no incluye a Carlos): eBook (B0HH9DDPD8), tapa dura (B0HSXB8J1L), tapa blanda próximamente. {len(CUENTOS)} cuentos sueltos en Kindle (incluidos en Kindle Unlimited, que es una suscripción de Amazon), algunos también en tapa blanda; su precio del día se ve en Amazon.com. Cada cuento suelto ya viene dentro del libro de los 22: quien compra el libro no necesita comprarlos aparte. Los 22 cuentos del libro, en orden: {", ".join(COMP_IDX)}. Para elegir qué leer: {"; ".join(n + ": " + ", ".join(_bs[x]["t"] for x in sl) for n, sl in RUTAS)}. Todos son cuentos cortos para leer en voz alta. Personajes: Bunny (conejo), Toto (perro), Manesa (chanchito), Morfeo (ballena), Tinta (pulpo), Ecosh (serpiente), Trompita (elefante), Pinky (flamenco), Fex (jirafa), Escamas (lagartija).
 {chr(10).join(f"- [{c['t']}]({BASE}/{c['slug']}.html): cuento de Emi y Atín para {c['age']}. {c['corto']} Formatos en Amazon.com: " + ", ".join(x for x in [f"eBook Kindle ({c['ebook']})" if c['ebook'] else "eBook Kindle publicado (enlace pendiente)", f"tapa blanda ({c['pb']})" if c['pb'] else "tapa blanda pronto"]) + f". Cuento N.º {c['n']} de la edición con los 22." + (f" Para conversar después: {c['pregunta']}" if c.get('pregunta') else "") for c in CUENTOS)}

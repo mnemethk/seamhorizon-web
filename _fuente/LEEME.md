@@ -59,3 +59,4 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - robots.txt separa buscadores (Googlebot, Bingbot, OAI-SearchBot) de entrenamiento (GPTBot, ClaudeBot, Google-Extended). Hoy todos pueden leer; bloquear entrenamiento es decisión de Matías y no afecta a los buscadores.
 - Clics de salida: `medicion/clics.gs` trae los pasos. Mientras `CLIC_EP` esté vacío no se envía nada.
 - Las URL antiguas siguen iguales. GitHub Pages no hace 301: las 5 redirecciones que ya existían son páginas con meta refresh y canonical.
+- **Interruptor `CLASICOS_ON`** (decisión de Matías, 22-12: publicar y dejar los clásicos para después). Está en False: no se generan las dos fichas ni sale ninguna mención. Con portadas, créditos e índice confirmados, pasar a True, correr `build.py` y `revisar.py`, y publicar.
