@@ -1168,3 +1168,5 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
  .enbk li{grid-template-columns:minmax(0,1fr)}.enbk .btns{grid-column:1;grid-row:auto;margin-top:8px}
 }
 @media(max-width:760px){.bar .wrap{position:relative}.langsw{position:absolute;right:max(5vw,20px);top:20px;margin:0;font-size:14px;padding:9px 16px;opacity:1}.clah .cfcover{max-width:150px}.clah.cf{gap:16px}}
+@media(max-width:760px){.w-emi .ihero{gap:26px}.w-emi .ihero .compil{max-width:270px;margin-inline:auto}.w-emi:not(.w-carlos) .band:has(.ihero){padding-top:28px}.w-ck .khero{gap:22px}.w-ck .khero .art{max-width:200px;margin-inline:auto}.w-ck .khero .ckpoints{display:none}.w-eq .eqhero{align-items:start;min-height:0}.w-eq .eqhero>.wrap{padding-top:32px}.w-eq .eqhero .eqcover{max-width:140px}.w-carlos .chero{padding-top:28px}.w-carlos .chgrid{gap:20px}.w-carlos .chgrid>:not(:first-child) img{max-height:210px;width:auto;max-width:100%;margin-inline:auto}}
+@media(max-width:760px){.w-ck .khero .art .cover{width:100%;min-width:0;max-width:100%;margin:0}}

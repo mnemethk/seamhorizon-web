@@ -1333,7 +1333,7 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <div><span class="eyebrow" style="color:var(--pink);font-family:Fredoka,sans-serif;letter-spacing:.12em">Cuentos ilustrados en acuarela · 3 a 8 años</span>
 <h1>Las Amistades de Emi y Atín</h1>
 <p class="lede">Cuentos que Matías inventaba en la noche para hacer dormir a sus hijos, Emilia y Agustín. En cada uno, Emi y Atín conocen a un animal nuevo y se van juntos a una aventura.</p>
-<div class="btns"><a class="btn solid" href="#cuentos">Empezar con un cuento</a><a class="btn" href="#22-cuentos">Ver el libro de los 22</a><a class="btn" href="cl/el-hipopotamo-carlos.html">Comprar a Carlos en Chile</a></div></div>
+<div class="btns"><a class="btn solid" href="{AMZ}B0HH9DDPD8">Los 22 cuentos en Kindle</a><a class="btn" href="#cuentos">Elegir un cuento</a><a class="btn" href="cl/el-hipopotamo-carlos.html">Comprar a Carlos en Chile</a></div></div>
 <div class="art compil"><img class="bg" src="img/emi-ballena.jpg" alt="Acuarela de Emi con cola de sirena, recostada sobre una ballena en el mar, con un cangrejo en la cabeza" width="900" height="1350"><img class="book" src="img/las-amistades-de-emi-y-atin.jpg" alt="Portada de Las Amistades de Emi y Atín: Emi y Atín leen un libro en un prado junto a un conejo" width="480" height="720"><span class="sticker">22 cuentos</span></div>
 </div></section>
 
