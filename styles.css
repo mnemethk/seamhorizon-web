@@ -1185,3 +1185,4 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
  .obras thead{display:none}.obras tr{display:block;padding:12px 0;border-bottom:1px solid #d6e7f4}.obras th,.obras td{display:block;border:0;padding:0 0 4px}.obras td::before{content:attr(data-l) ": ";font-weight:600;font-size:15px}}
 @media(min-width:721px) and (max-width:1340px){.tab .ta{display:none}.tab .tn{font-size:13px;gap:5px}.tab{padding-left:5px;padding-right:5px}}
 @media(min-width:721px) and (max-width:1100px){.tab i{display:none!important}.tab .tn{font-size:12.5px}}
+.clah .cfby{margin-top:16px}

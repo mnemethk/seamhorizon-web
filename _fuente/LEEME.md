@@ -54,7 +54,8 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - Imágenes: el JPG de `img/` queda para redes, datos estructurados y sitemap. La página muestra WebP de `img/w/`, según `imagenes.json`.
 - Sin precios fijos de Amazon. SEAM no figura como vendedor. Los precios de Carlos en Chile llevan fecha en `PRECIOS_CL`: revisarlos y cambiarla.
 - Clásicos: ES Kindle `B0HX4W1P8J` y tapa dura `B0HX9318N6`; EN Kindle `B0HTMHBY6T` y tapa dura `B0HX8MP78K`. Índice, episodios y formatos confirmados por Matías el 22-12. Están en `SIN_ETIQUETA` (enlace limpio) hasta tener etiqueta propia de Attribution. Datos en `CLASICOS`, `CLA_ED` y `CLA_T`.
-- Portadas de los clásicos: guardar solo el frente en `img/clasicos-es.jpg` e `img/clasicos-en.jpg`, ajustar `CLA_WH` a su tamaño, correr `imagenes.py` y `build.py`; aparecen solas en las fichas, la portada, editorial e infantiles. No usar las portadas de los EPUB de prueba.
+- Portadas de los clásicos: `img/clasicos-es.jpg` e `img/clasicos-en.jpg`, frente de las cubiertas finales que envió Matías el 22-12, sin la franja de sangrado del borde derecho. Si cambian, ajustar `CLA_WH` y correr `imagenes.py` y `build.py`. No usar las portadas de los EPUB de prueba.
+- Tapa blanda de los clásicos: no anunciarla hasta que KDP la publique y Matías lo confirme.
 - Las ilustraciones de los clásicos se hicieron con IA: no nombrar ilustrador ni decir que son pintadas a mano. No atribuir a Matías las obras originales.
 - Guía `clasicos-para-ninos-por-edad.html` / `classics-for-kids-by-age.html`: capítulos contados en Project Gutenberg el 22-12.
 - `compra()` arma la tabla por formato y el selector de país. `PLAZAS` está vacío a propósito: un país entra solo cuando alguien abrió esa ficha en esa tienda. Nunca cambiar el dominio de un ASIN a mano.

@@ -304,7 +304,7 @@ def footer_carlos():
 # _fuente/medicion/clics.gs como aplicación web (gratis, instrucciones en ese archivo). No guarda datos personales.
 CLIC_EP = ""
 CLICJS = "" if not CLIC_EP else """<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-clic]');if(!a||!navigator.sendBeacon)return;
-navigator.sendBeacon('""" + CLIC_EP + """',new Blob([JSON.stringify({clic:a.dataset.clic,libro:a.dataset.libro||'',formato:a.dataset.formato||'',tienda:a.dataset.tienda||'',pagina:location.pathname,idioma:document.documentElement.lang})],{type:'text/plain'}))},true);</script>"""
+navigator.sendBeacon('""" + CLIC_EP + """',new Blob([JSON.stringify({clic:a.dataset.clic,libro:a.dataset.libro||'',formato:a.dataset.formato||'',tienda:a.dataset.tienda||'',asin:(a.href.match(/\\/dp\\/([A-Z0-9]{10})/)||[])[1]||'',pagina:location.pathname,idioma:document.documentElement.lang})],{type:'text/plain'}))},true);</script>"""
 
 REVEAL = """<script>(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var els=[].slice.call(document.querySelectorAll('main section .wrap > *:not(.famwrap):not(.ihero-art), .friend, .soon, .tale, .vreel, .acard'));
@@ -456,7 +456,7 @@ def bk(href, img, w, h, alt, t, sub, meta="", go="Ver el libro", prio=False):
     return (f'<a class="bk" href="{href}"><span class="bkc"><img src="img/{img}" alt="{E(alt)}" width="{w}" height="{h}"{lz} data-ancho="(max-width:760px) 45vw, 260px"></span>'
             f'<b>{E(t)}</b><span>{E(sub)}</span>{f"<small>{E(meta)}</small>" if meta else ""}<em>{go} →</em></a>')
 # Portada de los clásicos: se muestra apenas exista el archivo. Mientras no esté, la ficha usa una acuarela de la familia.
-CLA_WH = (700, 1000)
+CLA_WH = (1000, 1459)
 def cla_portada(lang):
     f = f"clasicos-{lang}.jpg"
     return f if os.path.exists(os.path.join(OUT, "img", f)) else None
