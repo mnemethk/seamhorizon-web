@@ -2122,19 +2122,16 @@ fo_faqs = [
     ("¿Qué marcas representan hoy?", "Todo Cables, en cables y materiales eléctricos para industria, minería, energía y construcción, y Edify, en energía solar y eficiencia energética para casas y empresas."),
     ("¿Cuánto cuesta que representen mi marca?", "Cero costo fijo. Trabajamos 100% a resultado: ganamos solo cuando tu marca vende."),
 ]
-fo_body = f'''<section class="hero fohero"><div class="wrap band">
+# Portada corporativa: dos accesos iguales, Editorial y Representaciones Comerciales. Sin libros sueltos ni destacados (Matías, 22-12-2026).
+fo_body = '''<section class="hero fohero"><div class="wrap band">
 <h1>SEAM <b>Horizon</b></h1>
-<p class="lede">Publicamos los libros que escribe nuestra familia y representamos marcas en Chile.</p>
-<div class="btns"><a class="btn solid" href="editorial.html#libros">Explorar libros</a></div>
-{cla_dest(prio=True)}
-<div class="bks pf">
-{bk("las-amistades-de-emi-y-atin.html", "las-amistades-de-emi-y-atin.jpg", 480, 720, "Portada de Las Amistades de Emi y Atín", "Las Amistades de Emi y Atín", "22 cuentos para niños de 3 a 8 años", prio=True)}
-{bk("el-equilibrista-de-budapest.html", "eq-portada.jpg", 780, 1248, "Portada de El Equilibrista de Budapest", "El Equilibrista de Budapest", "Espionaje en la Segunda Guerra Mundial", prio=True)}
-{bk("cocina-hungara-de-familia.html", "ck-portada.jpg", 760, 1013, "Portada de Cocina Húngara de Familia", "Cocina Húngara de Familia", "Más de cien recetas de casa, en español", prio=True)}
-{bk("cl/el-hipopotamo-carlos.html", "carlos-portada.jpg", 841, 700, "Portada de El hipopótamo Carlos", "El hipopótamo Carlos", "Un cuento sobre el egoísmo, de Editorial Trayecto", prio=True)}
-</div>
-<a class="forep" href="cl/representaciones-comerciales.html"><b>Representaciones Comerciales</b><span>Todo Cables, en materiales eléctricos, y Edify, en energía solar.</span><em>Ver marcas y cotizar →</em></a>
-</div></section>'''
+<p class="lede">Representamos marcas en Chile y publicamos los libros de nuestra familia.</p>
+<div class="divs">
+<a class="div ed" href="editorial.html"><div class="pic"><img src="img/seam-familia.jpg" alt="Acuarela de la familia SEAM caminando de la mano" width="1100" height="1650" data-ancho="(max-width:760px) 92vw, 540px" fetchpriority="high"></div>
+<div class="txt"><h2>Editorial</h2><p>Nuestros libros: Emi y Atín, El Equilibrista de Budapest y Cocina Húngara de Familia.</p><span class="go">Explorar los libros →</span></div></a>
+<a class="div rp" href="cl/representaciones-comerciales.html"><div class="pic rpart"><img src="img/rep/cables-detalle.jpg" alt="Carretes de cable eléctrico de Todo Cables" width="1200" height="900" data-ancho="(max-width:760px) 60vw, 540px" fetchpriority="high"><img src="img/rep/edify-paneles.jpg" alt="Paneles solares de Edify en el techo de una casa" width="900" height="900" data-ancho="(max-width:760px) 60vw, 400px" fetchpriority="high"></div>
+<div class="txt"><h2>Representaciones Comerciales</h2><p>Marcas que representamos: Todo Cables y Edify.</p><span class="go">Ver marcas y cotizar →</span></div></a>
+</div></div></section>'''
 FO_ORG = {"@type": "Organization", "@id": BASE + "/#seamhorizon", "name": "SEAM Horizon SpA", "url": BASE + "/", "logo": BASE + "/img/seam-horizon-logo.png",
           "email": "matias@seamhorizon.com", "founder": {"@id": BASE + "/#matias"},
           "description": "Family office de la familia Nemeth, con dos divisiones: Editorial SEAM Horizon y Representaciones Comerciales.",
@@ -2143,8 +2140,8 @@ REP_ORG = {"@type": "Organization", "@id": BASE + "/#representaciones", "name": 
            "parentOrganization": {"@id": BASE + "/#seamhorizon"}, "email": "matias@seamhorizon.com", "areaServed": "CL",
            "description": "Representación comercial de marcas en Chile, sin costo fijo y 100% a resultado. Representa a Todo Cables (cables y materiales eléctricos) y a Edify (energía solar).",
            "employee": {"@id": BASE + "/#matias"}}
-page("index.html", "fo", "SEAM Horizon | Libros y representaciones comerciales",
-     "Libros de la familia Nemeth: cuentos infantiles en acuarela, novela histórica y cocina húngara. También representamos a Todo Cables y Edify en Chile.",
+page("index.html", "fo", "SEAM Horizon | Editorial y representaciones comerciales",
+     "Family office de la familia Nemeth con dos divisiones: Editorial SEAM Horizon y Representaciones Comerciales (Todo Cables y Edify, sin costo fijo).",
      fo_body, [FO_ORG, ORG, REP_ORG, MATIAS, {"@type": "WebSite", "@id": BASE + "/#web", "url": BASE + "/", "name": "SEAM Horizon", "inLanguage": "es", "publisher": {"@id": BASE + "/#seamhorizon"}}],
      alternates={"es": "index.html", "x-default": "index.html"})
 

@@ -63,3 +63,4 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - Clics de salida: `medicion/clics.gs` trae los pasos. Mientras `CLIC_EP` esté vacío no se envía nada.
 - Las URL antiguas siguen iguales. GitHub Pages no hace 301: las 5 redirecciones que ya existían son páginas con meta refresh y canonical.
 - **Interruptor `CLASICOS_ON`**: en True desde el 22-12. En False desaparecen fichas, guía, menú y menciones de los clásicos.
+- **Portada (`index.html`)**: regla de Matías del 22-12-2026. Exactamente dos accesos de igual tamaño, Editorial y Representaciones Comerciales, visibles en la primera pantalla. No poner libros sueltos, colecciones ni destacados ahí: el catálogo y los clásicos van en `editorial.html`.

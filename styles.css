@@ -1186,3 +1186,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 @media(min-width:721px) and (max-width:1340px){.tab .ta{display:none}.tab .tn{font-size:13px;gap:5px}.tab{padding-left:5px;padding-right:5px}}
 @media(min-width:721px) and (max-width:1100px){.tab i{display:none!important}.tab .tn{font-size:12.5px}}
 .clah .cfby{margin-top:16px}
+/* 22-12-2026 · Portada: dos accesos iguales, con su botón a la vista en la primera pantalla */
+.fohero .div h2{font:300 clamp(32px,3.4vw,48px)/1.1 Raleway,sans-serif;margin:12px 0 10px}
+.fohero .div .go{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:13px 24px;font-size:17px;line-height:1.2;letter-spacing:0;text-shadow:none}
+.fohero .div:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media(min-width:761px){.fohero{min-height:0}.fohero .band{padding-top:clamp(20px,4.5vh,60px)}.fohero h1{font-size:clamp(48px,min(8vw,12vh),108px)}.fohero .divs{margin-top:22px}.fohero .div{min-height:clamp(320px,calc(100svh - 350px),560px)}.fohero .div p{min-height:3.1em}}
+@media(max-width:760px){.fohero .div{min-height:clamp(190px,31svh,300px)}.fohero .div h2{font-size:26px;margin:0 0 10px}.fohero .div .go{font-size:16px;padding:12px 20px}}
