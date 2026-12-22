@@ -1170,3 +1170,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 @media(max-width:760px){.bar .wrap{position:relative}.langsw{position:absolute;right:max(5vw,20px);top:20px;margin:0;font-size:14px;padding:9px 16px;opacity:1}.clah .cfcover{max-width:150px}.clah.cf{gap:16px}}
 @media(max-width:760px){.w-emi .ihero{gap:26px}.w-emi .ihero .compil{max-width:270px;margin-inline:auto}.w-emi:not(.w-carlos) .band:has(.ihero){padding-top:28px}.w-ck .khero{gap:22px}.w-ck .khero .art{max-width:200px;margin-inline:auto}.w-ck .khero .ckpoints{display:none}.w-eq .eqhero{align-items:start;min-height:0}.w-eq .eqhero>.wrap{padding-top:32px}.w-eq .eqhero .eqcover{max-width:140px}.w-carlos .chero{padding-top:28px}.w-carlos .chgrid{gap:20px}.w-carlos .chgrid>:not(:first-child) img{max-height:210px;width:auto;max-width:100%;margin-inline:auto}}
 @media(max-width:760px){.w-ck .khero .art .cover{width:100%;min-width:0;max-width:100%;margin:0}}
+/* 22-12-2026 · Clásicos destacados y selector de país */
+.tab.cla{--dot:#e58aa8}
+.dest{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,54px);align-items:center;background:#fff;border:1px solid #dfe9f2;border-radius:24px;padding:clamp(20px,3vw,36px);margin:34px 0 14px}
+.dest.sinp{grid-template-columns:minmax(0,1fr)}
+.dcaps{display:flex;gap:16px}.dcaps img{display:block;width:clamp(120px,14vw,190px);height:auto;border-radius:4px 10px 10px 4px;box-shadow:0 18px 34px -18px rgba(23,58,92,.6)}
+.dest small{font-size:15px;font-weight:600;color:#a83a62}.dest h2,.dest h3{font-size:clamp(25px,2.7vw,37px);line-height:1.15;margin:6px 0 10px;font-weight:400}.dest p{font-size:18px;line-height:1.5;max-width:52ch;margin:0}.dest .btns{margin-top:18px}
+.sub1{font:500 clamp(18px,1.7vw,22px)/1.35 Fredoka,sans-serif;color:#3b5470;margin:-6px 0 12px}
+.fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(24px,4vw,60px);margin-top:20px}.fmts h3{margin:0 0 6px}.fmts p{margin:0 0 12px;font-size:17px;line-height:1.5}
+.pais{margin-top:20px}.pais label{display:block;font-weight:600;margin-bottom:8px}.pais select{font:inherit;font-size:17px;min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;max-width:100%}.pais option{color:#16151d;background:#fff}
+.pais ul{list-style:none;margin:12px 0 0;padding:0}.pais li{max-width:70ch;margin-bottom:8px;line-height:1.5}
+.obras{width:100%;border-collapse:collapse;font-size:17px;line-height:1.4;margin-top:20px}.obras th,.obras td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid #d6e7f4;font-weight:400}.obras thead th{font-size:14px;font-weight:600;opacity:.75}.obras tbody th{font-weight:600}
+@media(max-width:760px){.dest{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:26px}.dcaps{justify-content:center}.dcaps img{width:min(34vw,140px)}.dest p{font-size:17px}.fmts{grid-template-columns:minmax(0,1fr)}
+ .obras thead{display:none}.obras tr{display:block;padding:12px 0;border-bottom:1px solid #d6e7f4}.obras th,.obras td{display:block;border:0;padding:0 0 4px}.obras td::before{content:attr(data-l) ": ";font-weight:600;font-size:15px}}
+@media(min-width:721px) and (max-width:1340px){.tab .ta{display:none}.tab .tn{font-size:13px;gap:5px}.tab{padding-left:5px;padding-right:5px}}
+@media(min-width:721px) and (max-width:1100px){.tab i{display:none!important}.tab .tn{font-size:12.5px}}

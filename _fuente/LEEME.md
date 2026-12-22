@@ -53,10 +53,12 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - Orden de trabajo: `imagenes.py` (solo si cambia una imagen; necesita Pillow), `build.py` y `revisar.py`. Este último revisa enlaces, anclas, canonical, hreflang, sitemap, datos estructurados e imágenes. Con la ruta de otra copia del sitio (`revisar.py /ruta/main`) avisa si desapareció una URL o cambió una etiqueta de Amazon.
 - Imágenes: el JPG de `img/` queda para redes, datos estructurados y sitemap. La página muestra WebP de `img/w/`, según `imagenes.json`.
 - Sin precios fijos de Amazon. SEAM no figura como vendedor. Los precios de Carlos en Chile llevan fecha en `PRECIOS_CL`: revisarlos y cambiarla.
-- Clásicos: `B0HX4W1P8J` (ES) y `B0HTMHBY6T` (EN), solo Kindle. Están en `SIN_ETIQUETA` (enlace limpio) hasta tener etiqueta propia de Attribution. Portadas: guardar `img/clasicos-es.jpg` e `img/clasicos-en.jpg`, correr `imagenes.py` y `build.py`; aparecen solas en la ficha, la portada, editorial e infantiles.
-- El índice de los 10 clásicos salió de los borradores: compararlo con el Kindle publicado antes de subir a main.
-- `compra()` arma la tabla por formato. `PLAZAS` está vacío a propósito: un país entra solo cuando alguien abrió esa ficha en esa tienda. Nunca cambiar el dominio de un ASIN a mano.
+- Clásicos: ES Kindle `B0HX4W1P8J` y tapa dura `B0HX9318N6`; EN Kindle `B0HTMHBY6T` y tapa dura `B0HX8MP78K`. Índice, episodios y formatos confirmados por Matías el 22-12. Están en `SIN_ETIQUETA` (enlace limpio) hasta tener etiqueta propia de Attribution. Datos en `CLASICOS`, `CLA_ED` y `CLA_T`.
+- Portadas de los clásicos: guardar solo el frente en `img/clasicos-es.jpg` e `img/clasicos-en.jpg`, ajustar `CLA_WH` a su tamaño, correr `imagenes.py` y `build.py`; aparecen solas en las fichas, la portada, editorial e infantiles. No usar las portadas de los EPUB de prueba.
+- Las ilustraciones de los clásicos se hicieron con IA: no nombrar ilustrador ni decir que son pintadas a mano. No atribuir a Matías las obras originales.
+- Guía `clasicos-para-ninos-por-edad.html` / `classics-for-kids-by-age.html`: capítulos contados en Project Gutenberg el 22-12.
+- `compra()` arma la tabla por formato y el selector de país. `PLAZAS` está vacío a propósito: un país entra solo cuando alguien abrió esa ficha en esa tienda. Nunca cambiar el dominio de un ASIN a mano.
 - robots.txt separa buscadores (Googlebot, Bingbot, OAI-SearchBot) de entrenamiento (GPTBot, ClaudeBot, Google-Extended). Hoy todos pueden leer; bloquear entrenamiento es decisión de Matías y no afecta a los buscadores.
 - Clics de salida: `medicion/clics.gs` trae los pasos. Mientras `CLIC_EP` esté vacío no se envía nada.
 - Las URL antiguas siguen iguales. GitHub Pages no hace 301: las 5 redirecciones que ya existían son páginas con meta refresh y canonical.
-- **Interruptor `CLASICOS_ON`** (decisión de Matías, 22-12: publicar y dejar los clásicos para después). Está en False: no se generan las dos fichas ni sale ninguna mención. Con portadas, créditos e índice confirmados, pasar a True, correr `build.py` y `revisar.py`, y publicar.
+- **Interruptor `CLASICOS_ON`**: en True desde el 22-12. En False desaparecen fichas, guía, menú y menciones de los clásicos.
