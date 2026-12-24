@@ -72,4 +72,4 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - `VERIFICADAS` (build.py): 63 fichas comprobadas por Matías el 24-12. Los 17 Kindle en México, España y Reino Unido; los dos Kindle de clásicos también en Canadá, Australia, Japón y Brasil; en papel, `B0HX9318N6` y `B0HXBWGK5H` en España, `B0HX8MP78K` y `B0HXBWGK5H` en Reino Unido. Alemania, Francia, Italia, Países Bajos e India: sin comprobar.
 - Las otras tiendas van con enlace limpio: las etiquetas de Attribution son solo de Amazon.com. El botón dice "Ver ficha en Amazon [país]" y el texto no promete precio ni disponibilidad. Nada redirige solo y no hay páginas por país.
 - `edicion()` agrega a cada edición su ASIN, el ISBN de 13 cifras si está confirmado y las fichas de otras tiendas (`sameAs`).
-- Diario de un viajero (`DIARIO`): va solo en la página de autor de Matías. No es una quinta colección de la editorial.
+- Diario de un viajero (`DIARIO`): oculto con `DIARIO_ON = False` hasta que Matías mande portada y sinopsis (decisión del 24-12). Cuando se active, va solo en la página de autor de Matías. No es una quinta colección de la editorial.

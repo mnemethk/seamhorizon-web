@@ -72,7 +72,7 @@ for p, t in viva.items():
     ids = re.findall(r' id="([^"]+)"', t)
     if len(ids) != len(set(ids)): e(f"{p}: id repetido {sorted({x for x in ids if ids.count(x) > 1})}")
 faltan = {x for d in ns["PLAZAS"].values() for x in d.values()} - otras
-if faltan: e(f"fichas comprobadas que no están en ninguna página: {sorted(faltan)}")
+if faltan: print("Aviso, fichas comprobadas que no están en ninguna página:", sorted(faltan))
 print(f"{len(otras)} fichas de otras tiendas de Amazon, todas comprobadas")
 print(f"{len(viva)} páginas indexables, {len(T) - len(viva)} con noindex, {len(A)} destinos de Amazon distintos por página")
 if len(sys.argv) > 1:
