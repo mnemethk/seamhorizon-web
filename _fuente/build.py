@@ -507,6 +507,16 @@ def cla_card(lang="es", **k):
 import hashlib
 CSSV = hashlib.md5(open(os.path.join(OUT, "styles.css"), "rb").read()).hexdigest()[:8]
 
+BARRAJS = """<script>(function(){var b=document.querySelector('.bcomp');if(!b||!('IntersectionObserver' in window))return;
+var n=0,t=document.querySelectorAll('main a[data-clic],#donde-comprar,#librerias,.site-foot,footer'),o=new IntersectionObserver(function(es){es.forEach(function(e){var a=e.target._v;e.target._v=e.isIntersecting;if(e.isIntersecting&&!a)n++;if(!e.isIntersecting&&a)n--});b.classList.toggle('on',n<1)},{rootMargin:'0px 0px -84px 0px'});
+t.forEach(function(e){o.observe(e)})})();</script>"""
+def barra(body, lang, carlos):
+    """Botón fijo abajo, solo en celular: lleva a la compra mientras no haya otro botón de tienda a la vista."""
+    ancla = "librerias" if carlos else next((a for a in ("comprar", "donde-comprar") if f'id="{a}"' in body), None)
+    if not ancla or f'id="{ancla}"' not in body: return ""
+    t, d = (("Comprar", "Editorial Trayecto y librerías") if carlos else ("Comprar", "Formatos y tiendas") if lang == "es" else ("Buy the book", "Formats and stores"))
+    return f'<a class="bcomp" href="#{ancla}"><b>{t}</b><span>{d}</span></a>\n{BARRAJS}'
+
 def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="img/og-seam-horizon.jpg", ogtype="website", dark=False, script="", brand=None):
     url = BASE + "/" + ("" if fname == "index.html" else fname)
     carlos = brand == "carlos"
@@ -548,7 +558,7 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
 {FLIPJS if 'class="flip"' in body else ""}
 {LEADJS if 'class="lead' in body else ""}
 {PAISJS if 'data-pais' in body else ""}
-{script}
+{script}{barra(body, lang, carlos)}
 {CLICJS}
 </body>
 </html>
@@ -563,7 +573,7 @@ def page(fname, world, title, desc, body, ld, lang="es", alternates=None, og="im
         return (f'href="https://www.amazon.com/dp/{a}?maas={tg}&amp;ref_=aa_maas&amp;tag=maas" data-clic="amazon" '
                 f'data-libro="{E(lib)}" data-formato="{fm}" data-tienda="amazon.com"')
     doc = re.sub(r'href="https://www\.amazon\.com/dp/([A-Z0-9]{10})"', _amz, doc)
-    for n, d, p, u in globals().get("STORES", []):
+    for n, u in [(x[0], x[3]) for x in globals().get("STORES", [])] + globals().get("STORES_MAS", []):
         doc = doc.replace(f'href="{u}"', f'href="{u}" data-clic="libreria" data-libro="El hipopótamo Carlos" data-formato="impreso" data-tienda="{E(n.split(" · ")[0])}"')
     doc = re.sub(r'<img [^>]*>', _liviana, doc)
     doc = doc.replace('href="index.html"', 'href="/"')   # el inicio se enlaza siempre por su URL canónica
@@ -615,7 +625,7 @@ LEO = "https://leolibros.cl/products/el-hipopotamo-carlos-9789564066844"
 home_faqs = [
     ("¿Qué significa SEAM?", "SEAM son las iniciales de Stefanie, Emilia, Agustín y Matías, la familia detrás de la editorial. En inglés, seam significa costura o unión: el hilo que los une. Horizon es hacia donde avanzan juntos."),
     ("¿Qué libros publica SEAM Horizon?", "Publica libros infantiles (Las Amistades de Emi y Atín" + cla(" y 10 cuentos clásicos ilustrados para niños") + "), la saga de espionaje histórico El Equilibrista de Budapest y el recetario Cocina Húngara de Familia."),
-    ("¿Dónde se compran?", "Los libros de SEAM, en Amazon, en eBook para Kindle y en papel. El hipopótamo Carlos, el primer cuento de Emi y Atín, es una edición exclusiva de Editorial Trayecto: se compra en su sitio y en librerías de Chile como Antártica, Buscalibre y Trayecto Bookstore, no en Amazon."),
+    ("¿Dónde se compran?", "Los libros de SEAM, en Amazon, en eBook para Kindle y en papel. El hipopótamo Carlos, el primer cuento de Emi y Atín, es una edición exclusiva de Editorial Trayecto: se compra en su sitio y en librerías de Chile como Antártica, Buscalibre y Trayecto Bookstore, además de Falabella, Líder y Mercado Libre. No se compra en Amazon."),
     ("¿Se pueden leer con Kindle Unlimited?", "Sí. Kindle Unlimited es una suscripción mensual de Amazon. Los eBooks en español de Emi y Atín, El Equilibrista de Budapest y Cocina Húngara de Familia están incluidos en ella."),
     ("¿Cómo contacto a la editorial?", "Escribiendo a matias@seamhorizon.com o desde la página de contacto. Atendemos a editoriales, productoras, prensa, publicistas, librerías y colegios."),
 ]
@@ -1354,8 +1364,8 @@ emi_body = f'''<section class="band wc"><div class="wrap ihero">
 <div class="fmtbig">
 <a href="{AMZ}B0HH9DDPD8"><span>Los 22 cuentos</span><b>Ver precio</b><i>eBook Kindle</i></a>
 <a href="{AMZ}B0HSXB8J1L"><span>Los 22 en papel</span><b>Ver precio</b><i>Tapa dura</i></a>
-<a href="#cuentos"><span>Cada cuento</span><b>Ver precio</b><i>eBook Kindle · {len(CUENTOS)} cuentos</i></a>
-<a href="#cuentos"><span>Algunos en papel</span><b>Ver precio</b><i>Tapa blanda · {sum(1 for c in CUENTOS if c["pb"])} cuentos</i></a>
+<a href="#cuentos"><span>Cada cuento</span><b>Elegir cuento</b><i>eBook Kindle · {len(CUENTOS)} cuentos</i></a>
+<a href="#cuentos"><span>Algunos en papel</span><b>Elegir cuento</b><i>Tapa blanda · {sum(1 for c in CUENTOS if c["pb"])} cuentos</i></a>
 </div>
 <p class="small" style="margin-top:12px">Los eBooks en español están incluidos en Kindle Unlimited, la suscripción de lectura de Amazon.</p>
 {opinion("B0HH9DDPD8")}
@@ -1474,6 +1484,17 @@ STORES = [
 STORES_STOCK = {"Trayecto Bookstore", "Antártica", "LeoLibros · Qué Leo Copiapó", "Librería Lolita", "Libra Independent Bookstore"}
 STORES_OFERTA = {"Buscalibre Chile"}
 STORES_CHECK = {}
+# Abiertas una por una el 24-12: título, ISBN, precio y botón de compra. Sin precio en la web, porque en las grandes tiendas cambia seguido.
+# En Falabella y Líder vende De Cea Libros; en Mercado Libre, la tienda oficial de Antártica.
+STORES_MAS = [
+    ("Falabella", "https://www.falabella.com/falabella-cl/product/161401487/el-hipopotamo-carlos/161401488"),
+    ("Líder", "https://www.lider.cl/ip/El-Hipopotamo-Carlos/00978956406684"),
+    ("Mercado Libre", "https://www.mercadolibre.cl/el-hipopotamo-carlos--nemeth-matias/up/MLCU5137112470"),
+    ("Feria Chilena del Libro", "https://feriachilenadellibro.cl/producto/9789564066844-el-hipopotamo-carlos/"),
+    ("Librería Piedra Roja", "https://libreriadesenlace.cl/el-hipopotamo-carlos"),
+    ("Librolia", "https://librolia.cl/el-hipopotamo-carlos"),
+]
+N_TIENDAS = len(STORES) + len(STORES_MAS)
 STORES_OK = [(n, d, p, u, STORES_CHECK.get(n, True)) for n, d, p, u in STORES]
 TRAYECTO_BLOG = "https://editorial-trayecto.cl/el-hipopotamo-carlos-el-cuento-de-matias-nemeth-que-ensena-sobre-las-consecuencias-del-egoismo/"
 stores_html = "".join(f'<a class="store" href="{u}"><b>{n}</b><span>{d}</span><i>CLP {p}</i><em>Comprar →</em></a>' for n, d, p, u in STORES)
@@ -1494,7 +1515,7 @@ PRESS = [
 press_html = "".join(f'<article class="press" id="{k}"><span class="pdate">Comunicado de prensa · {d}</span><h3>{E(t)}</h3>' + "".join(f"<p>{E(x)}</p>" for x in ps) + '<p class="pcontact">Contacto de prensa: <a href="mailto:matias@seamhorizon.com?subject=Prensa%20El%20hipop%C3%B3tamo%20Carlos">matias@seamhorizon.com</a></p></article>' for k, d, t, ps in PRESS)
 cl_faqs = [
     ("¿Sirve para enseñar a compartir?", "Sí. Es un cuento sobre el egoísmo y sus consecuencias: Carlos se queda con toda la comida del pantano y descubre que compartir es mejor que quererlo todo. Sirve para conversar con niños en la casa, el jardín o el colegio."),
-    ("¿Dónde comprar El hipopótamo Carlos?", f"En el sitio oficial de Editorial Trayecto, a CLP 17.990. También está en Trayecto Bookstore, Buscalibre Chile, Antártica, LeoLibros, Librería Lolita y Libra Independent Bookstore, con precios entre CLP {min(s[2] for s in STORES)} y CLP {max(s[2] for s in STORES)}."),
+    ("¿Dónde comprar El hipopótamo Carlos?", f"En el sitio oficial de Editorial Trayecto, a CLP 17.990. También está en Trayecto Bookstore, Buscalibre Chile, Antártica, LeoLibros, Librería Lolita y Libra Independent Bookstore, con precios entre CLP {min(s[2] for s in STORES)} y CLP {max(s[2] for s in STORES)}. Además se vende en {", ".join(n for n, u in STORES_MAS[:-1])} y {STORES_MAS[-1][0]}, al precio que fija cada tienda."),
     ("¿Quién publica El hipopótamo Carlos?", "Es una edición y publicación exclusiva de Editorial Trayecto (Trayecto Comunicaciones), de Santiago de Chile, que también lo distribuye en librerías del país."),
     ("¿Está postulado a algún premio?", "Sí. En diciembre de 2026 fue postulado al Premio a la Edición 2026 de la Cámara Chilena del Libro, en la categoría Libros para niñas y niños. El premio se entrega hace 21 años para reconocer la labor editorial en Chile."),
     ("¿Cuándo se lanzó?", "Tuvo preventa en julio de 2026 y su lanzamiento fue el 9 de septiembre de 2026 en el espacio de Trayecto, en Santiago."),
@@ -1520,7 +1541,7 @@ cl_press_ld = [{"@type": "NewsArticle", "@id": BASE + f"/cl/el-hipopotamo-carlos
                 "image": BASE + "/img/carlos-portada.jpg"} for k, d, t, ps in PRESS]
 CL_CRUMBS = [("Inicio", "/"), ("El hipopótamo Carlos", "/cl/el-hipopotamo-carlos.html")]
 cl_flip = flip([[1], [6], [7], [8], [9], [10]], "carlos", 823, 697, "El hipopótamo Carlos, edición de Editorial Trayecto",
-    f'<span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">¿Y ahora qué pasa?</span><h3>Llega la sequía y Carlos tiene toda la comida.</h3><p>El final está en el libro impreso, en 7 librerías de Chile.</p><div class="btns"><a class="btn solid" href="{TRAYECTO}">Editorial Trayecto <small>CLP 17.990</small></a><a class="btn" href="#librerias">Ver las otras librerías</a></div>',
+    f'<span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">¿Y ahora qué pasa?</span><h3>Llega la sequía y Carlos tiene toda la comida.</h3><p>El final está en el libro impreso, en {N_TIENDAS} tiendas y librerías de Chile.</p><div class="btns"><a class="btn solid" href="{TRAYECTO}">Editorial Trayecto <small>CLP 17.990</small></a><a class="btn" href="#librerias">Ver las otras librerías</a></div>',
     "Hojeador de las primeras páginas de El hipopótamo Carlos")
 cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 <div><span class="excl">Edición y publicación exclusiva de Editorial Trayecto</span> <span class="excl prem">Postulado al Premio a la Edición 2026 · Cámara Chilena del Libro</span>
@@ -1528,7 +1549,8 @@ cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 <p class="ttag">«Una aventura que enseña que compartir siempre es mejor que quererlo todo.»<span>Editorial Trayecto</span></p>
 <p class="lede">Carlos es un hipopótamo grande y fuerte que decide quedarse con toda la comida para él. Un cuento sobre el egoísmo para leer con los niños y conversar después.</p>
 <div class="buyin" id="librerias"><a class="btn solid big tbuy" href="{TRAYECTO}">Cómpralo en Editorial Trayecto <small>CLP 17.990</small></a>
-<div class="alsoin"><p>También en estas librerías, con su ficha del libro:</p><ul class="stl">{"".join(f'<li><a href="{u}">{n.split(" · ")[0]}</a> <span>{"lista " if n in STORES_OFERTA else ""}CLP {p}</span></li>' if ok else f'<li>{n.split(" · ")[0]} <span>consulta en la librería</span></li>' for n, d, p, u, ok in STORES_OK[1:])}</ul></div>
+<div class="alsoin"><p>También en estas librerías, con su ficha del libro:</p><ul class="stl">{"".join(f'<li><a href="{u}">{n.split(" · ")[0]}</a> <span>{"lista " if n in STORES_OFERTA else ""}CLP {p}</span></li>' if ok else f'<li>{n.split(" · ")[0]} <span>consulta en la librería</span></li>' for n, d, p, u, ok in STORES_OK[1:])}</ul>
+<p class="masp">Y en estas tiendas, al precio que fija cada una:</p><ul class="stl">{"".join(f'<li><a href="{u}">{n}</a></li>' for n, u in STORES_MAS)}</ul></div>
 <a class="vol" href="#volumen">¿Necesitas varios? Compra por volumen →</a></div>
 <p class="meta">Texto de Matías Esteban Nemeth · Ilustraciones de Carolina Lucero · ISBN 978-956-406-684-4</p></div>
 <div class="cbook"><img src="img/carlos-mockup.jpg" alt="Libro El hipopótamo Carlos de Matías Nemeth, ilustrado por Carolina Lucero, Editorial Trayecto" width="920" height="780"></div>
@@ -1566,8 +1588,8 @@ cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 <div class="prodcard"><span class="pstar">★</span><div><span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Diciembre 2026</span>
 <h2>Postulado al Premio a la Edición 2026</h2>
 <p>La Cámara Chilena del Libro entrega este premio hace 21 años para reconocer la labor editorial en Chile. El hipopótamo Carlos compite en la categoría <b>Libros para niñas y niños</b>.</p></div></div>
-<a class="pcard p2" href="#librerias"><span class="pnum">7</span><div><span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Hoy</span>
-<h2>En 7 librerías de Chile</h2>
+<a class="pcard p2" href="#librerias"><span class="pnum">{N_TIENDAS}</span><div><span class="eyebrow" style="color:#e2560b;font-family:Fredoka,sans-serif;letter-spacing:.12em">Hoy</span>
+<h2>En {N_TIENDAS} tiendas y librerías de Chile</h2>
 <p>Físicas y online, desde CLP 17.990. Ver dónde comprarlo →</p></div></a>
 </div>
 </div></section>
@@ -1582,8 +1604,8 @@ cl_body = f'''<section class="band chero"><div class="wrap chgrid">
 <p style="margin-top:30px">¿Eres periodista o creador de contenido? Te mandamos ejemplares, fotos y entrevistas: <a href="contacto.html#prensa">contacto de prensa</a>.</p>
 </div></section>
 {faq_html(cl_faqs)}'''
-page("cl/el-hipopotamo-carlos.html", "carlos", "El hipopótamo Carlos: un cuento sobre el egoísmo y compartir",
-     "Cuento infantil de Matías Esteban Nemeth con ilustraciones de Carolina Lucero. Edición exclusiva de Editorial Trayecto: cómpralo en su sitio a CLP 17.990.",
+page("cl/el-hipopotamo-carlos.html", "carlos", "El hipopótamo Carlos, cuento infantil: dónde comprarlo",
+     "Cuento infantil de Matías Esteban Nemeth con ilustraciones de Carolina Lucero. Cómpralo en Editorial Trayecto o en librerías de Chile.",
      cl_body, [ORG_NOLOGO, MATIAS, cl_book] + cl_press_ld + [crumbs(CL_CRUMBS), faq_ld(cl_faqs)],
      og="img/carlos-portada.jpg", ogtype="book", brand="carlos")
 
@@ -1674,7 +1696,7 @@ tj_body = f'''<section class="band ctop"><div class="wrap">
 <div class="jtags"><span>Freelance</span><span>Remoto</span><span>Pago variable por resultados</span><span>Chile</span></div></div>
 <p class="jpay"><b>Cómo se paga.</b> Pago 100% variable por resultados, sin tope: hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita la librería, no el precio del libro).</p>
 <div class="jcols">
-<div><h3>Qué vas a hacer</h3><ul><li>Diseñar y ejecutar campañas para que más familias conozcan a Carlos</li><li>Manejar el contenido de Carlos en Instagram y TikTok, en colaboración con Editorial Trayecto</li><li>Conseguir alianzas con colegios, jardines, cuentacuentos y cuentas de crianza</li><li>Llevar la gente a las 7 librerías donde está el libro</li><li>Reportar resultados cada semana</li></ul></div>
+<div><h3>Qué vas a hacer</h3><ul><li>Diseñar y ejecutar campañas para que más familias conozcan a Carlos</li><li>Manejar el contenido de Carlos en Instagram y TikTok, en colaboración con Editorial Trayecto</li><li>Conseguir alianzas con colegios, jardines, cuentacuentos y cuentas de crianza</li><li>Llevar la gente a las 13 tiendas y librerías donde está el libro</li><li>Reportar resultados cada semana</li></ul></div>
 <div><h3>Qué buscamos</h3><ul><li>Experto en redes sociales con campañas que hayan vendido</li><li>Experiencia con libros infantiles, crianza o educación</li><li>Que mida todo y lo cuente simple</li><li>Que viva en Chile</li></ul></div>
 </div>
 <div class="japply"><a class="btn solid big" href="{MAILJOB2}">Postular a esta posición</a><p>Mándanos tu portafolio o casos con resultados y tu disponibilidad a <a href="{MAILJOB2}">matias@seamhorizon.com</a>.</p></div>
@@ -1688,7 +1710,7 @@ JOB = {"@type": "JobPosting", "@id": BASE + "/trabaja-con-nosotros.html#experto-
        "applicantLocationRequirements": {"@type": "Country", "name": "Chile"}, "directApply": False,
        "occupationalCategory": "Marketing digital", "skills": "Amazon KDP, Amazon Ads, Instagram, TikTok, marketing de libros"}
 JOB2 = {"@type": "JobPosting", "@id": BASE + "/trabaja-con-nosotros.html#carlos", "title": "Experto en redes sociales: difusión y campañas de marketing para El hipopótamo Carlos (freelance)",
-        "description": "<p>SEAM Horizon busca un experto freelance en redes sociales para la difusión y las campañas de marketing del cuento infantil El hipopótamo Carlos (Editorial Trayecto), que se vende en 7 librerías de Chile.</p><p>Pago 100% variable por resultados, sin tope: hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita la librería, no el precio del libro).</p><p>Qué vas a hacer: campañas de difusión, contenido en Instagram y TikTok en colaboración con Editorial Trayecto, alianzas con colegios, jardines, cuentacuentos y cuentas de crianza, y reportes semanales.</p><p>Modalidad: freelance y remoto, en Chile.</p>",
+        "description": "<p>SEAM Horizon busca un experto freelance en redes sociales para la difusión y las campañas de marketing del cuento infantil El hipopótamo Carlos (Editorial Trayecto), que se vende en 13 tiendas y librerías de Chile.</p><p>Pago 100% variable por resultados, sin tope: hasta el 50% del ingreso neto que recibe la editorial por cada venta que generes (lo que deposita la librería, no el precio del libro).</p><p>Qué vas a hacer: campañas de difusión, contenido en Instagram y TikTok en colaboración con Editorial Trayecto, alianzas con colegios, jardines, cuentacuentos y cuentas de crianza, y reportes semanales.</p><p>Modalidad: freelance y remoto, en Chile.</p>",
         "datePosted": "2026-12-02", "validThrough": "2027-03-31", "employmentType": ["CONTRACTOR", "PART_TIME"],
         "hiringOrganization": {"@id": BASE + "/#seam"}, "jobLocationType": "TELECOMMUTE",
         "applicantLocationRequirements": {"@type": "Country", "name": "Chile"}, "directApply": False,
@@ -1991,7 +2013,7 @@ inf_body = f'''<section class="band wc"><div class="wrap"><nav class="bc" aria-l
 {_fila("Las Amistades de Emi y Atín", "las-amistades-de-emi-y-atin.html", "Los 22 cuentos de la serie en un libro", "3 a 8", "Español", "Kindle y tapa dura", "Amazon.com")}
 {_fila("Cuentos sueltos de Emi y Atín", "las-amistades-de-emi-y-atin.html#cuentos", f"{len(CUENTOS)} cuentos por separado", "Según el cuento", "Español, dos también en inglés", "Kindle y algunos en tapa blanda", "Amazon.com")}
 {cla(_fila("10 cuentos clásicos ilustrados", CLA_ES, "Diez adaptaciones breves", "5 a 8", "Español e inglés, en ediciones separadas", "Kindle, tapa dura y, en español, tapa blanda", "Amazon"))}
-{_fila("El hipopótamo Carlos", "cl/el-hipopotamo-carlos.html", "Un cuento sobre el egoísmo y compartir", "Primeros años", "Español", "Impreso", f"{len(STORES)} librerías de Chile")}
+{_fila("El hipopótamo Carlos", "cl/el-hipopotamo-carlos.html", "Un cuento sobre el egoísmo y compartir", "Primeros años", "Español", "Impreso", f"{N_TIENDAS} tiendas y librerías de Chile")}
 </tbody></table></div></div></section>
 
 <section class="band wc"><div class="wrap"><h2>Cuentos sueltos de Emi y Atín</h2><div class="cfmore">{"".join(f'<a class="cfo" href="{c["slug"]}.html"><img src="img/{c["slug"]}.jpg" alt="Portada de {E(c["t"])}" width="480" height="720" loading="lazy" data-ancho="140px"><span>{E(c["t"])} · {c["age"]}</span></a>' for c in CUENTOS)}</div>
@@ -2487,7 +2509,7 @@ open(f"{OUT}/llms.txt", "w").write(f'''# SEAM Horizon
 {diario_llms}- Autores: [Matías Esteban Nemeth]({BASE}/matias-esteban-nemeth.html) y [Catalina María Kohanszky]({BASE}/catalina-maria-kohanszky.html).
 - [Las Amistades de Emi y Atín]({BASE}/las-amistades-de-emi-y-atin.html): cuentos ilustrados en acuarela para 3 a 8 años. Emi y Atín son Emilia y Agustín, hijos de Matías y Stefanie. Nacieron como cuentos para dormir que Matías inventaba para sus hijos. Edición con los 22 cuentos de la serie (no incluye a Carlos): eBook (B0HH9DDPD8), tapa dura (B0HSXB8J1L), tapa blanda próximamente. {len(CUENTOS)} cuentos sueltos en Kindle (incluidos en Kindle Unlimited, que es una suscripción de Amazon), algunos también en tapa blanda; su precio del día se ve en Amazon.com. Cada cuento suelto ya viene dentro del libro de los 22: quien compra el libro no necesita comprarlos aparte. Los 22 cuentos del libro, en orden: {", ".join(COMP_IDX)}. Para elegir qué leer: {"; ".join(n + ": " + ", ".join(_bs[x]["t"] for x in sl) for n, sl in RUTAS)}. Todos son cuentos cortos para leer en voz alta. Personajes: Bunny (conejo), Toto (perro), Manesa (chanchito), Morfeo (ballena), Tinta (pulpo), Ecosh (serpiente), Trompita (elefante), Pinky (flamenco), Fex (jirafa), Escamas (lagartija).
 {chr(10).join(f"- [{c['t']}]({BASE}/{c['slug']}.html): cuento de Emi y Atín para {c['age']}. {c['corto']} Formatos en Amazon.com: " + ", ".join(x for x in [f"eBook Kindle ({c['ebook']})" if c['ebook'] else "eBook Kindle publicado (enlace pendiente)", f"tapa blanda ({c['pb']})" if c['pb'] else "tapa blanda pronto"]) + f". Cuento N.º {c['n']} de la edición con los 22." + (f" Para conversar después: {c['pregunta']}" if c.get('pregunta') else "") for c in CUENTOS)}
-- [El hipopótamo Carlos]({BASE}/cl/el-hipopotamo-carlos.html): cuento infantil sobre el egoísmo, primer libro de la serie Las Amistades de Emi y Atín. Texto de Matías Esteban Nemeth, ilustraciones de Carolina Lucero. Edición y publicación exclusiva de Editorial Trayecto (Trayecto Comunicaciones), que lo distribuye en librerías de Chile; lanzado el 9 de septiembre de 2026; postulado en diciembre de 2026 al Premio a la Edición 2026 de la Cámara Chilena del Libro (categoría Libros para niñas y niños). ISBN 978-956-406-684-4. Compra oficial: Editorial Trayecto, CLP 17.990 ({TRAYECTO}). También en (precios de lista al {PRECIOS_CL}): {"; ".join(f"{n} CLP {pr} ({u})" for n, d, pr, u in STORES[1:])}. Compra por volumen y revendedores: matias@seamhorizon.com.
+- [El hipopótamo Carlos]({BASE}/cl/el-hipopotamo-carlos.html): cuento infantil sobre el egoísmo, primer libro de la serie Las Amistades de Emi y Atín. Texto de Matías Esteban Nemeth, ilustraciones de Carolina Lucero. Edición y publicación exclusiva de Editorial Trayecto (Trayecto Comunicaciones), que lo distribuye en librerías de Chile; lanzado el 9 de septiembre de 2026; postulado en diciembre de 2026 al Premio a la Edición 2026 de la Cámara Chilena del Libro (categoría Libros para niñas y niños). ISBN 978-956-406-684-4. Compra oficial: Editorial Trayecto, CLP 17.990 ({TRAYECTO}). También en (precios de lista al {PRECIOS_CL}): {"; ".join(f"{n} CLP {pr} ({u})" for n, d, pr, u in STORES[1:])}. También, al precio que fija cada tienda: {"; ".join(f"{n} ({u})" for n, u in STORES_MAS)}. Compra por volumen y revendedores: matias@seamhorizon.com.
 - [Cuento sobre compartir para niños, guía gratis]({BASE}/cl/cuento-sobre-compartir-para-ninos.html): preguntas y actividades para trabajar El hipopótamo Carlos en jardines, colegios y familias.
 - [El Equilibrista de Budapest]({BASE}/el-equilibrista-de-budapest.html): Budapest, 1940. Cinco de los hombres más ricos del planeta entran a la oficina de Matt István, banquero y custodio de la Cuenta Cero, para frenar la carrera hacia la bomba atómica con dinero. Thriller histórico de espionaje y ucronía en 9 tomos (El Banquero, La Agente, La Purga, El Cuarto de Guerra, La Loba, La Alianza de la Bestia, El Fuego de Dios, El Caballo de Troya, El Equilibrista). Personajes: Matt István, Stef, Lenke Kovács. Se vende solo la edición integral, con los nueve tomos en un libro: eBook (B0H565MKHJ), tapa blanda (ISBN 9560304038). Incluida en Kindle Unlimited (suscripción de Amazon). Los tomos no se venden por separado. Dedicada a Stefanie.
 - [The Budapest Tightrope Walker]({BASE}/the-budapest-tightrope-walker.html): English Complete Edition of El Equilibrista de Budapest, by Matías Esteban Nemeth. WWII historical spy thriller and alternate history. Kindle (B0H54KXNSQ), Kindle Unlimited.
