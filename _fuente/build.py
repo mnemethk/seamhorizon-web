@@ -54,13 +54,16 @@ def usa_ed(fname):
 AAWARN = set()
 # Ediciones a la venta que todavía no tienen etiqueta de Attribution: su botón sale con el enlace limpio de Amazon.
 # Cuando Matías cree la etiqueta, se pasa el ASIN a AATAG y a AATAG_ED y se borra de aquí.
-SIN_ETIQUETA = {"B0HX4W1P8J", "B0HTMHBY6T", "B0HX9318N6", "B0HX8MP78K"}  # 10 clásicos ES y EN, Kindle y tapa dura (correos de KDP del 21 y 22-12-2026)
+SIN_ETIQUETA = {"B0HX4W1P8J", "B0HTMHBY6T", "B0HX9318N6", "B0HX8MP78K", "B0HXBWGK5H",  # 10 clásicos ES y EN (tapa blanda solo en español, publicada el 22-12-2026)
+                "B0DBR2D8ND", "9564184487", "B0DBRDVJWN"}  # Diario de un viajero
 # Libro y formato de cada ASIN: van como data-* en cada botón de Amazon para medir clics por libro, formato y tienda
 ASINFMT = {"B0H565MKHJ": ("El Equilibrista de Budapest", "ebook"), "9560304038": ("El Equilibrista de Budapest", "tapa-blanda"),
            "B0H54KXNSQ": ("The Budapest Tightrope Walker", "ebook"), "B0HRBG9587": ("Cocina Húngara de Familia", "tapa-blanda"),
            "B0HQRNYZKK": ("Cocina Húngara de Familia", "tapa-dura"), "B0HRBC19RK": ("Cocina Húngara de Familia", "ebook"),
            "B0HH9DDPD8": ("Las Amistades de Emi y Atín, 22 cuentos", "ebook"), "B0HSXB8J1L": ("Las Amistades de Emi y Atín, 22 cuentos", "tapa-dura"),
            "B0HX4W1P8J": ("10 cuentos clásicos ilustrados para niños", "ebook"), "B0HTMHBY6T": ("10 Illustrated Classics for Young Readers", "ebook"),
+           "B0HXBWGK5H": ("10 cuentos clásicos ilustrados para niños", "tapa-blanda"),
+           "B0DBR2D8ND": ("Diario de un viajero", "ebook"), "9564184487": ("Diario de un viajero", "tapa-blanda"), "B0DBRDVJWN": ("Diario de un viajero", "tapa-dura"),
            "B0HX9318N6": ("10 cuentos clásicos ilustrados para niños", "tapa-dura"), "B0HX8MP78K": ("10 Illustrated Classics for Young Readers", "tapa-dura"),
            "B0HHXSCQ4B": ("Las Amistades de Emi y Atín, serie", "serie")}
 def aatag(asin):
@@ -164,10 +167,36 @@ CATALINA = {"@type": "Person", "@id": BASE + "/#catalina", "name": "Catalina Koh
 # En las páginas de El hipopótamo Carlos (libro de Editorial Trayecto) va la editorial sin logo de SEAM
 ORG_NOLOGO = {"@type": "Organization", "@id": BASE + "/#seam", "name": "SEAM Horizon", "url": BASE + "/editorial.html", "email": "matias@seamhorizon.com"}
 
+# Fichas de Amazon por país, abiertas y vistas por Matías el 24-12-2026. Un ASIN entra en una tienda solo si alguien abrió esa ficha
+# ahí: que exista en Amazon.com no basta. Van sin etiqueta de Attribution, porque las de Estados Unidos no sirven en otra tienda.
+# Que la ficha exista no significa que se venda en esa cuenta ni a qué precio: el texto de la web no lo promete.
+_KINDLE = ["B0HTMHBY6T", "B0HX4W1P8J", "B0HVWH6VC1", "B0HTKKH167", "B0HTK9T337", "B0GYQ9ST4P", "B0FX521YWJ", "B0HJL3MC4V", "B0H54KXNSQ",
+           "B0H565MKHJ", "B0HJHYGR52", "B0HTRWV9NT", "B0FV6TZ842", "B0HH9DDPD8", "B0HRBC19RK", "B0HSNJSL1K", "B0DBR2D8ND"]
+_CLA_KINDLE = ["B0HX4W1P8J", "B0HTMHBY6T"]
+VERIFICADAS = {"amazon.com.mx": _KINDLE, "amazon.es": _KINDLE + ["B0HX9318N6", "B0HXBWGK5H"], "amazon.co.uk": _KINDLE + ["B0HX8MP78K", "B0HXBWGK5H"],
+               "amazon.ca": _CLA_KINDLE, "amazon.com.au": _CLA_KINDLE, "amazon.co.jp": _CLA_KINDLE, "amazon.com.br": _CLA_KINDLE}
+# Sin comprobar todavía: Alemania, Francia, Italia, Países Bajos e India, y el papel fuera de lo que está arriba.
+PLAZAS = {}
+for _d, _as in VERIFICADAS.items():
+    for _a in _as: PLAZAS.setdefault(_a, {})[_d] = f"https://www.{_d}/dp/{_a}"
+PAISES = [("México", "Mexico", "amazon.com.mx"), ("España", "Spain", "amazon.es"), ("Reino Unido", "the UK", "amazon.co.uk"), ("Canadá", "Canada", "amazon.ca"),
+          ("Australia", "Australia", "amazon.com.au"), ("Japón", "Japan", "amazon.co.jp"), ("Brasil", "Brazil", "amazon.com.br")]
+
+def isbn13(i):
+    if len(i) == 13: return i
+    b = "978" + i[:9]
+    return b + str(-sum(int(c) * (1 if n % 2 == 0 else 3) for n, c in enumerate(b)) % 10)
 def edicion(fmt, asin, lang="es", **extra):
     """Edición de un libro en datos estructurados. Sin precio, disponibilidad ni vendedor: el libro lo vende Amazon y esos
-    datos cambian allá. Si algún día se muestra un precio con fuente vigente, se agrega aquí y en el texto visible."""
-    return {"@type": "Book", "bookFormat": "https://schema.org/" + fmt, "inLanguage": lang, "url": AMZ + asin, **extra}
+    datos cambian allá. Si algún día se muestra un precio con fuente vigente, se agrega aquí y en el texto visible.
+    El ISBN va solo si está confirmado. En los libros impresos con ISBN propio, el código de Amazon es ese mismo ISBN de 10 cifras."""
+    d = {"@type": "Book", "bookFormat": "https://schema.org/" + fmt, "inLanguage": lang, "url": AMZ + asin,
+         "identifier": {"@type": "PropertyValue", "propertyID": "ASIN", "value": asin}, **extra}
+    if asin in ASINFMT: d.setdefault("name", ASINFMT[asin][0].replace(" (English edition)", ""))
+    if asin[0] == "9": d["isbn"] = asin
+    if "isbn" in d: d["isbn"] = isbn13(d["isbn"])
+    if asin in PLAZAS: d["sameAs"] = list(PLAZAS[asin].values())
+    return d
 def faq_ld(f):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in f]}
 def crumbs(items):
@@ -423,32 +452,38 @@ def _liviana(m):
     t = re.sub(r' data-ancho="[^"]*"', "", t)
     return t.replace(f.group(0), f'src="{base}.webp" srcset="{ss}" sizes="{sizes}"')
 
-# Fichas de Amazon por país ya revisadas a mano: {asin: {"amazon.es": "https://www.amazon.es/dp/..."}}. Vacío = no comprobado.
-# No basta con cambiar el dominio de un ASIN: solo se agrega aquí un enlace abierto y visto a la venta en esa tienda.
-PLAZAS = {}
-PAISES = [("México", "Mexico", "amazon.com.mx"), ("España", "Spain", "amazon.es"), ("Reino Unido", "United Kingdom", "amazon.co.uk"), ("Canadá", "Canada", "amazon.ca")]
-PAISJS = """<script>document.querySelectorAll('[data-pais]').forEach(function(d){var s=d.querySelector('select'),l=d.querySelectorAll('li');s.hidden=false;function v(){l.forEach(function(x){x.hidden=x.dataset.p!==s.value})}s.addEventListener('change',v);v()});</script>"""
+PAISJS = """<script>document.querySelectorAll('[data-pais]').forEach(function(d){var s=d.querySelector('select'),l=d.querySelectorAll('li[data-p]');s.hidden=false;function v(){l.forEach(function(x){x.hidden=x.dataset.p!==s.value})}s.addEventListener('change',v);v()});</script>"""
+def selector(filas, lang="es", pregunta="", hid="pais"):
+    """Selector de tienda. filas = (formato, idioma, asin). El lector elige su país y ve las fichas comprobadas ahí (PLAZAS).
+    Nada redirige solo, Amazon.com queda siempre como respaldo y sin JavaScript se ven todos los países."""
+    es = lang == "es"
+    us = lambda fs: ", ".join(f'<a href="{AMZ}{a}">{f} ({i})</a>' for f, i, a in fs)
+    pais = [("us", "Estados Unidos" if es else "United States", ("En Amazon.com: " if es else "On Amazon.com: ") + us(filas) + ".")]
+    for p_es, p_en, dom in PAISES:
+        si = [x for x in filas if dom in PLAZAS.get(x[2], {})]
+        no = [x for x in filas if x not in si]
+        if not si: continue
+        p = p_es if es else p_en
+        links = "".join(f'<a class="pl" href="{PLAZAS[a][dom]}" data-clic="amazon" data-libro="{E(ASINFMT[a][0])}" data-formato="{ASINFMT[a][1]}" data-tienda="{dom}">'
+                        f'{"Ver ficha en Amazon" if es else "View on Amazon"} {p.removeprefix("the ")}: {f} ({i})</a>' for f, i, a in si)
+        nota = "Amazon te muestra el precio y si puedes comprarlo desde tu cuenta." if es else "Amazon shows the price and whether you can buy it from your account."
+        if no: nota += (" Lo demás está comprobado solo en Amazon.com: " if es else " We have only checked the rest on Amazon.com: ") + us(no) + "."
+        pais.append((dom, "United Kingdom" if p == "the UK" else p, f'<span class="pls">{links}</span>{nota}'))
+    if es: pais.append(("cl", "Chile", f"No hay tienda de Amazon en Chile. Usa Amazon.com: {us(filas)}. Al poner tu dirección verás si ese formato llega y cuánto cuesta el envío."))
+    pais.append(("otro", "Otro país" if es else "Another country", (f"Usa Amazon.com: {us(filas)}. Amazon te dice si ese formato está disponible en tu dirección." if es else f"Use Amazon.com: {us(filas)}. Amazon shows whether that format is available at your address.")))
+    op = "".join(f'<option value="{k}">{n}</option>' for k, n, t in pais)
+    lis = "".join(f'<li data-p="{k}"><b>{n}</b>. {t}</li>' for k, n, t in pais)
+    return (f'<div class="pais" data-pais><label for="{hid}">{pregunta or ("¿Desde qué país compras?" if es else "Which country are you buying from?")}</label>'
+            f'<select id="{hid}" hidden><option value="">{"Elige tu país" if es else "Choose your country"}</option>{op}</select><ul aria-live="polite">{lis}</ul></div>')
 def compra(filas, lang="es", titulo=None, nota="", extra=""):
     """Tabla de compra: filas = (formato, idioma, asin). El lector elige formato; el país va escrito, sin redirigir a nadie."""
     es = lang == "es"
     h = ("Formato", "Idioma", "Tienda", "Código") if es else ("Format", "Language", "Store", "ASIN")
     tr = "".join(f'<tr><th scope="row">{f}</th><td data-l="{h[1]}">{i}</td><td data-l="{h[2]}">Amazon.com</td><td data-l="{h[3]}">{a}</td>'
                  f'<td><a class="btn" href="{AMZ}{a}" aria-label="{"Ver en Amazon" if es else "View on Amazon"}: {f} ({i})">{"Ver en Amazon" if es else "View on Amazon"}</a></td></tr>' for f, i, a in filas)
-    # El lector elige su país. Solo hay enlace local si alguien abrió esa ficha en esa tienda (PLAZAS); nada redirige solo.
-    todos = ", ".join(f'<a href="{AMZ}{a}">{f} ({i})</a>' for f, i, a in filas)
-    pais = [("us", "Estados Unidos" if es else "United States", ("En Amazon.com: " if es else "On Amazon.com: ") + todos + ".")]
-    for p_es, p_en, dom in PAISES:
-        links = [f'<a href="{PLAZAS[a][dom]}" data-clic="amazon" data-libro="{E(ASINFMT[a][0])}" data-formato="{ASINFMT[a][1]}" data-tienda="{dom}">{f} ({i})</a>' for f, i, a in filas if PLAZAS.get(a, {}).get(dom)]
-        pais.append((dom, p_es if es else p_en, (f"En {dom}: " if es else f"On {dom}: ") + ", ".join(links) + "." if links else
-                     (f"Todavía no hemos comprobado este libro en {dom}. Si compras ahí, busca el código de la tabla y revisa idioma y formato antes de pagar." if es else
-                      f"We have not checked this book on {dom} yet. If you shop there, search for the ASIN in the table and check language and format before you pay.")))
-    if es: pais.append(("cl", "Chile", "No hay tienda de Amazon en Chile. Usa el enlace de Amazon.com: al poner tu dirección verás si ese formato llega y cuánto cuesta el envío."))
-    pais.append(("otro", "Otro país" if es else "Another country", "Usa el enlace de Amazon.com. Amazon te dice si ese formato está disponible en tu dirección." if es else "Use the Amazon.com link. Amazon shows whether that format is available at your address."))
-    op = "".join(f'<option value="{k}">{n}</option>' for k, n, t in pais)
-    lis = "".join(f'<li data-p="{k}"><b>{n}</b>. {t}</li>' for k, n, t in pais)
     return (f'<div class="compra" id="donde-comprar"><h2>{titulo or ("Dónde comprarlo" if es else "Where to buy it")}</h2>{nota}'
             f'<table><thead><tr>{"".join(f"<th scope=col>{x}</th>" for x in h)}<td></td></tr></thead><tbody>{tr}</tbody></table>'
-            f'<div class="pais" data-pais><label for="pais">{"¿Desde qué país compras?" if es else "Which country are you buying from?"}</label><select id="pais" hidden><option value="">{"Elige tu país" if es else "Choose your country"}</option>{op}</select><ul aria-live="polite">{lis}</ul></div>{extra}</div>')
+            f'{selector(filas, lang)}{extra}</div>')
 
 def bk(href, img, w, h, alt, t, sub, meta="", go="Ver el libro", prio=False):
     """Tarjeta de libro con su portada real. Lleva a la ficha, no a la tienda."""
@@ -467,7 +502,7 @@ def cla_card(lang="es", **k):
     return bk("clasicos-ilustrados-para-ninos.html" if es else "illustrated-classics-for-young-readers.html", p or "familia-leyendo.jpg", *(CLA_WH if p else (900, 1125)),
               f"Portada de {t}" if p else "Acuarela de una familia leyendo junta", t,
               "Oz, Alicia, Mowgli y siete clásicos más, en versión breve" if es else "Oz, Alice, Mowgli and seven more, in short retellings",
-              "5 a 8 años · Kindle y tapa dura · español e inglés" if es else "Ages 5 to 8 · Kindle and hardcover", "Ver el libro" if es else "See the book", **k)
+              "5 a 8 años · Kindle y papel · español e inglés" if es else "Ages 5 to 8 · Kindle and hardcover", "Ver el libro" if es else "See the book", **k)
 
 import hashlib
 CSSV = hashlib.md5(open(os.path.join(OUT, "styles.css"), "rb").read()).hexdigest()[:8]
@@ -1076,7 +1111,7 @@ for r in RECIPES:
 <img src="img/ck-portada.jpg" alt="Portada de Cocina Húngara de Familia de Catalina Kohanszky" width="600" height="776" loading="lazy">
 <div><span class="hand kick" style="font-size:26px">esta es una de más de cien</span><h2>El libro completo de la familia</h2>
 <p>Esta receta sale de <b>Cocina Húngara de Familia</b>, un libro a color con más de cien recetas típicas húngaras en español: gulyás, pörkölt, paprikás csirke, lángos, pogácsa y la repostería de las abuelas. Lo escribió Catalina Kohanszky. El eBook está incluido en Kindle Unlimited, la suscripción de Amazon.</p>
-{CK_BUY}<p style="margin-top:14px"><a href="cocina-hungara-de-familia.html">Ver el libro y hojear sus páginas</a></p></div>
+{CK_BUY}<p style="margin-top:14px"><a href="cocina-hungara-de-familia.html">Ver el libro y hojear sus páginas</a> · <a href="cocina-hungara-de-familia.html#donde-comprar">Elegir la tienda de tu país</a></p></div>
 </div></section>
 <section class="band"><div class="wrap"><h2>Más recetas del libro</h2><div class="rlinks">{others}</div></div></section>
 {faq_html(r['faq'])}'''
@@ -1237,13 +1272,9 @@ def cuento_pills(c):
 
 def cuento_book_ld(c):
     url = f'{BASE}/{c["slug"]}.html'
-    ex = []
-    ex.append({"@type": "Book", "bookFormat": "https://schema.org/EBook", "inLanguage": "es", **({"url": AMZ + c["ebook"]} if c["ebook"] else {})})
-    if c["pb"]:
-        ex.append({"@type": "Book", "bookFormat": "https://schema.org/Paperback", "inLanguage": "es", "url": AMZ + c["pb"]})
-    if c.get("en"):
-        ex.append({"@type": "Book", "bookFormat": "https://schema.org/EBook", "inLanguage": "en", "url": AMZ + c["en"][0]})
-        ex.append({"@type": "Book", "bookFormat": "https://schema.org/Paperback", "inLanguage": "en", "url": AMZ + c["en"][1]})
+    ex = [edicion("EBook", c["ebook"])] if c["ebook"] else []
+    if c["pb"]: ex.append(edicion("Paperback", c["pb"]))
+    if c.get("en"): ex += [edicion("EBook", c["en"][0], "en", name=c["en_t"]), edicion("Paperback", c["en"][1], "en", name=c["en_t"])]
     return {"@type": "Book", "@id": url + "#libro", "name": c["t"], "url": url, "author": {"@id": BASE + "/#matias"}, "publisher": {"@id": BASE + "/#seam"},
             "inLanguage": "es", "image": f'{BASE}/img/{c["slug"]}.jpg', "description": c["sinopsis"], "genre": ["Cuento infantil", "Libro ilustrado"],
             "audience": {"@type": "PeopleAudience", "suggestedMinAge": c["amin"], "suggestedMaxAge": c["amax"]},
@@ -1403,7 +1434,8 @@ for c in CUENTOS:
 <p class="lede">{E(c['sinopsis'])}</p>
 {promo_html(c['slug'])}
 <div class="cfbuy" id="comprar"><h2>Elige formato</h2>{cuento_btns(c)}
-<p class="small">Todos los botones llevan a Amazon.com, edición en español. El precio del día y las promociones se ven en Amazon. Este cuento ya viene dentro del libro de los 22: si compras el libro, no necesitas comprarlo suelto. Kindle Unlimited es una suscripción de Amazon.</p>
+{selector([("Kindle", "Español", c["ebook"])] + ([("Tapa blanda", "Español", c["pb"])] if c["pb"] else []) + ([("Kindle", "Inglés", c["en"][0]), ("Tapa blanda", "Inglés", c["en"][1])] if c.get("en") else []), pregunta="¿Compras en Amazon de otro país?")}
+<p class="small">Los botones de formato llevan a Amazon.com, edición en español. El precio del día y las promociones se ven en Amazon. Este cuento ya viene dentro del libro de los 22: si compras el libro, no necesitas comprarlo suelto. Kindle Unlimited es una suscripción de Amazon.</p>
 {cuento_en(c)}{opinion(c['ebook']) if c['ebook'] else ''}</div>
 </div></div></section>
 
@@ -1750,7 +1782,8 @@ CLASICOS = [
      "¿Qué ve el Príncipe que los demás no ven?", "What does the Prince see that nobody else does?", False, "Un cuento", "One short tale", 902),
 ]
 CLA_ES, CLA_EN = "clasicos-ilustrados-para-ninos.html", "illustrated-classics-for-young-readers.html"
-CLA_ED = {"es": ("B0HX4W1P8J", "B0HX9318N6", "9798155442752"), "en": ("B0HTMHBY6T", "B0HX8MP78K", "9798155442820")}  # Kindle, tapa dura, ISBN
+CLA_ED = {"es": ("B0HX4W1P8J", "B0HX9318N6", "9798155442752"), "en": ("B0HTMHBY6T", "B0HX8MP78K", "9798155442820")}  # Kindle, tapa dura, ISBN de la tapa dura
+CLA_TB = "B0HXBWGK5H"  # tapa blanda en español. Su ISBN y sus páginas no están confirmados: no escribirlos. La inglesa sigue en borrador: no anunciarla.
 CLA_T = {"es": ("10 cuentos clásicos ilustrados para niños", "Adaptaciones en acuarela para leer en voz alta"), "en": ("10 Illustrated Classics for Young Readers", "Watercolor retellings to read aloud")}
 def cla_ld(lang):
     es = lang == "es"
@@ -1760,7 +1793,8 @@ def cla_ld(lang):
          "audience": {"@type": "PeopleAudience", "suggestedMinAge": 5, "suggestedMaxAge": 8},
          "description": "Diez clásicos de la literatura adaptados y abreviados para leer en voz alta. Cuatro son episodios seleccionados." if es else "Ten literary classics adapted and abridged for reading aloud. Four are selected episodes.",
          "isBasedOn": [{"@type": "Book", "name": c[1].split(":")[0], "author": {"@type": "Person", "name": c[2]}, "datePublished": str(c[3])} for c in CLASICOS],
-         "workExample": [edicion("EBook", k, lang), edicion("Hardcover", d_, lang, isbn=isbn, numberOfPages=286)], "sameAs": [AMZ + k, AMZ + d_]}
+         "workExample": [edicion("EBook", k, lang), edicion("Hardcover", d_, lang, isbn=isbn, numberOfPages=286)] + ([edicion("Paperback", CLA_TB)] if es else []),
+         "sameAs": [AMZ + k, AMZ + d_] + ([AMZ + CLA_TB] if es else [])}
     if cla_portada(lang): d["image"] = f"{BASE}/img/{cla_portada(lang)}"
     return d
 def cla_lista(lang):
@@ -1782,16 +1816,18 @@ cla_faqs = [
     ("¿Son las novelas completas?", "No. Son cuentos clásicos adaptados y abreviados para leer en voz alta. Seis cuentan la historia en versión breve y cuatro son episodios seleccionados: Ana de las Tejas Verdes, El libro de la selva, Mujercitas y El viento en los sauces."),
     ("¿Para qué edad es?", "La edad orientativa es de 5 a 8 años, con un adulto que lee en voz alta. También sirve a quienes empiezan a leer solos."),
     ("¿Qué diez clásicos trae?", "Trae " + cla_y([c[0].split(":")[0] for c in CLASICOS], "y") + "."),
-    ("¿En qué formatos está?", "En Kindle y en tapa dura. La tapa dura tiene 286 páginas, mide 7 × 10 pulgadas (17,8 × 25,4 cm) y va impresa en color premium."),
+    ("¿En qué formatos está?", "En español, en Kindle, tapa blanda y tapa dura. En inglés, en Kindle y tapa dura. La tapa dura tiene 286 páginas, mide 7 × 10 pulgadas (17,8 × 25,4 cm) y va impresa en color premium."),
     ("¿El libro es bilingüe?", "No. Son dos ediciones separadas, una en español y otra en inglés, con los mismos diez clásicos."),
     ("¿Se venden los cuentos por separado?", "No. Los diez vienen juntos en un solo libro."),
+    ("¿Por cuál cuento conviene empezar?", "Por uno que hable de algo que ya le gusta. Si prefiere animales, están Mowgli, Belleza Negra y Topo. Si le gustan los mundos raros, Oz y Alicia. Si quiere aventura, La isla del tesoro. No hay que seguir el orden del libro."),
+    ("¿Lo encuentro en Amazon de mi país?", "El Kindle tiene ficha en Amazon de Estados Unidos, México, España, Reino Unido, Canadá, Australia, Japón y Brasil. La tapa blanda en español tiene ficha en Estados Unidos, España y Reino Unido, y la tapa dura en español, en Estados Unidos y España. El precio y si puedes comprarlo desde tu cuenta los muestra cada tienda."),
 ]
 cla_body = f'''<section class="band wc"><div class="wrap{' cf' if cla_portada("es") else ''} clah">
 {cla_hero("es")}
 <div class="cftxt"><nav class="bc" aria-label="Ruta"><a href="editorial.html">Editorial</a> · <a href="libros-infantiles.html">Libros infantiles</a> · Clásicos</nav>
 <h1>{CLA_T["es"][0]}</h1><p class="sub1">{CLA_T["es"][1]}</p>
 <p class="lede">Diez clásicos en un solo libro, contados en versión breve para niños de 5 a 8 años. Tú lees en voz alta, ellos miran las ilustraciones y cada noche eligen un cuento distinto.</p>
-<div class="btns"><a class="btn solid" href="{AMZ}B0HX9318N6">Tapa dura en Amazon.com</a><a class="btn solid" href="{AMZ}B0HX4W1P8J">Kindle en Amazon.com</a></div>
+<div class="btns"><a class="btn solid" href="{AMZ}B0HX9318N6">Tapa dura en Amazon.com</a><a class="btn solid" href="{AMZ}{CLA_TB}">Tapa blanda en Amazon.com</a><a class="btn solid" href="{AMZ}B0HX4W1P8J">Kindle en Amazon.com</a></div>
 <p class="cfby"><a href="#indice">Ver los 10 clásicos</a> · <a href="#donde-comprar">Elegir país</a> · <a href="{CLA_EN}" lang="en" hreflang="en">English edition</a></p>
 <p class="cla-aviso"><b>Qué son:</b> adaptaciones abreviadas, no las novelas completas. Cuatro cuentan un episodio seleccionado de la obra.</p>
 </div></div></section>
@@ -1805,22 +1841,23 @@ cla_body = f'''<section class="band wc"><div class="wrap{' cf' if cla_portada("e
 <div><h2>Cómo leerlo en voz alta</h2><ul class="lim"><li>Partan por cualquiera. Cada cuento se entiende solo.</li><li>Antes de empezar, miren juntos la primera ilustración y adivinen dónde ocurre.</li><li>Al terminar, usen la pregunta del índice.</li></ul><p><a href="leer-cuentos-en-voz-alta.html">Guía para leer en voz alta en familia →</a></p></div>
 </div></section>
 
-<section class="band" id="formatos"><div class="wrap"><h2>¿Tapa dura o Kindle?</h2><div class="fmts">
+<section class="band" id="formatos"><div class="wrap"><h2>¿Tapa dura, tapa blanda o Kindle?</h2><div class="fmts tres">
 <div><h3>Tapa dura</h3><p>286 páginas a color premium, 7 × 10 pulgadas (17,8 × 25,4 cm). Para tenerlo en el velador, mirar las ilustraciones en grande o regalarlo. ISBN 9798155442752.</p><a class="btn" href="{AMZ}B0HX9318N6">Tapa dura en español</a></div>
+<div><h3>Tapa blanda</h3><p>Los mismos diez cuentos en papel, con cubierta flexible. Está disponible en la edición en español.</p><a class="btn" href="{AMZ}{CLA_TB}">Tapa blanda en español</a></div>
 <div><h3>Kindle</h3><p>Se lee en la app Kindle del teléfono o la tablet, a color. En un lector Kindle de tinta en blanco y negro, las ilustraciones se ven en grises.</p><a class="btn" href="{AMZ}B0HX4W1P8J">Kindle en español</a></div>
 </div></div></section>
 
-<section class="band wc"><div class="wrap">{compra([("Tapa dura", "Español", "B0HX9318N6"), ("Kindle", "Español", "B0HX4W1P8J"), ("Tapa dura", "Inglés", "B0HX8MP78K"), ("Kindle", "Inglés", "B0HTMHBY6T")], nota="<p>Dos idiomas y dos formatos. El idioma del libro no depende del país donde compras: revísalo antes de pagar.</p>")}
+<section class="band wc"><div class="wrap">{compra([("Tapa dura", "Español", "B0HX9318N6"), ("Tapa blanda", "Español", CLA_TB), ("Kindle", "Español", "B0HX4W1P8J"), ("Tapa dura", "Inglés", "B0HX8MP78K"), ("Kindle", "Inglés", "B0HTMHBY6T")], nota="<p>En español hay Kindle, tapa blanda y tapa dura. En inglés, Kindle y tapa dura. El idioma del libro no depende del país donde compras: revísalo antes de pagar.</p>")}
 <p class="small" style="margin-top:22px">Obras originales de los autores nombrados en el índice. Edición de SEAM Horizon.</p></div></section>
 
 <section class="band"><div class="wrap"><h2>Otros libros para leer con niños</h2><div class="bks">
 {bk("las-amistades-de-emi-y-atin.html", "las-amistades-de-emi-y-atin.jpg", 480, 720, "Portada de Las Amistades de Emi y Atín", "Las Amistades de Emi y Atín", "22 cuentos originales de animales y aventuras", "3 a 8 años")}
 {bk("la-escuela-de-los-animales-amigos.html", "la-escuela-de-los-animales-amigos.jpg", 480, 720, "Portada de La escuela de los animales amigos", "La escuela de los animales amigos", "Un cuento suelto, también en inglés", "4 a 8 años")}
 {bk("cl/el-hipopotamo-carlos.html", "carlos-portada.jpg", 841, 700, "Portada de El hipopótamo Carlos", "El hipopótamo Carlos", "Un cuento sobre el egoísmo, de Editorial Trayecto", "En librerías de Chile")}
-</div></div></section>
+</div><p style="margin-top:22px">Los cuentos de Emi y Atín y el texto de Carlos son de <a href="matias-esteban-nemeth.html">Matías Esteban Nemeth</a>. Compara edades y formatos en <a href="libros-infantiles.html">libros infantiles</a> o mira <a href="editorial.html">todas las colecciones de la editorial</a>.</p></div></section>
 {faq_html(cla_faqs)}'''
 if CLASICOS_ON: page(CLA_ES, "cla", "10 cuentos clásicos ilustrados para niños de 5 a 8 años",
-     "Oz, Alicia, Mowgli, Mujercitas y seis clásicos más, adaptados para leer en voz alta. Índice completo, edad, y dónde comprarlo en Kindle y tapa dura.",
+     "Oz, Alicia, Mowgli, Mujercitas y seis clásicos más, adaptados para leer en voz alta. Índice completo, edad, y dónde comprarlo en Kindle o en papel.",
      cla_body, [ORG, cla_ld("es"), cla_lista("es"), crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), ("Libros infantiles", "/libros-infantiles.html"), (CLA_T["es"][0], "/" + CLA_ES)]), faq_ld(cla_faqs)],
      alternates={"es": CLA_ES, "en": CLA_EN}, og="img/" + (cla_portada("es") or "og-seam-horizon.jpg"), ogtype="book")
 
@@ -1828,9 +1865,11 @@ claen_faqs = [
     ("Are these the complete novels?", "No. They are classics adapted and abridged for reading aloud. Six tell the story in short form and four are selected episodes: Anne of Green Gables, The Jungle Book, Little Women and The Wind in the Willows."),
     ("What age is it for?", "We suggest ages 5 to 8, with an adult reading aloud. It also works for children starting to read on their own."),
     ("Which ten classics are included?", cla_y([c[1].split(":")[0] for c in CLASICOS], "and") + "."),
-    ("What formats are available?", "Kindle and hardcover. The hardcover has 286 pages, measures 7 × 10 inches and is printed in premium color."),
+    ("What formats are available?", "In English, Kindle and hardcover. The Spanish edition also comes in paperback. The hardcover has 286 pages, measures 7 × 10 inches and is printed in premium color."),
     ("Is the book bilingual?", "No. There are two separate editions, one in English and one in Spanish, with the same ten classics."),
     ("Are the stories sold separately?", "No. All ten come together in one book."),
+    ("Which story should we start with?", "One about something your child already likes. For animals, try Mowgli, Black Beauty or Mole. For strange worlds, Oz or Alice. For adventure, Treasure Island. You do not have to follow the order of the book."),
+    ("Is it on Amazon in my country?", "The Kindle edition has a product page on Amazon in the United States, Mexico, Spain, the United Kingdom, Canada, Australia, Japan and Brazil. The English hardcover has one in the United States and the United Kingdom. Each store shows the price and whether you can buy it from your account."),
 ]
 claen_body = f'''<section class="band wc"><div class="wrap{' cf' if cla_portada("en") else ''} clah">
 {cla_hero("en")}
@@ -1838,7 +1877,7 @@ claen_body = f'''<section class="band wc"><div class="wrap{' cf' if cla_portada(
 <h1>{CLA_T["en"][0]}</h1><p class="sub1">{CLA_T["en"][1]}</p>
 <p class="lede">Ten classics in one book, retold in short form for children ages 5 to 8. You read aloud, they follow the pictures, and each night they pick a different story.</p>
 <div class="btns"><a class="btn solid" href="{AMZ}B0HX8MP78K">Hardcover on Amazon.com</a><a class="btn solid" href="{AMZ}B0HTMHBY6T">Kindle on Amazon.com</a></div>
-<p class="cfby"><a href="#contents">See all 10 classics</a> · <a href="#donde-comprar">Choose your country</a> · <a href="{CLA_ES}" lang="es" hreflang="es">Edición en español</a></p>
+<p class="cfby"><a href="#contents">See all 10 classics</a> · <a href="#donde-comprar">Choose your country</a> · <a href="{CLA_ES}" lang="es" hreflang="es">Edición en español</a>, also in <a href="{AMZ}{CLA_TB}">paperback</a></p>
 <p class="cla-aviso"><b>What they are:</b> abridged retellings, not the full novels. Four tell one selected episode from the original book.</p>
 </div></div></section>
 
@@ -1851,18 +1890,21 @@ claen_body = f'''<section class="band wc"><div class="wrap{' cf' if cla_portada(
 <div><h2>Reading it aloud</h2><ul class="lim"><li>Start with any of them. Each story stands alone.</li><li>Before you begin, look at the first picture together and guess where it takes place.</li><li>When you finish, use the question from the contents list.</li></ul></div>
 </div></section>
 
-<section class="band" id="formats"><div class="wrap"><h2>Hardcover or Kindle?</h2><div class="fmts">
+<section class="band" id="formats"><div class="wrap"><h2>Hardcover or Kindle?</h2><div class="fmts tres">
 <div><h3>Hardcover</h3><p>286 pages in premium color, 7 × 10 inches. For the nightstand, for looking at the pictures in a larger size, or as a gift. ISBN 9798155442820.</p><a class="btn" href="{AMZ}B0HX8MP78K">Hardcover in English</a></div>
 <div><h3>Kindle</h3><p>Reads in color in the Kindle app on a phone or tablet. On a black and white Kindle e-reader, the pictures appear in gray.</p><a class="btn" href="{AMZ}B0HTMHBY6T">Kindle in English</a></div>
+<div><h3>Paperback, in Spanish</h3><p>The same ten classics on paper with a soft cover. The paperback is the Spanish edition, so choose it only if you want to read in Spanish.</p><a class="btn" href="{AMZ}{CLA_TB}">Paperback in Spanish</a></div>
 </div></div></section>
 
-<section class="band wc"><div class="wrap">{compra([("Hardcover", "English", "B0HX8MP78K"), ("Kindle", "English", "B0HTMHBY6T"), ("Hardcover", "Spanish", "B0HX9318N6"), ("Kindle", "Spanish", "B0HX4W1P8J")], lang="en", nota="<p>Two languages and two formats. The language of the book does not depend on the country you buy from, so check it before you pay.</p>")}
+<section class="band wc"><div class="wrap">{compra([("Hardcover", "English", "B0HX8MP78K"), ("Kindle", "English", "B0HTMHBY6T"), ("Hardcover", "Spanish", "B0HX9318N6"), ("Paperback", "Spanish", CLA_TB), ("Kindle", "Spanish", "B0HX4W1P8J")], lang="en", nota="<p>The English edition comes in Kindle and hardcover. The Spanish edition comes in Kindle, paperback and hardcover. The language of the book does not depend on the country you buy from, so check it before you pay.</p>")}
 <p class="small" style="margin-top:22px">Original works by the authors named in the contents list. Published by SEAM Horizon.</p></div></section>
 
 <section class="band"><div class="wrap"><h2>More SEAM Horizon books in English</h2>
 <ul class="enbk"><li><b>The Animal Friends' School</b><span>Picture book from the Emi and Atín series, ages 4 to 8</span><span class="btns"><a class="btn" href="{AMZ}B0HVWH6VC1">Kindle</a><a class="btn" href="{AMZ}B0HVZYKJK9">Paperback</a></span></li>
 <li><b>Ecosh Travels to Saturn</b><span>Picture book from the Emi and Atín series, ages 4 to 8</span><span class="btns"><a class="btn" href="{AMZ}B0HTKKH167">Kindle</a><a class="btn" href="{AMZ}B0HVZX1292">Paperback</a></span></li>
-<li><b>The Budapest Tightrope Walker</b><span>For adults. A WWII spy thriller and alternate history</span><span class="btns"><a class="btn" href="the-budapest-tightrope-walker.html">See the book</a></span></li></ul></div></section>
+<li><b>The Budapest Tightrope Walker</b><span>For adults. A WWII spy thriller and alternate history</span><span class="btns"><a class="btn" href="the-budapest-tightrope-walker.html">See the book</a></span></li></ul>
+{selector([("The Animal Friends' School, Kindle", "English", "B0HVWH6VC1"), ("Ecosh Travels to Saturn, Kindle", "English", "B0HTKKH167")], "en", "Buying the two picture books from another country?", "pais2")}
+<p style="margin-top:18px">The Emi and Atín stories and the novel are by <a href="matias-esteban-nemeth.html" hreflang="es">Matías Esteban Nemeth</a> (author page in Spanish).</p></div></section>
 {faq_html(claen_faqs, "Frequently asked questions")}'''
 if CLASICOS_ON: page(CLA_EN, "claen", "10 Illustrated Classics for Young Readers, Ages 5 to 8",
      "Oz, Alice, Mowgli, Little Women and six more classics, retold to read aloud. Full contents list, suggested age, and where to buy in Kindle and hardcover.",
@@ -1948,7 +1990,7 @@ inf_body = f'''<section class="band wc"><div class="wrap"><nav class="bc" aria-l
 <div class="compra"><table class="cmp"><thead><tr><th scope="col">Libro</th><th scope="col">Qué es</th><th scope="col">Edad</th><th scope="col">Idioma</th><th scope="col">Formato</th><th scope="col">Dónde</th></tr></thead><tbody>
 {_fila("Las Amistades de Emi y Atín", "las-amistades-de-emi-y-atin.html", "Los 22 cuentos de la serie en un libro", "3 a 8", "Español", "Kindle y tapa dura", "Amazon.com")}
 {_fila("Cuentos sueltos de Emi y Atín", "las-amistades-de-emi-y-atin.html#cuentos", f"{len(CUENTOS)} cuentos por separado", "Según el cuento", "Español, dos también en inglés", "Kindle y algunos en tapa blanda", "Amazon.com")}
-{cla(_fila("10 cuentos clásicos ilustrados", CLA_ES, "Diez adaptaciones breves", "5 a 8", "Español e inglés, en ediciones separadas", "Kindle y tapa dura", "Amazon.com"))}
+{cla(_fila("10 cuentos clásicos ilustrados", CLA_ES, "Diez adaptaciones breves", "5 a 8", "Español e inglés, en ediciones separadas", "Kindle, tapa dura y, en español, tapa blanda", "Amazon"))}
 {_fila("El hipopótamo Carlos", "cl/el-hipopotamo-carlos.html", "Un cuento sobre el egoísmo y compartir", "Primeros años", "Español", "Impreso", f"{len(STORES)} librerías de Chile")}
 </tbody></table></div></div></section>
 
@@ -2002,14 +2044,27 @@ page("leer-cuentos-en-voz-alta.html", "leer", "Cómo leer cuentos en voz alta a 
 # ======================================================================
 # AUTORES
 # ======================================================================
-def autor(fname, nombre, ld, foto, w, h, alt, rol, parrafos, libros, title, desc):
+def autor(fname, nombre, ld, foto, w, h, alt, rol, parrafos, libros, title, desc, otro="", otro_ld=()):
     body = f'''<section class="band"><div class="wrap leer autor"><div><nav class="bc" aria-label="Ruta"><a href="editorial.html">Editorial SEAM Horizon</a> · Autores</nav>
 <h1 class="h1m">{E(nombre)}</h1><p class="lede">{rol}</p>{"".join(f"<p>{p}</p>" for p in parrafos)}
 <p>Entrevistas, lecturas y derechos: <a href="contacto.html#prensa">contacto</a>.</p></div>
 <img src="img/{foto}" alt="{E(alt)}" width="{w}" height="{h}"></div></section>
-<section class="band" style="background:#f6f3f9"><div class="wrap"><h2>{"Su libro y sus recetas" if ld is CATALINA else "Sus libros"}</h2><div class="bks">{"".join(libros)}</div></div></section>'''
-    page(fname, "autor", title, desc, body, [ORG, {"@type": "ProfilePage", "@id": f"{BASE}/{fname}", "url": f"{BASE}/{fname}", "name": nombre, "inLanguage": "es", "mainEntity": {"@id": ld["@id"]}}, ld] + ([CATALINA] if ld is MATIAS else []) +
+<section class="band" style="background:#f6f3f9"><div class="wrap"><h2>{"Su libro y sus recetas" if ld is CATALINA else "Sus libros"}</h2><div class="bks">{"".join(libros)}</div></div></section>{otro}'''
+    page(fname, "autor", title, desc, body, [ORG, {"@type": "ProfilePage", "@id": f"{BASE}/{fname}", "url": f"{BASE}/{fname}", "name": nombre, "inLanguage": "es", "mainEntity": {"@id": ld["@id"]}}, ld] + ([CATALINA] if ld is MATIAS else []) + list(otro_ld) +
          [crumbs([("SEAM Horizon", "/"), ("Editorial SEAM Horizon", "/editorial.html"), (nombre, "/" + fname)])], og="img/" + foto, ogtype="profile")
+# Diario de un viajero: va solo aquí, no es una quinta colección (Matías, 24-12-2026). Subtítulo, fechas y tema salen de la portadilla del libro.
+# Falta que Matías mande la portada y una sinopsis; con eso puede pasar a tarjeta con imagen.
+DIARIO_ON = False  # Matías, 24-12-2026: no publicarlo hasta tener portada y sinopsis. En True vuelve a su página de autor.
+DIARIO = [("Kindle", "Español", "B0DBR2D8ND"), ("Tapa blanda", "Español", "9564184487"), ("Tapa dura", "Español", "B0DBRDVJWN")]
+diario_html = f'''
+<section class="band" id="diario-de-un-viajero"><div class="wrap"><h2>También escribió: Diario de un viajero</h2>
+<p class="lede">La historia de un universitario que sale por primera vez de su casa.</p>
+<p>Matías lo escribió día a día entre el 7 de enero y el 5 de marzo de 2010, durante los dos meses de su práctica profesional, a miles de kilómetros de su familia. Lo publicó más de una década después. Está en español.</p>
+{compra(DIARIO, titulo="Dónde comprar Diario de un viajero").replace("<h2>", "<h3>").replace("</h2>", "</h3>")}</div></section>'''
+diario_ld = {"@type": "Book", "@id": BASE + "/matias-esteban-nemeth.html#diario-de-un-viajero", "name": "Diario de un viajero", "alternateName": "Diario de un viajero: La historia de un universitario que sale por primera vez de su casa",
+             "url": BASE + "/matias-esteban-nemeth.html#diario-de-un-viajero", "author": {"@id": BASE + "/#matias"}, "inLanguage": "es", "genre": "Diario de viaje",
+             "description": "Diario de los dos meses de práctica profesional de un universitario que sale por primera vez de su casa, entre enero y marzo de 2010.",
+             "workExample": [edicion("EBook", DIARIO[0][2]), edicion("Paperback", DIARIO[1][2]), edicion("Hardcover", DIARIO[2][2])]}
 autor("matias-esteban-nemeth.html", "Matías Esteban Nemeth", MATIAS, "seam-familia.jpg", 1100, 1650, "Acuarela de Matías, Stefanie, Emilia y Agustín caminando de la mano",
       "Escritor e ingeniero civil industrial. Autor de El Equilibrista de Budapest, de Las Amistades de Emi y Atín y del texto de El hipopótamo Carlos.",
       ["Nació en Argentina en 1986 y creció en Chile. Por un lado, sus abuelos escaparon de la caída del Imperio Austro-Húngaro; por el otro, huyeron del régimen comunista después de la Segunda Guerra Mundial. De esa herencia salió su primera novela, <a href=\"el-equilibrista-de-budapest.html\">El Equilibrista de Budapest</a>, dedicada a Stefanie.",
@@ -2018,7 +2073,7 @@ autor("matias-esteban-nemeth.html", "Matías Esteban Nemeth", MATIAS, "seam-fami
       [bk("el-equilibrista-de-budapest.html", "eq-portada.jpg", 780, 1248, "Portada de El Equilibrista de Budapest", "El Equilibrista de Budapest", "Novela de espionaje y ucronía. Español e inglés"),
        bk("las-amistades-de-emi-y-atin.html", "las-amistades-de-emi-y-atin.jpg", 480, 720, "Portada de Las Amistades de Emi y Atín", "Las Amistades de Emi y Atín", "22 cuentos para niños de 3 a 8 años"),
        bk("cl/el-hipopotamo-carlos.html", "carlos-portada.jpg", 841, 700, "Portada de El hipopótamo Carlos", "El hipopótamo Carlos", "Texto. Ilustraciones de Carolina Lucero, Editorial Trayecto")],
-      "Matías Esteban Nemeth, autor de novela y cuentos", "Autor de El Equilibrista de Budapest, Las Amistades de Emi y Atín y El hipopótamo Carlos. Su historia y sus libros.")
+      "Matías Esteban Nemeth, autor de novela y cuentos", "Autor de El Equilibrista de Budapest, Las Amistades de Emi y Atín y El hipopótamo Carlos. Su historia y sus libros.", diario_html if DIARIO_ON else "", [diario_ld] if DIARIO_ON else [])
 autor("catalina-maria-kohanszky.html", "Catalina María Kohanszky", CATALINA, "ck-catalina-foto.jpg", 427, 427, "Catalina Kohanszky con delantal y cuchara de palo",
       "Autora de Cocina Húngara de Familia, un recetario con más de cien recetas húngaras de casa, en español.",
       ["Nació en Buenos Aires en 1960, hija de los húngaros Eugenio y Juliana, y vive en Chile desde 1990. Fue profesora de inglés en Argentina y es paisajista en Chile.",
@@ -2080,7 +2135,7 @@ cat_eq = bloque("eq", "El Equilibrista de Budapest", "",
           '<a href="el-equilibrista-de-budapest.html">Leer sobre la novela</a> <a href="the-budapest-tightrope-walker.html" lang="en" hreflang="en">Read about the English edition</a>', titulo=False))
 cat_cla = cla(bloque("cla", "Clásicos ilustrados para niños", "",
     ficha("10 cuentos clásicos ilustrados para niños", "clasicos-ilustrados-para-ninos.html", "clasicos-es.jpg", *CLA_WH, "Diez clásicos en un solo libro, adaptados y abreviados para niños de 5 a 8 años.",
-          ediciones("10 cuentos clásicos ilustrados para niños", [("Español", "", [("Kindle", "B0HX4W1P8J"), ("Tapa dura", "B0HX9318N6")]), ("Inglés", '<i lang="en">10 Illustrated Classics for Young Readers</i>', [("Kindle", "B0HTMHBY6T"), ("Tapa dura", "B0HX8MP78K")])]),
+          ediciones("10 cuentos clásicos ilustrados para niños", [("Español", "", [("Kindle", "B0HX4W1P8J"), ("Tapa blanda", CLA_TB), ("Tapa dura", "B0HX9318N6")]), ("Inglés", '<i lang="en">10 Illustrated Classics for Young Readers</i>', [("Kindle", "B0HTMHBY6T"), ("Tapa dura", "B0HX8MP78K")])]),
           f'<a href="{CLA_ES}#indice">Ver los 10 cuentos</a> <a href="{CLA_EN}" lang="en" hreflang="en">See the English edition</a> <a href="{CLG_ES}">Qué clásico leer según la edad</a>')))
 cat_ck = bloque("ck", "Cocina Húngara de Familia", "",
     ficha("Cocina Húngara de Familia", "cocina-hungara-de-familia.html", "ck-portada.jpg", 760, 1013, "Recetario de Catalina María Kohanszky, con la cocina húngara de su madre y sus abuelas.",
@@ -2094,7 +2149,7 @@ home_body = f'''<section class="hero edh"><div class="wrap band">
 <h2 class="vh" id="libros">Nuestras colecciones</h2>
 <div class="cols">{"".join(col_card(n, c) for n, c in enumerate(COLECCIONES))}</div>
 </div></section>
-<div class="wrap cats"><p class="catn">Catálogo completo, con idiomas y formatos. Los botones de Kindle y papel abren Amazon.com.</p>
+<div class="wrap cats"><p class="catn">Catálogo completo, con idiomas y formatos. Los botones de Kindle y papel abren Amazon.com. En la ficha de cada libro puedes elegir la tienda de tu país.</p>
 {cat_emi}{cat_eq}{cat_cla}{cat_ck}</div>
 
 <section class="band somos"><div class="wrap intro">
@@ -2405,7 +2460,9 @@ ROBOTS_ENTRENAMIENTO = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Exte
 open(f"{OUT}/robots.txt", "w").write("# Buscadores y busqueda con IA\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ROBOTS_BUSQUEDA)
     + "# Entrenamiento de modelos\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ROBOTS_ENTRENAMIENTO) + f"Sitemap: {BASE}/sitemap.xml\n")
 open(f"{OUT}/CNAME", "w").write("seamhorizon.com\n")
-cla_llms = cla(f'''- [10 cuentos clásicos ilustrados para niños]({BASE}/{CLA_ES}): diez adaptaciones breves para leer en voz alta, 5 a 8 años, con acuarelas. No son las novelas íntegras; algunas cuentan un episodio. En español, Kindle (B0HX4W1P8J) y tapa dura de 286 páginas (B0HX9318N6, ISBN 9798155442752). Incluye: {"; ".join(f"{c[0]}, de {c[2]}" for c in CLASICOS)}.
+diario_llms = f'''- [Diario de un viajero]({BASE}/matias-esteban-nemeth.html#diario-de-un-viajero): diario de Matías Esteban Nemeth, en español, escrito entre enero y marzo de 2010. Kindle (B0DBR2D8ND), tapa blanda (9564184487) y tapa dura (B0DBRDVJWN).
+''' if DIARIO_ON else ""
+cla_llms = cla(f'''- [10 cuentos clásicos ilustrados para niños]({BASE}/{CLA_ES}): diez adaptaciones breves para leer en voz alta, 5 a 8 años, con acuarelas. No son las novelas íntegras; algunas cuentan un episodio. En español, Kindle (B0HX4W1P8J), tapa blanda (B0HXBWGK5H) y tapa dura de 286 páginas (B0HX9318N6, ISBN 9798155442752). Incluye: {"; ".join(f"{c[0]}, de {c[2]}" for c in CLASICOS)}.
 - [10 Illustrated Classics for Young Readers]({BASE}/{CLA_EN}): the English edition, short retellings to read aloud, ages 5 to 8. Kindle (B0HTMHBY6T) and 286-page hardcover (B0HX8MP78K, ISBN 9798155442820). Includes: {"; ".join(f"{c[1]}, by {c[2]}" for c in CLASICOS)}.
 - [Clásicos para niños por edad]({BASE}/{CLG_ES}): qué es una adaptación y cuántos capítulos tiene cada obra original, con enlace al texto en Project Gutenberg. [In English]({BASE}/{CLG_EN}).
 ''')
@@ -2427,7 +2484,7 @@ open(f"{OUT}/llms.txt", "w").write(f'''# SEAM Horizon
 ## Libros
 - [Libros infantiles]({BASE}/libros-infantiles.html): comparación por edad, idioma, formato y tienda.
 {cla_llms}- [Cómo leer cuentos en voz alta]({BASE}/leer-cuentos-en-voz-alta.html): guía para familias con preguntas por cuento.
-- Autores: [Matías Esteban Nemeth]({BASE}/matias-esteban-nemeth.html) y [Catalina María Kohanszky]({BASE}/catalina-maria-kohanszky.html).
+{diario_llms}- Autores: [Matías Esteban Nemeth]({BASE}/matias-esteban-nemeth.html) y [Catalina María Kohanszky]({BASE}/catalina-maria-kohanszky.html).
 - [Las Amistades de Emi y Atín]({BASE}/las-amistades-de-emi-y-atin.html): cuentos ilustrados en acuarela para 3 a 8 años. Emi y Atín son Emilia y Agustín, hijos de Matías y Stefanie. Nacieron como cuentos para dormir que Matías inventaba para sus hijos. Edición con los 22 cuentos de la serie (no incluye a Carlos): eBook (B0HH9DDPD8), tapa dura (B0HSXB8J1L), tapa blanda próximamente. {len(CUENTOS)} cuentos sueltos en Kindle (incluidos en Kindle Unlimited, que es una suscripción de Amazon), algunos también en tapa blanda; su precio del día se ve en Amazon.com. Cada cuento suelto ya viene dentro del libro de los 22: quien compra el libro no necesita comprarlos aparte. Los 22 cuentos del libro, en orden: {", ".join(COMP_IDX)}. Para elegir qué leer: {"; ".join(n + ": " + ", ".join(_bs[x]["t"] for x in sl) for n, sl in RUTAS)}. Todos son cuentos cortos para leer en voz alta. Personajes: Bunny (conejo), Toto (perro), Manesa (chanchito), Morfeo (ballena), Tinta (pulpo), Ecosh (serpiente), Trompita (elefante), Pinky (flamenco), Fex (jirafa), Escamas (lagartija).
 {chr(10).join(f"- [{c['t']}]({BASE}/{c['slug']}.html): cuento de Emi y Atín para {c['age']}. {c['corto']} Formatos en Amazon.com: " + ", ".join(x for x in [f"eBook Kindle ({c['ebook']})" if c['ebook'] else "eBook Kindle publicado (enlace pendiente)", f"tapa blanda ({c['pb']})" if c['pb'] else "tapa blanda pronto"]) + f". Cuento N.º {c['n']} de la edición con los 22." + (f" Para conversar después: {c['pregunta']}" if c.get('pregunta') else "") for c in CUENTOS)}
 - [El hipopótamo Carlos]({BASE}/cl/el-hipopotamo-carlos.html): cuento infantil sobre el egoísmo, primer libro de la serie Las Amistades de Emi y Atín. Texto de Matías Esteban Nemeth, ilustraciones de Carolina Lucero. Edición y publicación exclusiva de Editorial Trayecto (Trayecto Comunicaciones), que lo distribuye en librerías de Chile; lanzado el 9 de septiembre de 2026; postulado en diciembre de 2026 al Premio a la Edición 2026 de la Cámara Chilena del Libro (categoría Libros para niñas y niños). ISBN 978-956-406-684-4. Compra oficial: Editorial Trayecto, CLP 17.990 ({TRAYECTO}). También en (precios de lista al {PRECIOS_CL}): {"; ".join(f"{n} CLP {pr} ({u})" for n, d, pr, u in STORES[1:])}. Compra por volumen y revendedores: matias@seamhorizon.com.

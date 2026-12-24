@@ -55,10 +55,10 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - Sin precios fijos de Amazon. SEAM no figura como vendedor. Los precios de Carlos en Chile llevan fecha en `PRECIOS_CL`: revisarlos y cambiarla.
 - Clásicos: ES Kindle `B0HX4W1P8J` y tapa dura `B0HX9318N6`; EN Kindle `B0HTMHBY6T` y tapa dura `B0HX8MP78K`. Índice, episodios y formatos confirmados por Matías el 22-12. Están en `SIN_ETIQUETA` (enlace limpio) hasta tener etiqueta propia de Attribution. Datos en `CLASICOS`, `CLA_ED` y `CLA_T`.
 - Portadas de los clásicos: `img/clasicos-es.jpg` e `img/clasicos-en.jpg`, frente de las cubiertas finales que envió Matías el 22-12, sin la franja de sangrado del borde derecho. Si cambian, ajustar `CLA_WH` y correr `imagenes.py` y `build.py`. No usar las portadas de los EPUB de prueba.
-- Tapa blanda de los clásicos: no anunciarla hasta que KDP la publique y Matías lo confirme.
+- Tapa blanda de los clásicos: la edición en español (`B0HXBWGK5H`, `CLA_TB`) está publicada desde el 22-12-2026. Su ISBN y su número de páginas no están confirmados: no escribirlos. La edición en inglés sigue en borrador: no anunciarla.
 - Las ilustraciones de los clásicos se hicieron con IA: no nombrar ilustrador ni decir que son pintadas a mano. No atribuir a Matías las obras originales.
 - Guía `clasicos-para-ninos-por-edad.html` / `classics-for-kids-by-age.html`: capítulos contados en Project Gutenberg el 22-12.
-- `compra()` arma la tabla por formato y el selector de país. `PLAZAS` está vacío a propósito: un país entra solo cuando alguien abrió esa ficha en esa tienda. Nunca cambiar el dominio de un ASIN a mano.
+- `compra()` arma la tabla por formato y `selector()` el selector de tienda por país (también en las fichas de cuentos). Un enlace a otra tienda sale de `VERIFICADAS`, que solo tiene fichas abiertas por una persona en esa tienda. Nunca cambiar el dominio de un ASIN a mano. `revisar.py` falla si aparece una ficha que no está ahí.
 - robots.txt separa buscadores (Googlebot, Bingbot, OAI-SearchBot) de entrenamiento (GPTBot, ClaudeBot, Google-Extended). Hoy todos pueden leer; bloquear entrenamiento es decisión de Matías y no afecta a los buscadores.
 - Clics de salida: `medicion/clics.gs` trae los pasos. Mientras `CLIC_EP` esté vacío no se envía nada.
 - Las URL antiguas siguen iguales. GitHub Pages no hace 301: las 5 redirecciones que ya existían son páginas con meta refresh y canonical.
@@ -66,3 +66,10 @@ Nunca editar los .html de la raíz a mano: el generador los sobrescribe.
 - **Portada (`index.html`)**: regla de Matías del 22-12-2026. Exactamente dos accesos de igual tamaño, Editorial y Representaciones Comerciales, visibles en la primera pantalla. No poner libros sueltos, colecciones ni destacados ahí: el catálogo y los clásicos van en `editorial.html`.
 - **Editorial (`editorial.html`)**: regla de Matías del 22-12-2026. Cuadrícula de cuatro tarjetas (Emi y Atín, El Equilibrista, Clásicos, Cocina) y después un bloque de catálogo por colección, en ese orden. Un libro es una sola ficha: idiomas y formatos van agrupados dentro (`ediciones()`), nunca como títulos distintos. Carlos va una sola vez, en Emi y Atín. Se arma en build.py después de `CUENTOS` y `RECIPES`.
 - El inicio se enlaza siempre como `/` (build.py lo cambia solo). El sitemap lista solo imágenes que la página muestra; si falta una, build.py avisa y la omite.
+
+## 24-12-2026 · Tiendas por país, tapa blanda y Diario de un viajero (rama `seo-internacional-dic24`)
+
+- `VERIFICADAS` (build.py): 63 fichas comprobadas por Matías el 24-12. Los 17 Kindle en México, España y Reino Unido; los dos Kindle de clásicos también en Canadá, Australia, Japón y Brasil; en papel, `B0HX9318N6` y `B0HXBWGK5H` en España, `B0HX8MP78K` y `B0HXBWGK5H` en Reino Unido. Alemania, Francia, Italia, Países Bajos e India: sin comprobar.
+- Las otras tiendas van con enlace limpio: las etiquetas de Attribution son solo de Amazon.com. El botón dice "Ver ficha en Amazon [país]" y el texto no promete precio ni disponibilidad. Nada redirige solo y no hay páginas por país.
+- `edicion()` agrega a cada edición su ASIN, el ISBN de 13 cifras si está confirmado y las fichas de otras tiendas (`sameAs`).
+- Diario de un viajero (`DIARIO`): oculto con `DIARIO_ON = False` hasta que Matías mande portada y sinopsis (decisión del 24-12). Cuando se active, va solo en la página de autor de Matías. No es una quinta colección de la editorial.

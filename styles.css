@@ -1179,9 +1179,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
 .sub1{font:500 clamp(18px,1.7vw,22px)/1.35 Fredoka,sans-serif;color:#3b5470;margin:-6px 0 12px}
 .fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(24px,4vw,60px);margin-top:20px}.fmts h3{margin:0 0 6px}.fmts p{margin:0 0 12px;font-size:17px;line-height:1.5}
 .pais{margin-top:20px}.pais label{display:block;font-weight:600;margin-bottom:8px}.pais select{font:inherit;font-size:17px;min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;max-width:100%}.pais option{color:#16151d;background:#fff}
+.fmts.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.compra h3{margin:0 0 6px}
+.pls{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:4px 0}.pl{display:inline-flex;align-items:center;min-height:44px}
 .pais ul{list-style:none;margin:12px 0 0;padding:0}.pais li{max-width:70ch;margin-bottom:8px;line-height:1.5}
 .obras{width:100%;border-collapse:collapse;font-size:17px;line-height:1.4;margin-top:20px}.obras th,.obras td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid #d6e7f4;font-weight:400}.obras thead th{font-size:14px;font-weight:600;opacity:.75}.obras tbody th{font-weight:600}
-@media(max-width:760px){.dest{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:26px}.dcaps{justify-content:center}.dcaps img{width:min(34vw,140px)}.dest p{font-size:17px}.fmts{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.fmts.tres{grid-template-columns:minmax(0,1fr)}.dest{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:26px}.dcaps{justify-content:center}.dcaps img{width:min(34vw,140px)}.dest p{font-size:17px}.fmts{grid-template-columns:minmax(0,1fr)}
  .obras thead{display:none}.obras tr{display:block;padding:12px 0;border-bottom:1px solid #d6e7f4}.obras th,.obras td{display:block;border:0;padding:0 0 4px}.obras td::before{content:attr(data-l) ": ";font-weight:600;font-size:15px}}
 @media(min-width:721px) and (max-width:1340px){.tab .ta{display:none}.tab .tn{font-size:13px;gap:5px}.tab{padding-left:5px;padding-right:5px}}
 @media(min-width:721px) and (max-width:1100px){.tab i{display:none!important}.tab .tn{font-size:12.5px}}
