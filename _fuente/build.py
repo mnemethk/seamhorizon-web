@@ -48,13 +48,24 @@ PAG_ED = {"las-amistades-de-emi-y-atin.html", "cocina-hungara-de-familia.html", 
           "the-budapest-tightrope-walker.html"}
 # 16-12-2026 (encargo de Matías): editorial.html, las 8 fichas de cuentos y las 14 recetas usan, por ASIN, la misma URL
 # con etiqueta por edición que ya publican las páginas de libros. Un ASIN sin etiqueta propia sigue con la del grupo.
+# Etiquetas creadas por Matías el 24-12-2026, solo para la web y solo para Amazon.com. Valen en todas las páginas.
+# Las de redes sociales son otras y no van aquí.
+AATAG_WEB = {
+    "B0HX4W1P8J": "maas_adg_256688FD7CBA9FD869A64D2848B9A6F4_afap_abs",  # Clásicos ES · Kindle
+    "B0HTMHBY6T": "maas_adg_A0927E3C6D26A0E0C3520A4E7C934F3B_afap_abs",  # Clásicos EN · Kindle
+    "B0HVWH6VC1": "maas_adg_E2ADEF646150ED53F159242CA1CD0E45_afap_abs",  # Escuela EN · Kindle
+    "B0HVZYKJK9": "maas_adg_7CBE0DADC2163C45DCEF9BEDB9E9FD25_afap_abs",  # Escuela EN · tapa blanda
+    "B0HTKKH167": "maas_adg_13CE73CD4C24B266B0F17BDB47864524_afap_abs",  # Saturno EN · Kindle
+    "B0HVZX1292": "maas_adg_85894EBFD86AC86DBE86C2C1785D9400_afap_abs",  # Saturno EN · tapa blanda
+}
+AATAG.update(AATAG_WEB); AATAG_ED.update(AATAG_WEB)
 def usa_ed(fname):
     return (fname in PAG_ED or fname in ("editorial.html", "libros-infantiles.html") or fname.startswith("receta-")
             or fname in {c["slug"] + ".html" for c in globals().get("CUENTOS", [])})
 AAWARN = set()
 # Ediciones a la venta que todavía no tienen etiqueta de Attribution: su botón sale con el enlace limpio de Amazon.
 # Cuando Matías cree la etiqueta, se pasa el ASIN a AATAG y a AATAG_ED y se borra de aquí.
-SIN_ETIQUETA = {"B0HX4W1P8J", "B0HTMHBY6T", "B0HX9318N6", "B0HX8MP78K", "B0HXBWGK5H",  # 10 clásicos ES y EN (tapa blanda solo en español, publicada el 22-12-2026)
+SIN_ETIQUETA = {"B0HX9318N6", "B0HX8MP78K", "B0HXBWGK5H",  # clásicos impresos ES y EN (tapa blanda solo en español, publicada el 22-12-2026)
                 "B0DBR2D8ND", "9564184487", "B0DBRDVJWN"}  # Diario de un viajero
 # Libro y formato de cada ASIN: van como data-* en cada botón de Amazon para medir clics por libro, formato y tienda
 ASINFMT = {"B0H565MKHJ": ("El Equilibrista de Budapest", "ebook"), "9560304038": ("El Equilibrista de Budapest", "tapa-blanda"),
