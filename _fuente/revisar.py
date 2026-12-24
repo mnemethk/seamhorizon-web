@@ -62,11 +62,24 @@ A = amz(R, viva)
 for p, a, tag, lib, fm in A:
     if a not in src: e(f"{p}: ASIN desconocido {a}")
     if not lib or not fm: e(f"{p}: botón sin libro o formato {a}")
+# Otras tiendas de Amazon: solo fichas comprobadas (PLAZAS en build.py) y nunca con la etiqueta de Estados Unidos
+ns = {}; exec(src[src.index("_KINDLE = ["):src.index("PAISES = [")], ns)
+otras = set()
+for p, t in viva.items():
+    for u in re.findall(r'"(https://www\.amazon\.(?!com/)[^"]+)"', t):
+        otras.add(html.unescape(u))
+        if html.unescape(u) not in {x for d in ns["PLAZAS"].values() for x in d.values()}: e(f"{p}: ficha no comprobada {u}")
+    ids = re.findall(r' id="([^"]+)"', t)
+    if len(ids) != len(set(ids)): e(f"{p}: id repetido {sorted({x for x in ids if ids.count(x) > 1})}")
+faltan = {x for d in ns["PLAZAS"].values() for x in d.values()} - otras
+if faltan: e(f"fichas comprobadas que no están en ninguna página: {sorted(faltan)}")
+print(f"{len(otras)} fichas de otras tiendas de Amazon, todas comprobadas")
 print(f"{len(viva)} páginas indexables, {len(T) - len(viva)} con noindex, {len(A)} destinos de Amazon distintos por página")
 if len(sys.argv) > 1:
     o = sys.argv[1]; O = amz(o, [p for p in paginas(o) if "noindex" not in open(os.path.join(o, p)).read()])
     print("URL que existían y ya no:", sorted(set(paginas(o)) - set(T)) or "ninguna")
     print("Botones que salieron:", sorted({(p, a) for p, a, *_ in O} - {(p, a) for p, a, *_ in A}) or "ninguno")
     print("Botones nuevos:", len({(p, a) for p, a, *_ in A} - {(p, a) for p, a, *_ in O}))
-    tg = {(p, a): t for p, a, t, *_ in O}; print("Etiquetas cambiadas:", [(p, a) for p, a, t, *_ in A if tg.get((p, a), t) != t] or "ninguna")
+    com = lambda r, ps: {(p, *x) for p in ps for x in re.findall(r'href="https://www\.amazon\.com/dp/(\w+)(?:\?maas=(\w+))?[^"#]*" data-clic="amazon"', open(os.path.join(r, p)).read())}
+    tg = {(p, a): t for p, a, t in com(o, {x[0] for x in O})}; print("Etiquetas de Amazon.com cambiadas:", [(p, a) for p, a, t in com(R, viva) if tg.get((p, a), t) != t] or "ninguna")
 print("\n".join(err) or "Sin errores"); sys.exit(bool(err))
