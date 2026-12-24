@@ -1243,3 +1243,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2b7
  .cus{grid-template-columns:minmax(0,1fr)}.cus li{grid-template-columns:80px minmax(0,1fr);gap:16px}.cup img{width:80px}
  .recl{columns:2;column-gap:20px}.recl a{font-size:16px}
 }
+/* Botón de compra fijo, solo en celular: aparece cuando no hay otro botón de tienda a la vista */
+.bcomp{display:none}.buyin .alsoin .masp{margin:16px 0 8px}
+@media(max-width:700px){
+ .bcomp{display:flex;align-items:center;justify-content:center;gap:10px;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;min-height:52px;padding:8px 18px;border-radius:999px;background:#17131f;color:#fff;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.28);visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility .2s}
+ .bcomp.on{visibility:visible;opacity:1;transform:none}.bcomp b{font-size:17px}.bcomp span{font-size:14px;color:#e6e1ee}
+ .w-carlos .bcomp{background:#b8410a}.w-carlos .bcomp span{color:#fff}.w-eq .bcomp{background:#e0b45c;color:#17110a}.w-eq .bcomp span{color:#2c2113}
+}
+@media(max-width:700px){.cfcover img{width:150px;height:auto}}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.bcomp{transition:none}}
